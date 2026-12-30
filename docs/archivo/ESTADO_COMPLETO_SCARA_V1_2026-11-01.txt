@@ -1,0 +1,456 @@
+﻿ENTREGA COMPLETA DEL PROYECTO SCARA V1
+Estado consolidado al 1 de noviembre de 2026
+
+LEER ESTE ARCHIVO PRIMERO. Resume las decisiones y datos disponibles en esta
+conversacion; no es una transcripcion literal de todos los mensajes. Los informes
+JSON, fuentes y documentos cronologicos incluidos conservan el detalle tecnico.
+Este archivo prevalece sobre los puntos de continuacion y README antiguos.
+
+1. OBJETIVO Y ESTADO REAL
+
+Se trabaja sobre el robot SCARA v1 ya construido. El objetivo es preparar una
+simulacion fisica MuJoCo, incorporarla al trabajo de aprendizaje por refuerzo
+(SAC) y, posteriormente, utilizar la politica/control desde la laptop conectada
+al robot. El entrenamiento grande podra hacerse en otro PC y transferir despues
+los modelos a la laptop. No hay entrenamiento SAC fisico nuevo en esta entrega.
+
+El v2 esta en desarrollo y tiene otra arquitectura; no mezclar parametros,
+modelos ni politicas del v1 y v2. La entrega academica se habia planteado para
+mediados de diciembre de 2026; fecha exacta no confirmada.
+
+MUY IMPORTANTE: el XML que se ejecuta actualmente en simulacion/ TODAVIA conserva
+masas, inercias, ganancias y esfuerzos provisionales. Los ajustes recientes de
+Inventor y los datos convertidos a SI estan en documentacion/datos/. Su aplicacion
+al MJCF es el siguiente trabajo pendiente. La coincidencia del peso de Inventor
+con la balanza no valida fisicamente los centros de masa ni las inercias.
+
+No se ha creado un puente operativo nuevo MuJoCo-ROS2-hardware. La apertura de la
+pinza sigue fija en el banco dinamico; la muneca puede visualizarse/articularse
+geometricamente, pero no tiene aun un controlador fisico calibrado.
+
+2. ARQUITECTURA Y REFERENCIAS DEL V1
+
+Z esta en la base y levanta el carro, ambos brazos y la pinza juntos. La cadena
+principal es Z -> hombro -> codo -> muneca. La pinza tambien abre y cierra.
+Hay dos NEMA17 en la parte movil: uno transportado por el carro y otro por el
+primer brazo. El motor que mueve el husillo Z esta en la estructura fija y no
+forma parte del pesaje movil de 2374 g.
+
+El robot se referencia con finales de carrera y luego cuenta pasos; no tiene
+posicion absoluta confirmada. No confundir contadores/EEPROM con medicion real.
+Z tiene el interruptor abajo. Segun el usuario, despues del homing los brazos
+quedan alineados, extendidos hacia su referencia norte. El hombro positivo se
+represento horario visto desde arriba y el codo positivo antihorario. Esta es
+una referencia nominal visual, no una calibracion angular metrologica.
+
+El firmware asigna S=+90 en el switch del hombro, E=-180 en el switch del codo,
+Z=0 abajo. Despues aparca S=0, E=0 y eleva Z a100mm. W conserva el comando anterior;
+no se hace homing de muneca. Orden de homing registrado: Z, S, E.
+
+Recorrido Z informado:177mm. Codigo:0..180mm. No se modifico firmware por esa
+ diferencia. Falta altura mesa-centro del hombro con el carro abajo. La altura
+importada del CAD fue tomada como cero Z virtual en la simulacion.
+
+Limites declarados de codigo: hombro+-90 grados, codo+-180, Z0..180mm,
+muneca0..180 grados de COMANDO de servo y pinza0..100 por ciento. La apertura se
+mapea a comandos20..120 grados del servo. No son limites fisicos validados ni
+prueba de ausencia de colisiones. Los limites de demostracion son mas reducidos.
+
+TCP rosa: punto nominal entre puntas aprobado visualmente por el usuario.
+No esta calibrado para toda apertura y objeto. Ejes geometricos hombro-codo y
+codo-muneca del CAD separados180mm. El brazo azul inicial de190mm era un modelo
+simple previo, no sustituir con el CAD sin revisar TCP/offsets. El offset del
+TCP respecto a la muneca hace que codo-TCP no sea exactamente180mm.
+
+3. CARPETAS DE ESTA ENTREGA
+
+README.md: entrada breve y comandos principales.
+ESTADO_COMPLETO_SCARA.txt: este documento consolidado.
+TRABAJO_PARALELO.txt: reparto sugerido y reglas para integrar cambios.
+simulacion/: scripts Python actuales, XML/MJCF, mallas y registros existentes.
+cad/Scara DM-HC.stp: STEP original del v1 confirmado por el usuario.
+cad/inventor_v1/: archivos nativos disponibles y componentes, rutas relativas
+preservadas. Abrir Conjunto_movil_Z_analisis.iam en Inventor2027.
+firmware/SR-Code-V6.5/: fuentes Arduino y aplicacion web de referencia.
+documentacion/datos/: todos los informes/mediciones/estimaciones de esta sesion.
+documentacion/fotos/: referencias visuales disponibles de robot y hardware.
+herramientas/: verificacion, auditoria SI y scripts de desarrollo CAD.
+historico/: entrenamientos cinemáticos, ROS2, modelos anteriores y documentos
+de octubre23. Se conservan como antecedentes, no como estado integrado actual.
+referencias/profesor/: ejemplos de estudio; no son un controlador SCARA terminado.
+originales/: archivos originales ROS2/entrenamiento conservados sin alteracion.
+MANIFEST.json: hashes SHA256 de archivos del paquete.
+VALIDACION_ENTREGA.json: verificaciones de esta preparacion y limites.
+PROCEDENCIA.json: origen, archivos omitidos y alcance de la copia.
+
+Se excluyen entornos virtuales, runtimes, caches, build/install/log de ROS,
+ejecutables instaladores del archivo CAD, grabaciones grandes de pantalla y
+OldVersions de Inventor. El ZIP antiguo no se anida dentro del nuevo.
+
+4. INSTALACION Y EJECUCION DE LA SIMULACION ACTUAL
+
+Referencia usada por el usuario: Ubuntu22.04, Python3.10, ROS2Humble y WSL2/WSLg.
+La laptop tiene Ryzen5 7520U, Radeon610M integrada y16GB RAM. El banco actual usa
+CPU y no necesita NVIDIA. Para la simulacion actual no hacen falta ROS2, PyTorch,
+Gymnasium ni SB3; esas herramientas pertenecen al trabajo historico/futuro.
+
+En Ubuntu, extraer el ZIP en una carpeta Linux, por ejemplo ~/proyectos/.
+Abrir una terminal en la carpeta raiz extraida y ejecutar:
+
+  sudo apt update
+  sudo apt install python3-venv python3-pip libgl1 libglfw3
+  python3 -m venv .venv
+  source .venv/bin/activate
+  python -m pip install --upgrade pip
+  python -m pip install -r requirements.txt
+  python -c "import mujoco, numpy; print(mujoco.__version__, numpy.__version__)"
+
+requirements.txt fija mujoco==3.16.0 y numpy==2.2.6 como entorno de referencia.
+No incluye todas las dependencias transitivas bloqueadas ni paquetes offline.
+No copiar una .venv entre equipos. Si una version no se encuentra en el indice,
+revisar instalacion/red y repetir verificaciones al cambiarla.
+
+Verificar integridad, desde la raiz y antes de generar nuevos resultados:
+
+  python herramientas/verificar_entrega.py
+
+Ese comando solo requiere Python estandar. Para pruebas fisicas sobre una COPIA
+temporal de simulacion (requiere MuJoCo/NumPy instalados):
+
+  python herramientas/verificar_entrega.py --pruebas
+
+Para abrir la comparacion del controlador:
+
+  cd simulacion
+  python comparar_controladores.py
+
+Primero ejecuta evaluacion sin visor y luego una trayectoria visual de20s.
+Tecla6 pausa/reanuda. Al terminar queda en pausa; cerrar ventana para salir.
+Sin visor: python comparar_controladores.py --sin-visor
+
+Otras entradas en simulacion/:
+  python simular_hombro.py
+  python simular_codo.py
+  python simular_z.py
+  python ver_ceros.py
+  python ver_articulaciones.py
+  python evaluar_geometria.py
+
+En simular_hombro:7 objetivo+30,8 objetivo-30,9volver0,6pausa.
+En simular_codo:7codo+30,8codo-30,9codo0,6pausa.
+En simular_z:7subir objetivo30mm,8bajar30mm,9Z50mm virtual,6pausa.
+En ver_articulaciones:1Z,2hombro,3codo,4muneca; espacio pausa.
+Los numeros0..5 de MuJoCo tambien cambian visibilidad de grupos; esto explicaba
+que desaparecieran piezas al probar teclas antiguas. Bancos dinamicos usan6..9.
+
+Control expresa angulos en RADIANES y Z en METROS. 0.524rad~30grados y0.100m=100mm.
+Intervalos de sliders demo: hombro+-45grados, codo+-60 y Z0..177mm. Son pruebas,
+no una calibracion del rango fisico completo del robot.
+
+Los scripts generan/sobrescriben registros al ejecutarlos directamente. Para
+conservar la evidencia original, trabajar sobre una copia de simulacion/ o usar
+el verificador --pruebas, que ya crea una copia temporal.
+
+5. RESULTADOS DE SIMULACION Y LIMITES
+
+Se importo el STEP, se identificaron ejes con superficies cilindricas y se
+preparo el montaje principal. Hay35componentes principales en36mallas moviles;
+195componentes de detalle no fueron asignados a esa vista movil. El CAD original
+se incluye para completar tornillos, piezas pequenas y asignaciones.
+
+La prueba geometrica evaluo1009poses y encontro diferencias del orden1e-15m.
+Es coherencia entre calculos, NO precision del robot real.
+
+En el banco provisional, una trayectoria de20s obtuvo:
+  Control base: maximo error TCP55.66mm, RMS16.67mm.
+  Compensacion de velocidad: maximo7.97mm, RMS2.32mm.
+  Reducciones85.7% y86.1%, respectivamente.
+
+Se usaron las mismas masas, ganancias, limites y trayectoria en esa comparacion.
+El usuario reprodujo cifras y pruebas en Ubuntu. La compensacion de entrada es
+q_deseada+(kv/kp)*velocidad_deseada. Punto cian=referencia geometrica, rosa=TCP
+simulado. No se escriben posiciones del robot para forzar coincidencia.
+
+Los numeros anteriores son del MODELO PROVISIONAL, anterior a los ajustes CAD.
+No prueban precision fisica, rendimiento con otras cargas ni politica SAC.
+Base fija al mundo y contactos desactivados: no se simulan vuelco ni agarres.
+
+Masas aun usadas por el banco dinamico: carro1.2kg, primerbrazo0.5kg,
+segundobrazo0.4kg, muneca0.2kg; total2.3kg. Las inercias proxy son diagonales.
+Ganancias demo hombro kp4/kv0.8, codo kp2/kv0.3, Zkp800/kv90.
+Limites demo hombro1.5Nm,codo0.8Nm,Z80N, sin identificacion fisica.
+La fuerza de soporteZ22.563N corresponde al total antiguo2.3kg.
+Al usar2.374kg debe revisarse tambien la compensacion gravitatoria y las pruebas,
+no solo reemplazar un campo mass. No son modelos electricos de A4988/husillo.
+
+6. PESAJES FISICOS Y REPARTO SIN DUPLICACIONES
+
+Los CUATRO pesajes originales son acumulados y anidados:
+A180g: pinza completa con soporte.
+B508g: segundo brazo con A, sin planetario del codo.
+C1392g: primer brazo con planetario del codo y B; SIN planetario del hombro y
+sin carroZ. El usuario corrigio expresamente una descripcion inicial equivocada.
+D2374g: carro con ruedas, planetario del hombro y C. SIN base/columna fija,
+motorZ ni husillo. El usuario confirmo este alcance.
+
+Grupos separados derivados por resta, NO pesajes individuales nuevos:
+A180g; B-A328g; C-B884g; D-C982g. Suman2374g.
+No sumar180+508+1392+2374 como si fueran grupos independientes.
+
+Motor: usuario peso UNO de287g que describe como identico a los dos moviles.
+Se aplico a ambas ocurrencias de la pieza compartida. Modelo exacto por eje y
+si el cable estaba incluido no quedaron confirmados.
+Servo: usuario peso UNO de38g y considera que los dos deben ser identicos.
+Se aplico38g a ambos. Los55g de ficha usados inicialmente quedaron OBSOLETOS.
+Modelo real MG995/MG996R no confirmado solo por nombre del CAD.
+
+7. AJUSTES DE MATERIALES EN INVENTOR
+
+Se trabaja en copias _CPY.ipt/.iam. Un Save As de ensamblaje NO independiza sus
+piezas; por eso comprobar referencias antes de editar otra copia. Una pieza
+compartida puede actualizar varias posiciones a la vez, como ocurrio con motores,
+servos,6817 y poleas. Registrar impacto en todos los conjuntos afectados.
+
+Se usan densidades EQUIVALENTES para conservar coherencia de masa e inercia
+calculada por geometria. Escribir solo Mass a mano no corrige automaticamente
+COM. Los motores/servos se representan con un solido uniforme; no se ha medido
+su verdadera distribucion interna. Los campos Young, Poisson y otros mecanicos
+heredados de Generic no fueron calibrados y no son propiedades reales verificadas.
+
+Materiales y densidades g/cm3:
+- Motor_NEMA17_equivalente:3.517744 sobre81586.375mm3 =>287g.
+- Servo_38g_equivalente:1.237407 sobre30709.378mm3 =>38g.
+- Montura_pinza_estimada y Mecanismo_pinza_estimado:0.768503. Reparto por volumen
+  de104g: montura60.492g y mecanismo43.508g. Con dos servos suma180g.
+- Segundo_brazo_estimado:0.612684 en cuerpo y tapa =>328g separados.
+- Primer_brazo_estimado:1.045696, reajustado tras corregir6817. Su conjunto con
+  codo/pinza queda~1394g frente a1392g medidos; diferencia~2g aceptada.
+- Rodamiento6302_acero_estimado:7.85 =>82.817g estimados; usuario confirmo metal.
+- Rodamiento6817_impreso_estimado:1.0 =>36.930g estimados. Usuario confirmo que
+  es IMPRESO3D porque no consiguieron el rodamiento. Antes figuraba como aluminio.
+- Tuerca_bronce_estimado:8.8 =>13.566g estimados; bronce segun usuario.
+- Polea_aluminio_estimado:2.7 =>3.317g estimados; aluminio probable segun usuario.
+- RuedaV_y_herrajes_estimados:4.006426 en10ruedas. Son ruedas comerciales con
+  rodamientos y recubrimiento plastico, posiblemente nylon. Se distribuyeron131g
+  pendientes en ruedas/elementos asociados como representacion de masa faltante.
+  Resultado~17.457g EQUIVALENTES por rueda. NO es peso medido ni densidad del nylon.
+  Esa asignacion no demuestra que el origen de toda la diferencia fueran ruedas.
+
+Correspondencia de nombres importante:
+  Brazo1_CPY_CPY:1 es el CUERPO DEL SEGUNDO BRAZO en esta copia, pese al nombre.
+  CoverArm2_CPY:1 es su tapa.
+  Brazo_CPY:1 y Cover Arm1_CPY:1 son cuerpo y tapa del PRIMER BRAZO.
+  Extremo Efector_CPY es la montura de pinza; grbk_CPY es mecanismo de pinza.
+  MG995_CPY es el archivo compartido por los dos servos.
+  PLanetary Gearbox_CPY1:1, fuera del brazo, corresponde al planetario del hombro.
+  El otro planetario, dentro del primer brazo, corresponde al codo.
+
+Resultados acumulados finales informados por usuario:
+A0.397lbmass~180g; B1.120lbmass~508g; C3.073lbmass~1393.889g;
+D2.374kg. No interpretar redondeos de informes como mediciones exactas.
+
+D final: COM CAD[-160.538,247.153,-44.363]mm.
+Tensor respecto a su COM, kg*m2, convencion integral negativa:
+ [ 0.004161580, -0.005624043,  0.001642592 ]
+ [-0.005624043,  0.054778550,  0.000149628 ]
+ [ 0.001642592,  0.000149628,  0.055958839 ]
+Es el tensor de TODO D, no de cada articulacion ni de un grupo separado.
+
+Informes vigentes principales en documentacion/datos/:
+inventor_pinza_180g_ajustada.json
+inventor_codo_508g_ajustado.json
+inventor_brazo_sin_carro_tras_tuerca_polea.json
+inventor_conjunto_Z_2374g_ajustado.json
+
+8. CONVERSION A SI Y AUDITORIA YA REALIZADA
+
+propiedades_grupos_v1_estimadas_SI.json contiene masas y tensores estimados por
+los grupos A,B-A,C-B,D-C. Se usan primeros momentos y tensores trasladados a un
+origen comun; no se restan directamente tensores respecto a COM diferentes.
+Para evitar inconsistencia de redondeo se reconstruyen tensores al origen desde
+COM/masa reportados. Luego se escalan los grupos a0.180,0.328,0.884,0.982kg.
+
+COM separados estimados, CADmm en pose del informe:
+  Pinza+soporte:              [-452.196,171.450,-36.652]
+  Segundo brazo sin pinza:    [-316.724,223.782,-38.226]
+  Primer brazo+planetario:    [-199.323,266.221,-42.824]
+  Carro+planetario hombro:    [-19.635,251.648,-49.224]
+
+CAD a mundo: (X,-Z,Y), convertir mm->m. Inercia kg*mm2 multiplicar1e-6.
+1lbmass=0.45359237kg;1in=0.0254m;lbmass*in2 multiplicar0.0002926396534292.
+Estos COM son globales en la poseCAD; NO son directamente inertial pos locales.
+
+Se comprobaron tensores positivos, desigualdades triangulares y suma2.374kg.
+Es una auditoria matematica, no identificacion fisica experimental.
+Hipotesis de misma pose y marco de ensamblaje entre informes: Copy conservo
+posiciones; las transformaciones nativas no se inspeccionaron independientemente.
+Un informe de pieza abierta usa su marco local; un informe de ocurrencia puede
+usar marco del ensamblaje. No mezclarlos sin transformar.
+
+La pinza acumulada incluye soporte/cuerpo de servo de muneca que posiblemente
+queden fijos al segundo brazo, mientras la salida gira. Tambien hay que separar
+carcasa y salida de planetarios. Antes de generar el nuevo MJCF, asignar piezas
+a cuerpos rigidos segun movimiento real, sin duplicar masas.
+
+La herramienta herramientas/auditar_propiedades_inventor_ajustadas.py permite
+repetir la auditoria con NumPy. Escribe resultados en resultados/; no modifica
+las piezas de Inventor ni conecta hardware. Los scripts historicos CAD requieren
+OCP/OCCT y pueden contener rutas originales que deben adaptarse antes de usarlos.
+
+9. FIRMWARE Y ELECTRONICA
+
+Ultima version usada en robot, confirmada por usuario: carpeta SR-Code-V6.5.
+Algunos encabezados internos anuncian otra numeracion; conservar procedencia
+por carpeta/hashes. La copia Scara_DM-HC_V1.ino antigua NO es referencia vigente.
+Hay cuatro fuentes Arduino y aplicacion web incluidas.
+
+RobotConfig.h declara:
+  StepPerRev=200
+  GEAR_RATIO=35.637 (compartido hombro/codo)
+  MICROSTEP=2
+  S_StepPerDeg=-(200*2*35.637)/360=-39.5966667
+  E_StepPerDeg=+(200*2*35.637)/360=+39.5966667
+  Z_StepPerMM=100*MICROSTEP=200
+
+35.637 es conversion configurada efectiva; no estan declaradas por separado las
+etapas de correa y planetario. No se ha medido mecanicamente su relacion efectiva.
+La reduccion no se aplica a Z, cuyo acople motor-husillo es DIRECTO segun usuario.
+
+PlacaRAMPS1.5 sobre Arduino. Modulos fotografiados rotuladosA4988, mismo tipo en
+los ejes segun usuario. Se observaron resistenciasR100; fabricante/chip y corriente
+ajustada no verificados. Fuente12V300W reportada.
+
+Usuario informa UN jumper por cada driver; foto no identifica con seguridad
+MS1/MS2/MS3. En el codigo revisado no se encontraron configuraciones de esos pines.
+MICROSTEP2 es una suposicion de conversion del programa, no lectura de jumpers.
+A4988:MS1alto/MS2bajo/MS3bajo corresponde a medio paso. No inferir modo solo por
+contar un jumper ni por el color de la placa.
+
+Usuario CONFIRMO avance del husillo1mm por vuelta completa y acople directo.
+Si motorZ200pasos/vuelta:
+  paso completo ->200pulsos/mm;
+  medio paso ->400pulsos/mm.
+Codigo200pulsos/mm y constanteMICROSTEP2 dejan una diferencia condicional pendiente.
+El modelo exacto del motorZ y los estados de pines reales faltan confirmar.
+NO corregir firmware ni jumpers automaticamente por esta diferencia.
+
+El usuario NO quiere desmontar RAMPS de donde esta ni arriesgar el proyecto.
+No pedir sacar la placa o mover jumpers como condicion para seguir simulacion.
+Verificacion queda diferida antes de integrar control real. No se han mandado
+comandos ni hecho homing/flash desde esta asistencia.
+
+Defaults V6.5: velocidad maxima4000pasos/s en S/E/Z; aceleracion S/E4000 yZ3000
+pasos/s2. Con conversiones DECLARADAS serian S/E101.019grados/s ygrados/s2;
+Z20mm/s y15mm/s2. EEPROM y comandosV/Q/F pueden reemplazar esos valores: no son
+limites fisicos medidos. El comandoP en codigo informaPOS/VEL/F/ACC; aqui no se
+envio, ni se solicita abrir/resetear serial para consultarlo.
+
+MotoresStepperOnlineNEMA17. Foto identifica al menos uno17HS15-1504S-X1, no todos
+por eje. Ficha de ese modelo:1.8grados/paso,1.5A/fase,0.45Nm de mantenimiento,
+rotor54g*cm2=5.4e-6kg*m2. Mantenimiento NO es par disponible a cualquier velocidad.
+Corriente real A4988, curva par-velocidad bajo12V, eficiencia y backlash pendientes.
+Servo real MG995/MG996R no se deduce del nombre de archivo;38g medidos uno.
+
+10. ARCHIVOS INVENTOR, PORTABILIDAD Y ERRORES CONOCIDOS
+
+Modelo nativo de referencia: Inventor Professional2027, educativo. El ensamblaje
+Conjunto_movil_Z_analisis se reabrio en2027; otro intento en version/interoperabilidad
+mostroError93: archivo mas nuevo/instalacion en curso. No indica por si solo CAD
+corrupto. Abrir con la version correcta antes de intentar conversiones.
+
+El ZIPCAD original incluia el conjuntoScara DM-HC.iam y sus piezas, pero no .ipj.
+La carpeta nativa preserva rutas relativas disponibles; falta validar todas las
+referencias en el equipo receptor. Tornilleria/ContentCenter y fuente de poder
+aparecieron sin resolver. No afirmar que solo por empaquetar se resolvieron.
+
+La operacionDemote de ultimo grupoZ dio asociaciones entre piezas fallidas y
+restricciones con geometria no disponible. Se cancelo. Se usoAssemble>Copy,
+Copy Relationships desactivado, Ground New Components activado y Create New
+Assembly. NombreConjunto_movil_Z_analisis.iam; archivos copiados_CPY.
+
+Al guardar hubo avisosLocalDocs internos de grbk_CPY y CoverArm2_CPY. Luego el
+modelo se reabrio y se pudieron obtener informes. La persistencia de TODOS los
+ultimos materiales no ha sido revalidada por una apertura nativa automatica.
+El paquete copia lo que existe guardado en disco; comprobar al abrir que masas
+coinciden con los informes. Si no, los informes y densidades permiten recuperar
+los ajustes. No borrar restricciones ni referencias originales para ocultar avisos.
+
+Si faltan referencias en la otra laptop, resolverlas contra cad/inventor_v1/.
+Para una transferencia nativa totalmente resuelta, el autor puede hacer Pack and
+Go con proyecto correcto y bibliotecas necesarias cuando tenga el conjunto abierto.
+No borrar el original; trabajar en copia independiente. No se genero un .ipj
+inventado ni se declaro completa una resolucion que no se ha probado.
+
+11. QUE FALTA PARA UN MODELO Y CONTROL FISICOS MAS FIELES
+
+Prioridad1: mapear partes a cuerpos rigidos; separar servo/soporte fijo y salida
+rotativa de muneca, pinza y salidas de reductores. Verificar marcos/pose CAD y
+transformar inercias/COM a coordenadas locales del MJCF.
+Prioridad2: nueva variante MJCF con masas ajustadas, tensor completo, compensacion
+de gravedad coherente y colisiones preparadas. Conservar banco anterior.
+Prioridad3: validar geometria, positividad de inercias, movimiento, soporteZ,
+seguimiento y saturacion en simulacion. Documentar incertidumbre y sensibilidad
+al reparto estimado de masa, especialmente ruedas/elementos faltantes.
+Prioridad4: confirmar modelo por eje, driver corriente/microstepping y conversion
+Z antes de conectar simulacion/control a hardware. Reducciones declaradas no son
+mediciones. No modificar firmware directamente sin revision.
+Prioridad5: referencia y rango real de muneca, apertura fisica de dedos, altura
+mesa-hombro conZabajo, TCP y limites/collisiones reales.
+Prioridad6: friccion, holgura, amortiguamiento y curvas de actuadores, estado real
+de velocidades/aceleraciones y comparacion con registros del robot.
+Prioridad7: entornoGymnasium, observaciones/acciones/recompensa, pruebasSB3,
+entrenamiento SAC y evaluaciones separadas. No iniciar20millones de pasos antes
+de validar el entorno y guardar configuracion, unidades, semillas y checkpoints.
+
+El robot real esta sin anclar. Usuario observa~500g cerca del limite de estabilidad;
+no es carga nominal validada. Para estudiar vuelco: masa/COM de base y columna,
+huella de apoyo, contacto con mesa y condiciones de montaje. Base fija/contactsOFF
+actuales no permiten evaluar esa capacidad. Carga real y objeto por manipular
+siguen pendientes para definir la tarea y el agarre.
+
+12. TRABAJO EN PARALELO Y RESPONSABILIDADES PROPUESTAS
+
+Ver TRABAJO_PARALELO.txt. Sugerencia:
+PersonaA: Inventor, inventario de piezas por articulacion, informes por cuerpo,
+datos fisicos y referencias. Es unica responsable de binarios CAD de esa rama.
+PersonaB: importacion SI al MJCF, transformaciones, herramienta de auditoria,
+pruebas de MuJoCo y propuestaGymnasium. Trabaja en copia propia y variante nueva.
+
+Ambos parten de este mismo ZIP/hash. No editar simultaneamente el mismo .iam/.ipt
+compartido ni sobrescribir una carpeta compartida sin version. Git puede usarse
+para codigo/JSON/README con ramas por tarea; CAD binario requiere responsable,
+versiones y entregas fechadas, no merge automatico. Mantener cambios de firmware
+en otra rama y compartirlos para revision antes de usarlos en el robot.
+
+Contrato de intercambio: archivo con nombre de cuerpo, piezas incluidas, masaSI,
+COMenmarco local, tensor completo, pose de referencia, unidades, fuente y estado
+medido/derivado/estimado. No basta enviar seis numeros sin marco/unidad/alcance.
+
+Cada entrega incremental debe decir archivos cambiados, supuestos, pruebas y
+pendientes. No comparar un resultado del banco antiguo con otro de masas nuevas
+como si solo hubiera cambiado el controlador.
+
+13. FUENTES Y PRECISION DE ESTA ENTREGA
+
+Mediciones de usuario: pesos acumulados, motor287g, servo38g, recorridoZ177mm,
+avance1mm/vuelta, acople directo, identificaciones de componentes. Incertidumbre
+de balanza y metodo de algunas mediciones no suministrados.
+Fuentes de codigo: cuatro archivosV6.5 con hashes en firmware_v1_fuente_confirmada.
+Fuentes de geometria: STEPv1 y archivosInventor guardados disponibles.
+Fuentes de estimaciones: JSON de cada ajuste, con valores anteriores y posteriores.
+
+En documentacion/datos/ hay informes antiguos que son historia del proceso.
+Los55g nominales de servo, las masasGeneric antiguas y centros_masa_v1_estimados.json
+NO son la version vigente. Los finales estan identificados en secciones7y8.
+
+Referencias primarias consultadas durante trabajo:
+https://mujoco.readthedocs.io/en/stable/python.html
+https://www.pololu.com/product/1182
+https://omc-stepperonline.com/download/17HS15-1504S-X1.pdf
+https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Inventor-How-to-create-a-Mass-override.html
+https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-877564AC-78CE-4216-9913-003A2DE8D698.htm
+
+Este paquete no instala ni ejecuta firmware, no conecta serial, no mueve robot y
+no manda mensajes al companero. El usuario debe compartirlo por su cuenta.
+Consultar VALIDACION_ENTREGA.json para verificaciones actuales. Las pruebas
+historicas no se presentan como una simulacion nueva de las inercias ajustadas.
