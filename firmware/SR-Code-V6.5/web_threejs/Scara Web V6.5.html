@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Control V10.0 - 3D Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Importamos Three.js para los gráficos 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <div class="header">
+        <div style="display:flex; gap:15px; align-items:center;">
+            <h2>SCARA CONTROL CENTER</h2>
+            <button id="btnConnect" class="btn-green" style="padding:4px 12px;">CONNECT USB</button>
+            <button id="btnDisconnect" class="btn-red" style="padding:4px 12px; display:none;">DISCONNECT</button>
+            <button id="btnDebug" class="btn-purple" style="padding:4px 12px;">DEBUG OFF</button>
+        </div>
+        <div><span id="status" class="st-disc">DISCONNECTED</span></div>
+    </div>
+
+    <div class="main-container">
+
+        <div class="col-views">
+
+            <!-- VISTA 2D: PLANIFICADOR (GHOST) -->
+            <div class="view-row">
+                <div class="view-box border-blue" id="wrapPlanXY">
+                    <canvas id="cvsPlanXY"></canvas>
+                    <div class="overlay-label lbl-ghost">PLANNER (Ghost - IK)</div>
+                </div>
+                <div class="z-control-box">
+                    <div class="z-label" style="color:#00aaff">Z+</div>
+                    <div class="vertical-slider-wrapper" id="wrapZGhost">
+                        <input type="range" id="sldZ_Ghost" class="vertical" min="0" max="180" value="100">
+                    </div>
+                    <div class="z-label" style="color:#00aaff">Z-</div>
+                    <div class="z-val" id="valZ_Ghost">100</div>
+                </div>
+            </div>
+
+            <!-- VISTA 3D: MONITOR REAL -->
+            <div class="view-row">
+                <div class="view-box border-green" id="wrapSim" style="background: #000;">
+                    <!-- El Canvas 3D se inyectará aquí o usaremos este ID -->
+                    <canvas id="cvsSim"></canvas>
+                    <div class="overlay-label lbl-real" style="color:#8f8">LIVE 3D VIEW <span id="monIndicator"
+                            style="display:none" class="mon-active">● SYNC</span></div>
+                    <!-- Instrucciones de cámara 3D -->
+                    <div
+                        style="position:absolute; top:5px; right:5px; font-size:0.6rem; color:#555; pointer-events:none; text-align:right;">
+                        Left Click: Rotate<br>Right Click: Pan<br>Scroll: Zoom
+                    </div>
+                </div>
+                <div class="z-control-box z-monitor">
+                    <div class="z-label">Z+</div>
+                    <div class="vertical-slider-wrapper" id="wrapZReal">
+                        <input type="range" id="sldZ_Real" class="vertical" min="0" max="180" value="100" disabled>
+                    </div>
+                    <div class="z-label">Z-</div>
+                    <div class="z-val" id="valZ_Real">100</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-controls">
+
+            <div class="row-group">
+                <button id="btnSendMove" class="btn-main fill" disabled>GO TO</button>
+                <button id="btnSync" class="btn-cyan" style="width:60px;" disabled
+                    title="Sync Ghost to Real Position">SYNC</button>
+                <button id="btnSaveEEPROM" class="btn-orange" style="width:60px;" disabled
+                    title="Save to EEPROM">SAVE</button>
+            </div>
+
+            <div class="row-group">
+                <button id="btnHome" class="btn-orange fill" disabled>HOME</button>
+                <button id="btnEnable" class="btn-green fill" disabled>ON</button>
+                <button id="btnStop" class="btn-red fill" disabled>STOP</button>
+            </div>
+
+            <!-- PANEL DE DATOS (Coordenadas + Ángulos) -->
+            <div class="data-grid">
+                <!-- Fila 1: Coordenadas Cartesianas -->
+                <div class="data-cell"><label>X (mm)</label><input type="number" id="inX" step="1"></div>
+                <div class="data-cell"><label>Y (mm)</label><input type="number" id="inY" step="1"></div>
+                <div class="data-cell"><label>Z (mm)</label><input type="number" id="inZ" step="1"></div>
+
+                <!-- Fila 2: Coordenadas Articulares -->
+                <div class="data-cell"><label>S (°)</label><input type="number" id="inS" step="0.1"></div>
+                <div class="data-cell"><label>E (°)</label><input type="number" id="inE" step="0.1"></div>
+                <div class="data-cell"><label>W (°)</label><input type="number" id="inW" step="1"></div>
+            </div>
+
+            <!-- NUEVO: Monitor de Física EDITABLE -->
+            <div style="background:#222; padding:5px; border-radius:5px; margin-bottom:5px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <div style="font-size:0.7rem; color:#888; font-weight:bold;">PHYSICS PARAMETERS (EDITABLE)</div>
+                    <select id="selMotionMode"
+                        style="font-size:0.7rem; background:#333; color:#fff; border:1px solid #555; border-radius:3px;">
+                        <option value="0">Sync</option>
+                        <option value="1" selected>Z-Priority (Default)</option>
+                        <option value="2">Independent</option>
+                    </select>
+                </div>
+                <div class="data-grid"
+                    style="grid-template-columns: repeat(3, 1fr); gap:4px; padding:0; background:transparent;">
+                    <div class="data-cell"
+                        style="grid-column: span 3; flex-direction:row; justify-content:space-around; padding-bottom:2px; border-bottom:1px solid #444;">
+                        <span style="font-size:0.65rem; color:#0af;">AXIS S</span>
+                        <span style="font-size:0.65rem; color:#0af;">AXIS E</span>
+                        <span style="font-size:0.65rem; color:#0af;">AXIS Z</span>
+                    </div>
+                    <!-- Velocidades (Editable) -->
+                    <div class="data-cell"><label>VEL</label><input type="number" id="mon_velS"
+                            style="color:#2ecc71; font-size:0.75rem;"></div>
+                    <div class="data-cell"><label>VEL</label><input type="number" id="mon_velE"
+                            style="color:#2ecc71; font-size:0.75rem;"></div>
+                    <div class="data-cell"><label>VEL</label><input type="number" id="mon_velZ"
+                            style="color:#2ecc71; font-size:0.75rem;"></div>
+                    <!-- Aceleraciones (Editable) -->
+                    <div class="data-cell"><label>ACC</label><input type="number" id="mon_accS"
+                            style="color:#f1c40f; font-size:0.75rem;"></div>
+                    <div class="data-cell"><label>ACC</label><input type="number" id="mon_accE"
+                            style="color:#f1c40f; font-size:0.75rem;"></div>
+                    <div class="data-cell"><label>ACC</label><input type="number" id="mon_accZ"
+                            style="color:#f1c40f; font-size:0.75rem;"></div>
+                </div>
+            </div>
+
+            <div class="slider-row">
+                <label>Speed</label>
+                <input type="range" id="sldSpeed" min="1" max="100" step="1" value="100">
+                <span class="val-disp" id="valSpeed">1.0</span>
+            </div>
+
+            <div class="slider-row">
+                <label>Claw</label>
+                <input type="range" id="sldC" min="0" max="100" value="0">
+                <span class="val-disp" id="valC">0%</span>
+            </div>
+            <div class="slider-row">
+                <label>Wrist</label>
+                <input type="range" id="sldW" min="0" max="180" value="0">
+                <span class="val-disp" id="valW">0°</span>
+            </div>
+
+            <div class="row-group">
+                <input type="text" id="txtCmd" placeholder="G-Code / Manual Command...">
+                <button id="btnSendCmd" class="btn-blue">Send</button>
+            </div>
+
+            <div class="seq-container">
+                <div class="seq-header">
+                    <span>Sequence (<span id="stepCount">0</span>)</span>
+                    <div class="row-group" style="flex-wrap: wrap; gap: 2px;">
+                        <input type="text" id="seqComment" placeholder="Note..."
+                            style="width:60px; font-size:0.7rem; padding:2px;">
+                        <input type="number" id="seqDelay" placeholder="D(s)"
+                            style="width:40px; font-size:0.7rem; padding:2px;" step="0.1" value="0">
+                        <button id="btnRecord" class="btn-rec" style="font-size:0.75rem; padding: 2px 8px;">REC</button>
+                        <button id="btnAdd" class="btn-blue" style="padding:2px 8px;">+</button>
+                        <button id="btnUpdate" style="padding:2px 8px; background:#e67e22; display:none;">Upd</button>
+                        <button id="btnClear" style="padding:2px 8px; background:#444;">Clr</button>
+                        <button id="btnPlay" class="btn-green" style="padding:2px 10px;" disabled>▶</button>
+                        <button id="btnExport" style="padding:2px 8px; background:#2980b9;">Exp</button>
+                        <button id="btnImport" style="padding:2px 8px; background:#8e44ad;">Imp</button>
+                        <input type="file" id="fileImport" style="display:none" accept=".json">
+                    </div>
+                </div>
+                <div class="seq-list" id="seqList"></div>
+            </div>
+
+            <div class="seq-container" style="flex: 0 0 150px;">
+                <div class="seq-header">
+                    <span>Console Output</span>
+                    <button id="btnClearConsole" style="padding:2px 8px; background:#444;">Clear</button>
+                </div>
+                <div class="console" id="console" style="flex: 1; min-height: 0;">
+                    <div>System Ready. Waiting for connection...</div>
+                </div>
+            </div>
+
+        </div>
+
+        <script src="js/main.js"></script>
+</body>
+
+</html>

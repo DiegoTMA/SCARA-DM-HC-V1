@@ -1,0 +1,487 @@
+/* --- CORE LAYOUT (NEON STYLE) --- */
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background: #121212;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 8px;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 35px;
+    padding: 0 5px;
+    margin-bottom: 5px;
+    flex: 0 0 auto;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #00aaff;
+    text-shadow: 0 0 10px rgba(0, 170, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Layout */
+.main-container {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Left Column */
+.col-views {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+}
+
+.view-row {
+    flex: 1;
+    display: flex;
+    gap: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.view-box {
+    flex: 1;
+    cursor: crosshair;
+    border: 1px solid #333;
+    background: #181818;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.border-blue {
+    border-bottom: 2px solid #007acc;
+}
+
+.border-green {
+    border-bottom: 2px solid #27ae60;
+}
+
+/* --- MODERN SLIDERS CSS --- */
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+    margin: 0;
+}
+
+input[type=range]:focus {
+    outline: none;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    cursor: pointer;
+    background: #333;
+    border-radius: 3px;
+    border: 1px solid #444;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: #00aaff;
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -5px;
+    box-shadow: 0 0 8px rgba(0, 170, 255, 0.8);
+    transition: transform 0.1s, background 0.1s;
+    border: 1px solid #fff;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: #fff;
+}
+
+/* Vertical Sliders Wrapper & Logic */
+.z-control-box {
+    width: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 5px 0;
+    flex: 0 0 50px;
+    position: relative;
+}
+
+.z-label {
+    font-size: 0.7rem;
+    font-weight: bold;
+    margin-bottom: 2px;
+    z-index: 2;
+}
+
+.z-val {
+    font-size: 0.7rem;
+    color: #fff;
+    margin-top: 2px;
+    font-family: 'Consolas', monospace;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.vertical-slider-wrapper {
+    flex: 1;
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+input[type=range].vertical {
+    position: absolute;
+    transform: rotate(-90deg);
+    transform-origin: center;
+}
+
+.z-monitor .z-label,
+.z-monitor .z-val {
+    color: #27ae60 !important;
+}
+
+.z-monitor input[type=range]::-webkit-slider-thumb {
+    background: #27ae60;
+    box-shadow: 0 0 8px rgba(39, 174, 96, 0.8);
+    cursor: default;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.overlay-label {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    pointer-events: none;
+    color: #ddd;
+    border-left: 3px solid transparent;
+}
+
+.lbl-ghost {
+    border-color: #007acc;
+}
+
+.lbl-real {
+    border-color: #27ae60;
+}
+
+/* --- RIGHT COLUMN: CONTROLS --- */
+.col-controls {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 320px;
+    background: #1e1e1e;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    height: 100%;
+    overflow: hidden;
+}
+
+.row-group {
+    display: flex;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.fill {
+    flex: 1;
+}
+
+button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+    filter: grayscale(1);
+    background: #333 !important;
+    color: #777 !important;
+}
+
+.btn-main {
+    background: linear-gradient(135deg, #8e44ad, #3498db);
+    font-size: 0.95rem;
+    padding: 12px;
+}
+
+.btn-green {
+    background: #27ae60;
+}
+
+.btn-red {
+    background: #c0392b;
+}
+
+.btn-orange {
+    background: #d35400;
+}
+
+.btn-purple {
+    background: #6c3483;
+}
+
+.btn-blue {
+    background: #007acc;
+}
+
+.btn-cyan {
+    background: #17a2b8;
+    color: #fff;
+}
+
+.btn-rec {
+    background: #7f8c8d;
+    color: white;
+}
+
+/* Inputs Grid */
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: #252525;
+    padding: 8px;
+    border-radius: 5px;
+    flex: 0 0 auto;
+}
+
+.data-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.data-cell label {
+    font-size: 0.7rem;
+    color: #888;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input[type=number] {
+    width: 100%;
+    background: #111;
+    border: 1px solid #444;
+    color: #0af;
+    padding: 4px;
+    text-align: center;
+    font-size: 0.9rem;
+    border-radius: 3px;
+    font-family: 'Consolas', monospace;
+}
+
+input[type=text] {
+    background: #111;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 6px;
+    font-size: 0.85rem;
+    width: 100%;
+    border-radius: 3px;
+    font-family: 'Consolas', monospace;
+}
+
+input:focus {
+    border-color: #00aaff;
+    outline: none;
+}
+
+/* Sliders Rows */
+.slider-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #252525;
+    padding: 5px 10px;
+    border-radius: 5px;
+    flex: 0 0 auto;
+}
+
+.slider-row label {
+    font-size: 0.75rem;
+    width: 55px;
+    color: #bbb;
+    font-weight: 600;
+}
+
+.val-disp {
+    font-size: 0.8rem;
+    width: 35px;
+    text-align: right;
+    color: #0af;
+    font-family: 'Consolas', monospace;
+}
+
+/* Sequence */
+.seq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #252525;
+    padding: 6px;
+    border-radius: 5px;
+    flex: 1;
+    min-height: 0;
+}
+
+.seq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+    flex: 0 0 auto;
+}
+
+.seq-header span {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #ccc;
+}
+
+.seq-list {
+    flex: 1;
+    overflow-y: auto;
+    background: #181818;
+    border: 1px solid #333;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    padding: 2px;
+    font-family: 'Consolas', monospace;
+}
+
+.seq-item {
+    padding: 3px 6px;
+    border-bottom: 1px solid #222;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    color: #999;
+}
+
+.seq-item:hover {
+    background: #333;
+    color: #fff;
+}
+
+.seq-active {
+    background: #005f9e;
+    color: #fff;
+}
+
+.seq-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.seq-list::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 3px;
+}
+
+/* Console */
+.console {
+    flex: 0 0 120px;
+    background: #0a0a0a;
+    color: #0f0;
+    font-family: 'Consolas', monospace;
+    padding: 8px;
+    overflow-y: auto;
+    border: 1px solid #333;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+    min-height: 50px;
+    line-height: 1.4;
+}
+
+.console div {
+    border-bottom: 1px solid #151515;
+}
+
+.status-txt {
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.st-disc {
+    color: #ff4444;
+}
+
+.st-conn {
+    color: #00ff88;
+}
+
+.st-warn {
+    color: #f1c40f;
+}
+
+.mon-active {
+    color: #00ff88;
+    font-size: 0.65rem;
+    animation: blink 1s infinite;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.3;
+    }
+}
