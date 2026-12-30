@@ -1,0 +1,64 @@
+{
+  "fuente": "Informe Inventor usuario tras tuerca y polea",
+  "fecha": "2026-10-30",
+  "documento": "brazo completo sin carro analisis_CPY/brazo completo sin carro analisis_CPY:1",
+  "masa_lbmass": 3.073,
+  "masa_aproximada_g": 1393.88935301,
+  "masa_objetivo_g": 1392,
+  "diferencia_g": 1.8893530099999225,
+  "densidad_g_cm3": 1,
+  "volumen_in3": 85.081,
+  "area_in2": 880.096,
+  "COG_in_marco_ocurrencia": [
+    -10.221,
+    9.606,
+    -1.612
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      10.91,
+      -14.932,
+      1.715
+    ],
+    [
+      -14.932,
+      60.42,
+      0.392
+    ],
+    [
+      1.715,
+      0.392,
+      64.683
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      302.442,
+      286.769,
+      -48.921
+    ],
+    [
+      286.769,
+      389.428,
+      47.981
+    ],
+    [
+      -48.921,
+      47.981,
+      669.249
+    ]
+  ],
+  "principales_lbmass_in2": [
+    6.702,
+    64.54,
+    64.771
+  ],
+  "rotacion_deg": [
+    -21.52,
+    -7.48,
+    -13.78
+  ],
+  "convencion": "negative integral",
+  "estado": "Masa C cercana a pesaje tras correcciones; no insistir en reajuste por diferencia de unos2g frente a estimaciones mayores",
+  "error_relativo_masa_pct": 0.355978
+}

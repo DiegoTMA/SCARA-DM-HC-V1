@@ -1,0 +1,18 @@
+{
+  "fuente_materiales": "Identificacion del usuario: tuerca bronce, polea probablemente aluminio",
+  "metodo": "Densidades nominales estimadas aplicadas a geometria CAD completa; aleaciones exactas no verificadas",
+  "tuerca": {
+    "material_propuesto": "Tuerca_bronce_estimado",
+    "densidad_g_cm3": 8.8,
+    "masa_estimada_g": 13.566097600000003,
+    "aumento_g": 12.024495600000002
+  },
+  "polea": {
+    "material_propuesto": "Polea_aluminio_estimado",
+    "densidad_g_cm3": 2.7,
+    "masa_estimada_g": 3.3173604000000005,
+    "aumento_por_ocurrencia_g": 2.0149892800000004
+  },
+  "estado": "Calculado para ajuste manual; propagacion pendiente",
+  "nota": "Archivo GT2 16T Pulley_CPY puede estar compartido entre carro y brazo. Verificar masas C y D despues de aplicar."
+}

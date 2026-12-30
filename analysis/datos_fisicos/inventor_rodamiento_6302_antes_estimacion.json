@@ -1,0 +1,64 @@
+{
+  "fuente": "Informe Inventor pegado por usuario",
+  "fecha": "2026-10-30",
+  "componente": "6302 bearing_CPY/6302 bearing_CPY:1",
+  "material": "Generic",
+  "densidad_g_cm3": 1,
+  "masa_reportada_lbmass": 0.023,
+  "masa_por_volumen_y_densidad_g": 10.549972,
+  "volumen_mm3": 10549.972,
+  "area_mm2": 7584.569,
+  "COG_mm_marco_ocurrencia": [
+    -88.2,
+    238.502,
+    -49.15
+  ],
+  "tensor_COG_lbmass_mm2": [
+    [
+      3.39,
+      0,
+      0
+    ],
+    [
+      0,
+      6.161,
+      0
+    ],
+    [
+      0,
+      0,
+      3.39
+    ]
+  ],
+  "tensor_global_lbmass_mm2": [
+    [
+      1382.609,
+      489.268,
+      -100.827
+    ],
+    [
+      489.268,
+      243.283,
+      272.647
+    ],
+    [
+      -100.827,
+      272.647,
+      1507.357
+    ]
+  ],
+  "principales_lbmass_mm2": [
+    3.39,
+    6.161,
+    3.39
+  ],
+  "rotacion_rad": [
+    0,
+    0.57,
+    0
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.183442,
+  "estado": "Referencia CAD antes de ajuste del grupo carro; masa fisica individual no medida",
+  "siguiente_paso": "Obtener informe bearing_6817_CPY:1; revisar si archivo compartido antes de cambiar material"
+}

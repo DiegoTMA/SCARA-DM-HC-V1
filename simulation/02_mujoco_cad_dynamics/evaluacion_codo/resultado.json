@@ -1,0 +1,84 @@
+{
+  "status": "provisional_two_axis_checks_passed",
+  "mujoco": "3.16.0",
+  "simulated_time_s": 20.99999999999924,
+  "steps": 10500,
+  "segments": [
+    {
+      "target_S_deg": 0,
+      "target_E_deg": 0,
+      "final_errors_deg": [
+        0.0,
+        0.0
+      ],
+      "peak_S_deviation_from_target_deg": 0.0
+    },
+    {
+      "target_S_deg": 0,
+      "target_E_deg": 30,
+      "final_errors_deg": [
+        4.68428157961879e-06,
+        6.651228034115775e-06
+      ],
+      "peak_S_deviation_from_target_deg": 2.165424397717525
+    },
+    {
+      "target_S_deg": 0,
+      "target_E_deg": -30,
+      "final_errors_deg": [
+        8.818988054974444e-06,
+        1.3108242320925001e-05
+      ],
+      "peak_S_deviation_from_target_deg": 4.301745806463671
+    },
+    {
+      "target_S_deg": 0,
+      "target_E_deg": 60,
+      "final_errors_deg": [
+        2.0753276114808802e-06,
+        1.8675594262163031e-06
+      ],
+      "peak_S_deviation_from_target_deg": 6.262701262849586
+    },
+    {
+      "target_S_deg": 0,
+      "target_E_deg": -60,
+      "final_errors_deg": [
+        2.3976459660119785e-06,
+        1.9946652329849712e-06
+      ],
+      "peak_S_deviation_from_target_deg": 7.760527777238554
+    },
+    {
+      "target_S_deg": 20,
+      "target_E_deg": 30,
+      "final_errors_deg": [
+        9.520469351542715e-06,
+        1.2689436115209674e-05
+      ],
+      "peak_S_deviation_from_target_deg": 19.982813147076296
+    },
+    {
+      "target_S_deg": 0,
+      "target_E_deg": 0,
+      "final_errors_deg": [
+        4.8406282583202035e-06,
+        1.6317945725404894e-06
+      ],
+      "peak_S_deviation_from_target_deg": 19.97741604391759
+    }
+  ],
+  "max_mount_pose_error": 0.0,
+  "peak_torques_Nm": [
+    1.396263070852065,
+    0.8
+  ],
+  "physical_parameters_validated": false,
+  "collision_validation": false,
+  "hardware_connected": false,
+  "input_sha256": {
+    "scara_v1_codo_dinamico.xml": "2c70c86224180c989eb130d31d0fc85664776511963dd43bc91cf9404e4c8c60",
+    "parametros_codo_provisionales.json": "d3665091bab81951853ce0978ffb905c030de841bbc903ae1f0bf18e9bea2f81",
+    "simular_codo.py": "b2968a38934528d378a7cfe985b4835f6083dc601a5d2e944fc0f1958131845a"
+  }
+}

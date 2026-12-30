@@ -1,0 +1,121 @@
+{
+  "fuente": "Informes Inventor pegados por usuario",
+  "fecha": "2026-10-30",
+  "convencion": "negative integral",
+  "tuerca": {
+    "componente": "Nut Lead Screw T8-Pitch2_CPY/Nut Lead Screw T8-Pitch2_CPY:1",
+    "material_actual": "Generic",
+    "densidad_actual_g_cm3": 1,
+    "masa_reportada_lbmass": 0.003,
+    "volumen_mm3": 1541.602,
+    "area_mm2": 1907.435,
+    "COG_mm": [
+      -1.925,
+      231.476,
+      -49.15
+    ],
+    "tensor_COG_lbmass_mm2": [
+      [
+        0.129,
+        0,
+        0
+      ],
+      [
+        0,
+        0.174,
+        0
+      ],
+      [
+        0,
+        0,
+        0.129
+      ]
+    ],
+    "tensor_global_lbmass_mm2": [
+      [
+        190.443,
+        1.514,
+        -0.322
+      ],
+      [
+        1.514,
+        8.397,
+        38.667
+      ],
+      [
+        -0.322,
+        38.667,
+        182.245
+      ]
+    ],
+    "principales_lbmass_mm2": [
+      0.129,
+      0.174,
+      0.129
+    ],
+    "rotacion_rad": [
+      0,
+      -0.69,
+      0
+    ],
+    "error_relativo_masa_pct": 0.238158
+  },
+  "polea": {
+    "componente": "GT2 16T Pulley_CPY/GT2 16T Pulley_CPY:1",
+    "material_actual": "ABS Plastic",
+    "densidad_actual_g_cm3": 1.06,
+    "masa_reportada_kg": 0.001,
+    "volumen_mm3": 1228.652,
+    "area_mm2": 1318.573,
+    "COG_mm": [
+      31.333,
+      222.512,
+      -49.065
+    ],
+    "tensor_COG_kg_mm2": [
+      [
+        0.041,
+        0,
+        0
+      ],
+      [
+        0,
+        0.031,
+        0
+      ],
+      [
+        0,
+        0,
+        0.041
+      ]
+    ],
+    "tensor_global_kg_mm2": [
+      [
+        67.659,
+        -9.08,
+        2.002
+      ],
+      [
+        -9.08,
+        4.445,
+        14.219
+      ],
+      [
+        2.002,
+        14.219,
+        65.802
+      ]
+    ],
+    "principales_kg_mm2": [
+      0.041,
+      0.031,
+      0.041
+    ],
+    "rotacion_deg": [
+      3.19,
+      43.81,
+      2.27
+    ],
+    "error_relativo_masa_pct": 0.221147
+  }
+}

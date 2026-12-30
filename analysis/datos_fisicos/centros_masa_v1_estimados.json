@@ -1,0 +1,74 @@
+{
+  "estado": "Estimacion historica previa al cambio de motores. No usar con informes CAD actualizados.",
+  "metodo": "COM separado=(M_exterior*COM_exterior-M_interior*COM_interior)/(M_exterior-M_interior) usando masas CAD. Pesos reales asignados aparte por resta de mediciones anidadas.",
+  "supuesto": "Informes en misma pose y mismo marco CAD; la copia conservo posiciones",
+  "conversion_marco": "Mundo=(CAD_X,-CAD_Z,CAD_Y) con mm->m",
+  "grupos": [
+    {
+      "grupo": "pinza_con_soporte",
+      "masa_real_kg": 0.18,
+      "masa_CAD_separada_kg": 0.196859,
+      "centro_CAD_mm": [
+        -452.501,
+        170.18,
+        -36.906
+      ],
+      "centro_mundo_m": [
+        -0.452501,
+        0.036906,
+        0.17018
+      ]
+    },
+    {
+      "grupo": "segundo_brazo_sin_pinza",
+      "masa_real_kg": 0.328,
+      "masa_CAD_separada_kg": 0.535239,
+      "centro_CAD_mm": [
+        -316.729,
+        223.752,
+        -38.226
+      ],
+      "centro_mundo_m": [
+        -0.316729,
+        0.038226,
+        0.223752
+      ]
+    },
+    {
+      "grupo": "primer_brazo_con_planetario_codo",
+      "masa_real_kg": 0.884,
+      "masa_CAD_separada_kg": 0.724841,
+      "centro_CAD_mm": [
+        -213.349,
+        269.08,
+        -42.109
+      ],
+      "centro_mundo_m": [
+        -0.213349,
+        0.042109,
+        0.26908
+      ]
+    },
+    {
+      "grupo": "carro_con_planetario_hombro",
+      "masa_real_kg": 0.982,
+      "masa_CAD_separada_kg": 0.620061,
+      "centro_CAD_mm": [
+        -44.868,
+        251.945,
+        -49.226
+      ],
+      "centro_mundo_m": [
+        -0.044868,
+        0.049226,
+        0.251945
+      ]
+    }
+  ],
+  "pendientes": [
+    "Verificar marcos CAD y pose de los cuatro informes",
+    "Revisar cuerpos de servos y salida de reductores",
+    "Calcular inercia por cuerpo y posiciones locales del MJCF",
+    "Validar con motor fisico MuJoCo"
+  ]
+}

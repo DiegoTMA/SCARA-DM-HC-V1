@@ -1,0 +1,591 @@
+{
+  "source_archive": "C:\\Users\\hanso\\Desktop\\archivos scara entrenamiento\\Scara DM-HC V1.2.zip",
+  "files": 134,
+  "uncompressed_bytes": 502161451,
+  "extension_counts": {
+    ".ipt": 100,
+    ".step": 10,
+    ".stp": 6,
+    ".dwfx": 1,
+    ".dwg": 2,
+    ".tmp": 1,
+    ".zip": 1,
+    ".f3d": 1,
+    ".pdf": 1,
+    ".stl": 2,
+    ".iam": 8,
+    ".exe": 1
+  },
+  "assemblies_and_projects": [
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Assembly1.0006.iam",
+      "bytes": 7014912
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Assembly1.0010.iam",
+      "bytes": 7137280
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/PLanetary Gearbox.0028.iam",
+      "bytes": 1271296
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/PLanetary Gearbox_CPY.0008.iam",
+      "bytes": 1989120
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Scara DM-HC.0160.iam",
+      "bytes": 14120448
+    },
+    {
+      "path": "Scara DM-HC V1.2/PLanetary Gearbox.iam",
+      "bytes": 810496
+    },
+    {
+      "path": "Scara DM-HC V1.2/PLanetary Gearbox_CPY.iam",
+      "bytes": 1398784
+    },
+    {
+      "path": "Scara DM-HC V1.2/Scara DM-HC.iam",
+      "bytes": 13833216
+    }
+  ],
+  "file_list": [
+    {
+      "path": "Scara DM-HC V1.2/2040 Aluminim profile.ipt",
+      "bytes": 315904
+    },
+    {
+      "path": "Scara DM-HC V1.2/6002/6002/6002.ipt",
+      "bytes": 379904
+    },
+    {
+      "path": "Scara DM-HC V1.2/608ZZ flat axle bearing v3.ipt",
+      "bytes": 1664512
+    },
+    {
+      "path": "Scara DM-HC V1.2/6302 bearing/6302 bearing/6302 bearing.ipt",
+      "bytes": 291328
+    },
+    {
+      "path": "Scara DM-HC V1.2/907/907/907.ipt",
+      "bytes": 326144
+    },
+    {
+      "path": "Scara DM-HC V1.2/907.STEP",
+      "bytes": 676956
+    },
+    {
+      "path": "Scara DM-HC V1.2/AC Input Connector and Switch.STEP",
+      "bytes": 374785
+    },
+    {
+      "path": "Scara DM-HC V1.2/AC-14-F18.STEP",
+      "bytes": 374785
+    },
+    {
+      "path": "Scara DM-HC V1.2/Arduino_Mega.STEP",
+      "bytes": 4306591
+    },
+    {
+      "path": "Scara DM-HC V1.2/AssembledAdafruitStepperHat/AssembledAdafruitStepperHat/AssembledAdafruitStepperHat.ipt",
+      "bytes": 821248
+    },
+    {
+      "path": "Scara DM-HC V1.2/AssembledAdafruitStepperHat.STEP",
+      "bytes": 3649368
+    },
+    {
+      "path": "Scara DM-HC V1.2/Base-new.ipt",
+      "bytes": 1632768
+    },
+    {
+      "path": "Scara DM-HC V1.2/Base.ipt",
+      "bytes": 426496
+    },
+    {
+      "path": "Scara DM-HC V1.2/bearing_6809/bearing_6809/bearing_6809.ipt",
+      "bytes": 643072
+    },
+    {
+      "path": "Scara DM-HC V1.2/bearing_6817.ipt",
+      "bytes": 762880
+    },
+    {
+      "path": "Scara DM-HC V1.2/Bottom Lid.ipt",
+      "bytes": 1250816
+    },
+    {
+      "path": "Scara DM-HC V1.2/Bottom LidOK.ipt",
+      "bytes": 1396736
+    },
+    {
+      "path": "Scara DM-HC V1.2/Brazo/Brazo/Brazo.ipt",
+      "bytes": 1274880
+    },
+    {
+      "path": "Scara DM-HC V1.2/Brazo/Brazo/OldVersions/Brazo.0019.ipt",
+      "bytes": 1273344
+    },
+    {
+      "path": "Scara DM-HC V1.2/Brazo/MakerBot_Endstop.ipt",
+      "bytes": 312320
+    },
+    {
+      "path": "Scara DM-HC V1.2/Brazo.stp",
+      "bytes": 503477
+    },
+    {
+      "path": "Scara DM-HC V1.2/Brazo1.ipt",
+      "bytes": 1930752
+    },
+    {
+      "path": "Scara DM-HC V1.2/Brazo1_CPY.ipt",
+      "bytes": 1225728
+    },
+    {
+      "path": "Scara DM-HC V1.2/Carrier.ipt",
+      "bytes": 145408
+    },
+    {
+      "path": "Scara DM-HC V1.2/Carrier_CPY.ipt",
+      "bytes": 141824
+    },
+    {
+      "path": "Scara DM-HC V1.2/Connector.ipt",
+      "bytes": 375296
+    },
+    {
+      "path": "Scara DM-HC V1.2/Cover Arm1.ipt",
+      "bytes": 627200
+    },
+    {
+      "path": "Scara DM-HC V1.2/Cover-New.ipt",
+      "bytes": 173056
+    },
+    {
+      "path": "Scara DM-HC V1.2/CoverArm2.dwfx",
+      "bytes": 32743
+    },
+    {
+      "path": "Scara DM-HC V1.2/CoverArm2.ipt",
+      "bytes": 960512
+    },
+    {
+      "path": "Scara DM-HC V1.2/Drawings/OldVersions/Cover-New.0001.ipt",
+      "bytes": 153600
+    },
+    {
+      "path": "Scara DM-HC V1.2/Drawings/OldVersions/Shoulder.0013.dwg",
+      "bytes": 1780384
+    },
+    {
+      "path": "Scara DM-HC V1.2/Drawings/~Shoulder.dwg.3468.tmp",
+      "bytes": 601600
+    },
+    {
+      "path": "Scara DM-HC V1.2/esp32-cam-case-model_files.zip",
+      "bytes": 1343798
+    },
+    {
+      "path": "Scara DM-HC V1.2/Extremo Efector.ipt",
+      "bytes": 1319936
+    },
+    {
+      "path": "Scara DM-HC V1.2/Flexible_coupling_for_3d_print.ipt",
+      "bytes": 515584
+    },
+    {
+      "path": "Scara DM-HC V1.2/Fused switch AC 250V male socket AC 08 by proma/Fused switch AC 250V male socket AC 08 by proma/Fused switch AC 250V male socket .ipt",
+      "bytes": 743936
+    },
+    {
+      "path": "Scara DM-HC V1.2/Fused switch AC 250V male socket AC 08 by proma.STEP",
+      "bytes": 3352499
+    },
+    {
+      "path": "Scara DM-HC V1.2/Gobilda Plastic Servo Hub/Gobilda Plastic Servo Hub/Gobilda Plastic Servo Hub.ipt",
+      "bytes": 247808
+    },
+    {
+      "path": "Scara DM-HC V1.2/grbk/grbk/grbk.ipt",
+      "bytes": 2129408
+    },
+    {
+      "path": "Scara DM-HC V1.2/grbk/grbk/OldVersions/grbk.0010.ipt",
+      "bytes": 2123776
+    },
+    {
+      "path": "Scara DM-HC V1.2/grbk.STEP",
+      "bytes": 2679791
+    },
+    {
+      "path": "Scara DM-HC V1.2/GT2 16T Pulley.ipt",
+      "bytes": 485376
+    },
+    {
+      "path": "Scara DM-HC V1.2/GT2 Belt Generator.f3d",
+      "bytes": 427670
+    },
+    {
+      "path": "Scara DM-HC V1.2/GT2 idler pulley (5 mm bore) v1/GT2 idler pulley (5 mm bore) v1/GT2 idler pulley (5 mm bore) v1.ipt",
+      "bytes": 173568
+    },
+    {
+      "path": "Scara DM-HC V1.2/GT2 idler pulley (5 mm bore) v1.step",
+      "bytes": 26353
+    },
+    {
+      "path": "Scara DM-HC V1.2/Horas De Trabajo.pdf",
+      "bytes": 619082
+    },
+    {
+      "path": "Scara DM-HC V1.2/M3x10 Philips Screw.stp",
+      "bytes": 738116
+    },
+    {
+      "path": "Scara DM-HC V1.2/MakerBot_Endstop.stl",
+      "bytes": 1076984
+    },
+    {
+      "path": "Scara DM-HC V1.2/MG995/MG995/MG995.ipt",
+      "bytes": 762880
+    },
+    {
+      "path": "Scara DM-HC V1.2/Nut Lead Screw T8-Pitch2.ipt",
+      "bytes": 473600
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/2040 Aluminim profile.0008.ipt",
+      "bytes": 318464
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Assembly1.0006.iam",
+      "bytes": 7014912
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Assembly1.0010.iam",
+      "bytes": 7137280
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Base-new.0034.ipt",
+      "bytes": 1632256
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Base.0001.ipt",
+      "bytes": 424448
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/bearing_6817.0002.ipt",
+      "bytes": 762880
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Bottom Lid.0038.ipt",
+      "bytes": 1246720
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Brazo1.0057.ipt",
+      "bytes": 1852416
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Brazo1_CPY.0037.ipt",
+      "bytes": 1303040
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Connector.0004.ipt",
+      "bytes": 480256
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Cover Arm1.0026.ipt",
+      "bytes": 642048
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Cover-New.0003.ipt",
+      "bytes": 228352
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/CoverArm2.0019.ipt",
+      "bytes": 1063424
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Extremo Efector.0021.ipt",
+      "bytes": 1316864
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Hombro.0004.ipt",
+      "bytes": 425984
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Nut Lead Screw T8-Pitch2.0003.ipt",
+      "bytes": 466432
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Part14.0009.ipt",
+      "bytes": 875008
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Part15.0009.ipt",
+      "bytes": 376832
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Part16.0005.ipt",
+      "bytes": 1161216
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Part16_CPY.0002.ipt",
+      "bytes": 401408
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Part19.0010.ipt",
+      "bytes": 235008
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Planet 2 17t_CPY.0001.ipt",
+      "bytes": 317952
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Planet 3 17t_CPY.0001.ipt",
+      "bytes": 317952
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Planet 4 17t_CPY.0001.ipt",
+      "bytes": 369152
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/PLanetary Gearbox.0028.iam",
+      "bytes": 1271296
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/PLanetary Gearbox_CPY.0008.iam",
+      "bytes": 1989120
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Plantet 1 17t_CPY.0001.ipt",
+      "bytes": 340480
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Ring 45t.0004.ipt",
+      "bytes": 801280
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Ring 45t_CPY.0001.ipt",
+      "bytes": 718848
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Scara DM-HC.0160.iam",
+      "bytes": 14120448
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Shoulder.0064.ipt",
+      "bytes": 1804288
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Steel rod 12mm.0002.ipt",
+      "bytes": 139776
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Stepper Motor Nema 17_.0003.ipt",
+      "bytes": 886784
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Sun Gear.0004.ipt",
+      "bytes": 898048
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Sun Gear_CPY.0002.ipt",
+      "bytes": 252928
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/T8x 500mmLeadScrew.0006.ipt",
+      "bytes": 926720
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/ToolHead.0004.ipt",
+      "bytes": 288256
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/Top lid.0012.ipt",
+      "bytes": 717824
+    },
+    {
+      "path": "Scara DM-HC V1.2/OldVersions/V Wheel.0003.ipt",
+      "bytes": 188928
+    },
+    {
+      "path": "Scara DM-HC V1.2/Parametric GT2 pulley v3 v1.ipt",
+      "bytes": 898560
+    },
+    {
+      "path": "Scara DM-HC V1.2/Part12.ipt",
+      "bytes": 89600
+    },
+    {
+      "path": "Scara DM-HC V1.2/Part14.ipt",
+      "bytes": 824320
+    },
+    {
+      "path": "Scara DM-HC V1.2/Part15.ipt",
+      "bytes": 379392
+    },
+    {
+      "path": "Scara DM-HC V1.2/Part16.ipt",
+      "bytes": 1058816
+    },
+    {
+      "path": "Scara DM-HC V1.2/Part16_CPY.ipt",
+      "bytes": 1066496
+    },
+    {
+      "path": "Scara DM-HC V1.2/Part19.ipt",
+      "bytes": 241152
+    },
+    {
+      "path": "Scara DM-HC V1.2/Planet 2 17t.ipt",
+      "bytes": 410624
+    },
+    {
+      "path": "Scara DM-HC V1.2/Planet 2 17t_CPY.ipt",
+      "bytes": 388096
+    },
+    {
+      "path": "Scara DM-HC V1.2/Planet 3 17t.ipt",
+      "bytes": 411136
+    },
+    {
+      "path": "Scara DM-HC V1.2/Planet 3 17t_CPY.ipt",
+      "bytes": 388608
+    },
+    {
+      "path": "Scara DM-HC V1.2/Planet 4 17t.ipt",
+      "bytes": 467456
+    },
+    {
+      "path": "Scara DM-HC V1.2/Planet 4 17t_CPY.ipt",
+      "bytes": 437248
+    },
+    {
+      "path": "Scara DM-HC V1.2/PLanetary Gearbox v3.ipt",
+      "bytes": 1802752
+    },
+    {
+      "path": "Scara DM-HC V1.2/PLanetary Gearbox.iam",
+      "bytes": 810496
+    },
+    {
+      "path": "Scara DM-HC V1.2/PLanetary Gearbox.stp",
+      "bytes": 9484569
+    },
+    {
+      "path": "Scara DM-HC V1.2/PLanetary Gearbox_CPY.iam",
+      "bytes": 1398784
+    },
+    {
+      "path": "Scara DM-HC V1.2/Plantet 1 17t.ipt",
+      "bytes": 418816
+    },
+    {
+      "path": "Scara DM-HC V1.2/Plantet 1 17t_CPY.ipt",
+      "bytes": 410624
+    },
+    {
+      "path": "Scara DM-HC V1.2/Plato 3 v1.step",
+      "bytes": 16160484
+    },
+    {
+      "path": "Scara DM-HC V1.2/Raspberry Pi 4 Model B/Raspberry Pi 4 Model B/Raspberry Pi 4 Model B.ipt",
+      "bytes": 7660032
+    },
+    {
+      "path": "Scara DM-HC V1.2/Raspberry Pi 4 Model B.STEP",
+      "bytes": 32741411
+    },
+    {
+      "path": "Scara DM-HC V1.2/RepRap/MakerBot_Endstop.ipt",
+      "bytes": 312832
+    },
+    {
+      "path": "Scara DM-HC V1.2/RepRap/RepRap/RepRap.ipt",
+      "bytes": 10447872
+    },
+    {
+      "path": "Scara DM-HC V1.2/RepRap.stp",
+      "bytes": 14859506
+    },
+    {
+      "path": "Scara DM-HC V1.2/Ring 45t.ipt",
+      "bytes": 844800
+    },
+    {
+      "path": "Scara DM-HC V1.2/Ring 45t_CPY.ipt",
+      "bytes": 802304
+    },
+    {
+      "path": "Scara DM-HC V1.2/Scara DM-HC.iam",
+      "bytes": 13833216
+    },
+    {
+      "path": "Scara DM-HC V1.2/Scara Drawings.dwg",
+      "bytes": 1709885
+    },
+    {
+      "path": "Scara DM-HC V1.2/scoped_dir18404_1717183432/Bambu_Studio_win-v02.03.01.51.exe",
+      "bytes": 266520768
+    },
+    {
+      "path": "Scara DM-HC V1.2/Shoulder.ipt",
+      "bytes": 1715200
+    },
+    {
+      "path": "Scara DM-HC V1.2/Shoulder.stp",
+      "bytes": 469772
+    },
+    {
+      "path": "Scara DM-HC V1.2/SOAP Fight Club.stl",
+      "bytes": 1233284
+    },
+    {
+      "path": "Scara DM-HC V1.2/Steel rod 12mm.ipt",
+      "bytes": 131072
+    },
+    {
+      "path": "Scara DM-HC V1.2/Steel rod 12mm_MIR.ipt",
+      "bytes": 90112
+    },
+    {
+      "path": "Scara DM-HC V1.2/Stepper Motor Nema 17_.ipt",
+      "bytes": 812544
+    },
+    {
+      "path": "Scara DM-HC V1.2/Sun Gear.ipt",
+      "bytes": 1082880
+    },
+    {
+      "path": "Scara DM-HC V1.2/Sun Gear_CPY.ipt",
+      "bytes": 859648
+    },
+    {
+      "path": "Scara DM-HC V1.2/T8 Nut 1.5.ipt",
+      "bytes": 651776
+    },
+    {
+      "path": "Scara DM-HC V1.2/T8x 500mmLeadScrew.ipt",
+      "bytes": 579072
+    },
+    {
+      "path": "Scara DM-HC V1.2/ToolHead.ipt",
+      "bytes": 207872
+    },
+    {
+      "path": "Scara DM-HC V1.2/Top lid.ipt",
+      "bytes": 709120
+    },
+    {
+      "path": "Scara DM-HC V1.2/Top lid.stp",
+      "bytes": 388118
+    },
+    {
+      "path": "Scara DM-HC V1.2/V Wheel.ipt",
+      "bytes": 188416
+    }
+  ]
+}

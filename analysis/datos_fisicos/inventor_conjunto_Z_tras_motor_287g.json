@@ -1,0 +1,66 @@
+{
+  "documento": "Conjunto_movil_Z_analisis",
+  "estado": "Informe posterior a material equivalente de motor; ajuste fisico global aun pendiente",
+  "masa_CAD_kg": 2.488,
+  "masa_medida_kg": 2.374,
+  "diferencia_CAD_menos_medida_g": 114,
+  "densidad_g_cm3": 1.275,
+  "area_mm2": 812921.429,
+  "volumen_mm3": 1951144.387,
+  "COG_mm_marco_informe": [
+    -188.929,
+    244.99,
+    -43.382
+  ],
+  "tensor_COG_kg_mm2": [
+    [
+      4554.143,
+      -6727.705,
+      1713.676
+    ],
+    [
+      -6727.705,
+      56475.309,
+      181.106
+    ],
+    [
+      1713.676,
+      181.106,
+      57639.543
+    ]
+  ],
+  "tensor_global_kg_mm2": [
+    [
+      158546.586,
+      108416.35,
+      -18675.583
+    ],
+    [
+      108416.35,
+      149952.842,
+      26620.454
+    ],
+    [
+      -18675.583,
+      26620.454,
+      295745.966
+    ]
+  ],
+  "principales_COG_kg_mm2": [
+    3641.596,
+    57329.139,
+    57698.261
+  ],
+  "rotacion_global_a_principal_deg": [
+    -5.51,
+    -2.53,
+    -7.05
+  ],
+  "error_relativo_masa_pct": 0.367002,
+  "convencion": "negative integral",
+  "aumento_masa_observado_g": 411,
+  "aumento_esperado_por_dos_motores_g": 410.82725,
+  "interpretacion": "Cambio de masa compatible con dos ocurrencias del motor compartido; confirmar que ambos motores fisicos son identicos al pesado",
+  "siguiente_paso": "Confirmar alcance de motor compartido; ajustar componentes impresos y servos con datos fisicos sin forzar masa total",
+  "advertencia_marcos": "Los centros e inercias del CAD previo ya no describen este conjunto actualizado. No mezclar informes anteriores con este para restar conjuntos."
+}

@@ -1,0 +1,64 @@
+{
+  "fuente": "Informe Inventor pegado por usuario",
+  "componente": "Extremo Efector_CPY/Extremo Efector_CPY:1",
+  "material": "Generic",
+  "densidad_g_cm3": 1.0,
+  "masa_reportada_kg": 0.079,
+  "masa_por_volumen_y_densidad_kg": 0.07871446,
+  "volumen_mm3": 78714.46,
+  "area_mm2": 33610.179,
+  "COG_mm_marco_ocurrencia": [
+    -447.468,
+    200.626,
+    -36.643
+  ],
+  "tensor_COG_kg_mm2": [
+    [
+      46.817,
+      -0.412,
+      0
+    ],
+    [
+      -0.412,
+      82.93,
+      -0.004
+    ],
+    [
+      0,
+      -0.004,
+      47.156
+    ]
+  ],
+  "tensor_global_kg_mm2": [
+    [
+      3320.836,
+      7066.087,
+      -1290.644
+    ],
+    [
+      7066.087,
+      15949.427,
+      578.668
+    ],
+    [
+      -1290.644,
+      578.668,
+      18976.291
+    ]
+  ],
+  "principales_kg_mm2": [
+    46.812,
+    82.934,
+    47.156
+  ],
+  "rotacion_global_a_principal_deg": [
+    0,
+    0.08,
+    -0.65
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.591312,
+  "estado": "Referencia CAD previa a ajuste estimado autorizado por usuario",
+  "masa_fisica_individual_g": null,
+  "metodo_pendiente": "Reparto geometrico estimado de 104 g entre montura y mecanismo; requiere informe grbk_CPY para determinar volumen y masas restantes sin duplicar servos"
+}

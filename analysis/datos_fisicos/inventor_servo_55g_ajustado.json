@@ -1,0 +1,47 @@
+{
+  "fuente": "Informe Inventor pegado por usuario",
+  "componente": "MG995_CPY/MG995_CPY:1",
+  "material": "Servo_55g_nominal",
+  "masa_nominal_objetivo_g": 55,
+  "masa_reportada_lbmass": 0.121,
+  "masa_medida_real_g": null,
+  "densidad_reportada_g_cm3": 1.791,
+  "densidad_introducida_g_cm3": 1.790984,
+  "volumen_mm3": 30709.378,
+  "centro_CAD_mm_marco_ocurrencia": [
+    -457.718,
+    199.891,
+    -36.52
+  ],
+  "tensor_COG_lbmass_mm2": [
+    [
+      18.452,
+      0.127,
+      0.149
+    ],
+    [
+      0.127,
+      20.682,
+      -0.003
+    ],
+    [
+      0.149,
+      -0.003,
+      31.206
+    ]
+  ],
+  "principales_lbmass_mm2": [
+    18.443,
+    20.689,
+    31.208
+  ],
+  "convencion": "negative integral",
+  "estado": "Aplicacion de material nominal confirmada; persistencia y segunda ocurrencia pendientes de comprobar",
+  "alcance": "Valor de ficha de 55 g autorizado por usuario; modelo real y peso de cada servo no confirmados",
+  "limitaciones": [
+    "Densidad uniforme equivalente; distribucion interna real no calibrada",
+    "No mezclar informes previos a ajustes con los actualizados",
+    "Coordenadas corresponden a ocurrencia seleccionada dentro del ensamblaje"
+  ],
+  "siguiente_paso": "Guardar y obtener informe actualizado de Pinza completa analisi_CPY para comprobar dos servos y preparar ajuste de componentes restantes"
+}

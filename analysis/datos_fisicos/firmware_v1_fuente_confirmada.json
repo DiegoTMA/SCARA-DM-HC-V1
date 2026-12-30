@@ -1,0 +1,60 @@
+{
+  "version": "SR-Code-V6.5",
+  "robot_version": "v1",
+  "user_confirmation": "Latest version actually used on SCARA v1, explicitly confirmed in this chat",
+  "source_directory": "C:\\Users\\hanso\\Downloads\\SR-Code-V6.5\\SR-Code-V6.5\\IDE-V6.5",
+  "role": "Authoritative firmware source for further review; code declarations are not independent physical measurements",
+  "files": [
+    {
+      "name": "IDE-V6.5.ino",
+      "sha256": "1526bdb43414994d2761d978ec4f69cd7f0f5c229b3403ea8a2f4ac96e874291",
+      "bytes": 1093
+    },
+    {
+      "name": "RobotConfig.h",
+      "sha256": "8919e2d3f0de5fa2f96be2ef73bf07c96fed332fa38b49b83adc2a3c78f9d34b",
+      "bytes": 1755
+    },
+    {
+      "name": "ScaraController.h",
+      "sha256": "2dce46e3ea5272cd95ac61447c08a9a5e1f9308a446440c5ede62c836239c620",
+      "bytes": 1924
+    },
+    {
+      "name": "ScaraController.cpp",
+      "sha256": "d62a40b0f2da85ff64de2a534283a4dd729d7c35d33291ad7d36578315ff7914",
+      "bytes": 23951
+    }
+  ],
+  "declared_config_expressions": {
+    "StepPerRev": "200.0",
+    "GEAR_RATIO": "35.637",
+    "MICROSTEP": "2.0",
+    "Z_StepPerMM": "100.0 * MICROSTEP",
+    "S_MIN": "-90",
+    "S_MAX": "90",
+    "E_MIN": "-180",
+    "E_MAX": "180",
+    "Z_MIN": "0",
+    "Z_MAX": "180",
+    "W_MIN": "0",
+    "W_MAX": "180",
+    "C_MIN_PERCENT": "0",
+    "C_MAX_PERCENT": "100",
+    "C_SERVO_OPEN": "20",
+    "C_SERVO_CLOSED": "120",
+    "HOMING_BACKOFF_DIST": "5.0",
+    "Z_HOMING_LIFT_MM": "100.0",
+    "S_HOMING_PARK_DEG": "0.0"
+  },
+  "declared_units": {
+    "S_and_E": "degrees",
+    "Z": "millimeters",
+    "W": "servo command degrees; transform to CAD wrist frame not calibrated",
+    "C": "percentage mapped to servo command degrees"
+  },
+  "physical_limits_validated": false,
+  "hardware_zero_to_cad_transform_validated": false,
+  "flashed_or_sent_commands": false,
+  "old_Scara_DM_HC_V1_ino": "old copy confirmed by user; excluded as current reference"
+}

@@ -1,0 +1,91 @@
+{
+  "fuente": "Informe Inventor copiado por usuario",
+  "componente": "brazo completo sin carro analisis/brazo completo sin carro analisis:1",
+  "alcance": "Conjunto anidado de primer brazo, planetario de codo, motor y componentes seleccionados, segundo brazo y pinza; excluye carro Z y planetario de hombro. Seleccion visual, tornilleria sin resolver.",
+  "densidad_g_cm3": 1.045,
+  "masa_lbmass": 3.212,
+  "masa_CAD_kg": 1.45693869244,
+  "masa_medida_kg": 1.392,
+  "area_in2": 880.096,
+  "volumen_in3": 85.081,
+  "COG_in_marco_informe": [
+    -11.167,
+    9.412,
+    -1.574
+  ],
+  "COG_m_marco_informe": [
+    -0.2836418,
+    0.23906480000000002,
+    -0.0399796
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      12.54,
+      -15.798,
+      1.549
+    ],
+    [
+      -15.798,
+      60.795,
+      0.377
+    ],
+    [
+      1.549,
+      0.377,
+      64.95
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      305.073,
+      321.85,
+      -54.9
+    ],
+    [
+      321.85,
+      469.363,
+      47.955
+    ],
+    [
+      -54.9,
+      47.955,
+      750.142
+    ]
+  ],
+  "momentos_principales_lbmass_in2": [
+    7.784,
+    65.52,
+    64.982
+  ],
+  "rotacion_global_a_principal_deg_segun_informe": [
+    8.88,
+    0.99,
+    -16.65
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.355978,
+  "estado": "Referencia CAD; no aplicada al XML. Materiales, distribucion real, referencias ausentes y marcos pendientes.",
+  "notas": [
+    "Masa medida anidada: los 1392 g ya incluyen el conjunto de 508 g y la pinza de 180 g.",
+    "No sumar las masas anidadas ni asignar su tensor agregado a un solo cuerpo articulado.",
+    "Referencias de tornillos aparecen con interrogacion en captura; no se verifico su contribucion al calculo.",
+    "Cercania entre masa CAD y masa medida no valida centro de gravedad ni inercias."
+  ],
+  "tensor_COG_kg_m2": [
+    [
+      0.0036697012540021674,
+      -0.004623121244874502,
+      0.0004532988231618308
+    ],
+    [
+      -0.004623121244874502,
+      0.017791027730228216,
+      0.0001103251493428084
+    ],
+    [
+      0.0004532988231618308,
+      0.0001103251493428084,
+      0.01900694549022654
+    ]
+  ]
+}

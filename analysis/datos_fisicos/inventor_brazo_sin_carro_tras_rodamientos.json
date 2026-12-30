@@ -1,0 +1,62 @@
+{
+  "fuente": "Informe Inventor del usuario tras corregir 6817 impreso",
+  "documento": "brazo completo sin carro analisis_CPY/brazo completo sin carro analisis_CPY:1",
+  "masa_reportada_lbmass": 2.931,
+  "masa_CAD_aproximada_g": 1329.4792364700002,
+  "masa_objetivo_medida_g": 1392,
+  "densidad_g_cm3": 0.953,
+  "volumen_in3": 85.081,
+  "area_in2": 880.096,
+  "COG_in_marco_ocurrencia": [
+    -10.376,
+    9.535,
+    -1.606
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      10.318,
+      -14.249,
+      1.597
+    ],
+    [
+      -14.249,
+      57.307,
+      0.367
+    ],
+    [
+      1.597,
+      0.367,
+      61.435
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      284.322,
+      275.697,
+      -47.249
+    ],
+    [
+      275.697,
+      380.393,
+      45.253
+    ],
+    [
+      -47.249,
+      45.253,
+      643.401
+    ]
+  ],
+  "principales_lbmass_in2": [
+    6.286,
+    61.264,
+    61.51
+  ],
+  "rotacion_deg": [
+    -18.24,
+    -6.66,
+    -14.26
+  ],
+  "convencion": "negative integral",
+  "estado": "Requiere reajuste de impresos tras corregir 6817 compartido",
+  "error_relativo_masa_pct": 0.355978
+}

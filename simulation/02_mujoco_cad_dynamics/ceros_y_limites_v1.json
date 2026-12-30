@@ -1,0 +1,177 @@
+{
+  "robot_version": "v1",
+  "firmware": "SR-Code-V6.5",
+  "source_files": [
+    {
+      "name": "IDE-V6.5.ino",
+      "sha256": "1526bdb43414994d2761d978ec4f69cd7f0f5c229b3403ea8a2f4ac96e874291",
+      "bytes": 1093
+    },
+    {
+      "name": "RobotConfig.h",
+      "sha256": "8919e2d3f0de5fa2f96be2ef73bf07c96fed332fa38b49b83adc2a3c78f9d34b",
+      "bytes": 1755
+    },
+    {
+      "name": "ScaraController.h",
+      "sha256": "2dce46e3ea5272cd95ac61447c08a9a5e1f9308a446440c5ede62c836239c620",
+      "bytes": 1924
+    },
+    {
+      "name": "ScaraController.cpp",
+      "sha256": "d62a40b0f2da85ff64de2a534283a4dd729d7c35d33291ad7d36578315ff7914",
+      "bytes": 23951
+    }
+  ],
+  "axes": {
+    "S": {
+      "name": "hombro",
+      "joint": "joint_1",
+      "unit": "deg",
+      "command_limits": [
+        -90,
+        90
+      ],
+      "switch_coordinate": 90,
+      "after_homing": 0,
+      "steps_per_unit": -39.596666666666664,
+      "physical_range_validated": false,
+      "cad_mapping": {
+        "command_at_cad_pose": -3.320720625740708,
+        "scene_sign": -1,
+        "validated": false,
+        "scale_to_mujoco": 0.017453292519943295,
+        "note": "q_CAD = scene_sign * (command - command_at_cad_pose) * scale_to_mujoco",
+        "status": "nominal_from_user_reference_and_cad_axes",
+        "sign_basis": "Top view: right-hand shoulder switch is +90 (clockwise); clockwise elbow switch is -180, so elbow positive is counterclockwise.",
+        "range_mujoco_rad": [
+          -1.6287538352529582,
+          1.5128388183368349
+        ]
+      }
+    },
+    "E": {
+      "name": "codo",
+      "joint": "joint_2",
+      "unit": "deg",
+      "command_limits": [
+        -180,
+        180
+      ],
+      "switch_coordinate": -180,
+      "after_homing": 0,
+      "steps_per_unit": 39.596666666666664,
+      "physical_range_validated": false,
+      "cad_mapping": {
+        "command_at_cad_pose": -2.6555138098960174,
+        "scene_sign": 1,
+        "validated": false,
+        "scale_to_mujoco": 0.017453292519943295,
+        "note": "q_CAD = scene_sign * (command - command_at_cad_pose) * scale_to_mujoco",
+        "sign_basis": "Top view: right-hand shoulder switch is +90 (clockwise); clockwise elbow switch is -180, so elbow positive is counterclockwise.",
+        "status": "nominal_from_user_reference_and_cad_axes",
+        "range_mujoco_rad": [
+          -3.0952451942749293,
+          3.1879401129046574
+        ]
+      }
+    },
+    "Z": {
+      "name": "elevacion_en_base",
+      "joint": "joint_z",
+      "unit": "mm",
+      "command_limits": [
+        0,
+        180
+      ],
+      "switch_coordinate": 0,
+      "after_homing": 100,
+      "steps_per_unit": 200,
+      "physical_range_validated": false,
+      "cad_mapping": {
+        "command_at_cad_pose": null,
+        "scene_sign": 1,
+        "validated": false,
+        "scale_to_mujoco": 0.001,
+        "note": "q_CAD = scene_sign * (command - command_at_cad_pose) * scale_to_mujoco",
+        "sign_basis": "Inferred from bottom reference, positive firmware Z departing that reference, and scene Z pointing upward. Physical/CAD offset still unknown."
+      },
+      "physical_switch_location": "bottom_confirmed_by_user",
+      "user_reported_travel_mm": 177.0,
+      "travel_provenance": "User stated Z travel is 17.7 cm; measurement method and uncertainty not supplied.",
+      "provisional_command_interval_mm": [
+        0,
+        177
+      ],
+      "provisional_interval_status": "Nominal interval for future simulation and control design; not applied to the CAD joint until the physical zero offset is known. Collision clearance not validated.",
+      "firmware_discrepancy_mm": 3.0
+    },
+    "W": {
+      "name": "muneca",
+      "joint": "joint_muneca",
+      "unit": "servo_command_deg",
+      "command_limits": [
+        0,
+        180
+      ],
+      "switch_coordinate": null,
+      "after_homing": null,
+      "after_homing_note": "Retains previous/restored command; constructor default is 90, not a homing result",
+      "physical_range_validated": false,
+      "cad_mapping": {
+        "command_at_cad_pose": null,
+        "scene_sign": null,
+        "validated": false,
+        "scale_to_mujoco": null,
+        "note": "W requires mechanical servo-angle calibration"
+      },
+      "reference_availability": "User does not currently have access to the robot, which is at university; postpone zero/sign/mechanical-range calibration.",
+      "current_simulation_treatment": "Fixed in imported CAD pose, not assumed to correspond to servo command 90 degrees."
+    },
+    "C": {
+      "name": "pinza",
+      "joint": null,
+      "unit": "percent",
+      "command_limits": [
+        0,
+        100
+      ],
+      "switch_coordinate": null,
+      "after_homing": 0,
+      "servo_commands_open_closed": [
+        20,
+        120
+      ],
+      "physical_range_validated": false
+    }
+  },
+  "cad_limits_applied": false,
+  "homing_switch_order": [
+    "Z",
+    "S",
+    "E"
+  ],
+  "notes": [
+    "Step-count signs are not scene rotation signs.",
+    "CAD zero means imported STEP posture.",
+    "EEPROM restores commands and counters; it does not independently measure physical position.",
+    "No hardware commands sent; v2 excluded."
+  ],
+  "user_reference_description": {
+    "position_feedback": "User describes endstop referencing followed by step counting, analogous to a 3D printer; not absolute position sensing.",
+    "Z_switch": "Bottom, near base; explicitly confirmed by user.",
+    "S_switch": "Viewed from above using a north-pointing arm as reference, at the far right. Exact angle relative to base/CAD still to establish.",
+    "E_switch": "Second arm folds back under the shoulder/first arm. User describes nearly 360 degrees of available movement.",
+    "S_E_zero_pose": "User described switch poses, not an explicit observation of the S=E=0 pose.",
+    "range_note": "Nearly 360 degrees is qualitative; does not independently validate the software endpoints or collision clearance.",
+    "E_to_switch_from_extended": "Clockwise viewed from above; explicitly confirmed by user."
+  },
+  "zero_pose_user_confirmation": "After homing both arms point north, extended, as shown in user photo.",
+  "nominal_north_definition": {
+    "method": "Scene convention: horizontal direction from Z screw axis to shoulder axis, continuing outward from column. User photo confirms extended posture; exact base alignment remains a visual approximation.",
+    "heading_world_rad": 3.1415926535897896,
+    "physically_measured": false
+  },
+  "partial_model_with_S_E_command_limits": "scara_v1_referencia_giros.xml",
+  "partial_model_note": "S/E command intervals transformed using nominal reference; Z and W remain without calibrated limits. No collision or physical validation."
+}

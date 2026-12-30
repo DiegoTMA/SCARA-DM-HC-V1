@@ -1,0 +1,1654 @@
+{
+  "robot_version": "v1",
+  "source_step_sha256": "600358127d7ac5953c46712f1b94002fb5d3eee3fc4b018ec4ab2ffd614f5bf1",
+  "method": "Analytic cylindrical surfaces from OCCT BRepAdaptor_Surface; no axis fitted from screenshots",
+  "frame": "CAD coordinates mm, converted to world meters by (x,-z,y)*0.001",
+  "axes": {
+    "joint_z": {
+      "type": "slide",
+      "point_cad_mm": [
+        -1.925000000002643,
+        296.10000000000895,
+        -49.1500000000001
+      ],
+      "direction_cad": [
+        0,
+        1,
+        0
+      ],
+      "point_world_m": [
+        -0.0019250000000026431,
+        0.049150000000000096,
+        0.29610000000000897
+      ],
+      "direction_world": [
+        0,
+        0,
+        1
+      ],
+      "supporting_instances": [
+        "0:1:1:1:204",
+        "0:1:1:3:1",
+        "0:1:1:1:205"
+      ],
+      "origin_note": "Axial height chosen on the infinite axis for visualization; does not establish a unique mechanical datum."
+    },
+    "joint_1": {
+      "type": "hinge",
+      "point_cad_mm": [
+        -88.2000000000058,
+        254.50219204385107,
+        -49.1500000000004
+      ],
+      "direction_cad": [
+        0,
+        1,
+        0
+      ],
+      "point_world_m": [
+        -0.0882000000000058,
+        0.049150000000000395,
+        0.25450219204385105
+      ],
+      "direction_world": [
+        0,
+        0,
+        1
+      ],
+      "supporting_instances": [
+        "0:1:1:1:2",
+        "0:1:1:1:207",
+        "0:1:1:1:214",
+        "0:1:1:64:1"
+      ],
+      "origin_note": "Axial height chosen on the infinite axis for visualization; does not establish a unique mechanical datum."
+    },
+    "joint_2": {
+      "type": "hinge",
+      "point_cad_mm": [
+        -267.89776806501214,
+        259.502192093853,
+        -38.7234880013774
+      ],
+      "direction_cad": [
+        0,
+        1,
+        0
+      ],
+      "point_world_m": [
+        -0.26789776806501214,
+        0.0387234880013774,
+        0.259502192093853
+      ],
+      "direction_world": [
+        0,
+        0,
+        1
+      ],
+      "supporting_instances": [
+        "0:1:1:1:1",
+        "0:1:1:1:207",
+        "0:1:1:1:213",
+        "0:1:1:47:1"
+      ],
+      "origin_note": "Axial height chosen on the infinite axis for visualization; does not establish a unique mechanical datum."
+    },
+    "joint_muneca": {
+      "type": "hinge",
+      "point_cad_mm": [
+        -447.8856368095887,
+        196.7521920938548,
+        -36.633726103970695
+      ],
+      "direction_cad": [
+        0,
+        1,
+        0
+      ],
+      "point_world_m": [
+        -0.4478856368095887,
+        0.0366337261039707,
+        0.1967521920938548
+      ],
+      "direction_world": [
+        0,
+        0,
+        1
+      ],
+      "supporting_instances": [
+        "0:1:1:1:4",
+        "0:1:1:1:213",
+        "0:1:1:1:215",
+        "0:1:1:1:197"
+      ],
+      "origin_note": "Axial height chosen on the infinite axis for visualization; does not establish a unique mechanical datum."
+    }
+  },
+  "axis_distances_m": {
+    "shoulder_to_elbow": 0.18000000000000624,
+    "elbow_to_wrist": 0.1800000000000077
+  },
+  "legacy_lengths_m": [
+    0.18,
+    0.19
+  ],
+  "length_discrepancy_note": "The second value measures elbow-to-wrist, not an established TCP. Do not overwrite legacy parameters before tool-frame reconciliation.",
+  "cad_pose_is_hardware_zero": false,
+  "hardware_axis_signs_confirmed": false,
+  "joint_limits_confirmed": false,
+  "inertias_calibrated": false,
+  "opening_mechanism": {
+    "confirmed_present": true,
+    "implemented": false,
+    "servo_instance": "0:1:1:1:198",
+    "candidate_shaft_direction_cad": [
+      0.9835478313543385,
+      -7.428173560329086e-15,
+      0.18064789906937093
+    ],
+    "note": "Opening servo shaft is not itself a complete jaw-linkage model; fingers remain fixed in CAD pose."
+  },
+  "coaxiality_checks": [
+    {
+      "joint": "joint_1",
+      "component": "0:1:1:1:2",
+      "name": "bearing_6817",
+      "axis_line_distance_mm": 0.0
+    },
+    {
+      "joint": "joint_1",
+      "component": "0:1:1:1:207",
+      "name": "Brazo",
+      "axis_line_distance_mm": 5.700306678628402e-13
+    },
+    {
+      "joint": "joint_1",
+      "component": "0:1:1:1:214",
+      "name": "Shoulder",
+      "axis_line_distance_mm": 1.1880308539120316e-12
+    },
+    {
+      "joint": "joint_1",
+      "component": "0:1:1:64:1",
+      "name": "Ring 45t",
+      "axis_line_distance_mm": 4.788926681695077e-11
+    },
+    {
+      "joint": "joint_2",
+      "component": "0:1:1:1:1",
+      "name": "bearing_6817",
+      "axis_line_distance_mm": 0.0
+    },
+    {
+      "joint": "joint_2",
+      "component": "0:1:1:1:207",
+      "name": "Brazo",
+      "axis_line_distance_mm": 6.4801848097117344e-12
+    },
+    {
+      "joint": "joint_2",
+      "component": "0:1:1:1:213",
+      "name": "Brazo1_CPY",
+      "axis_line_distance_mm": 5.240704272917405e-13
+    },
+    {
+      "joint": "joint_2",
+      "component": "0:1:1:47:1",
+      "name": "SOLID",
+      "axis_line_distance_mm": 6.148555841259604e-13
+    },
+    {
+      "joint": "joint_muneca",
+      "component": "0:1:1:1:4",
+      "name": "MG995",
+      "axis_line_distance_mm": 0.0
+    },
+    {
+      "joint": "joint_muneca",
+      "component": "0:1:1:1:213",
+      "name": "Brazo1_CPY",
+      "axis_line_distance_mm": 8.138341977397015e-12
+    },
+    {
+      "joint": "joint_muneca",
+      "component": "0:1:1:1:215",
+      "name": "Extremo Efector",
+      "axis_line_distance_mm": 7.54803765777283e-12
+    },
+    {
+      "joint": "joint_muneca",
+      "component": "0:1:1:1:197",
+      "name": "grbk",
+      "axis_line_distance_mm": 1.9920050073310664e-12
+    }
+  ],
+  "included_components": [
+    {
+      "instance": "0:1:1:3:1",
+      "name": "SOLID",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_002_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:4",
+      "name": "MG995",
+      "body_group": 3,
+      "geom_names": [
+        "pieza_004_00"
+      ],
+      "reason": "Candidate fixed wrist support/stator on arm 2; analytic axis corroborated, rigid-body ownership still requires review.",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:7",
+      "name": "V Wheel",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_007_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:8",
+      "name": "V Wheel",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_008_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:9",
+      "name": "V Wheel",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_009_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:10",
+      "name": "V Wheel",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_010_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:11",
+      "name": "V Wheel",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_011_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:12",
+      "name": "V Wheel",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_012_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:13",
+      "name": "V Wheel",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_013_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:17",
+      "name": "Fused switch AC 250V male socket ",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_014_00"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:18",
+      "name": "907",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_015_00"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:19",
+      "name": "V Wheel",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_016_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:20",
+      "name": "V Wheel",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_017_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:192",
+      "name": "Stepper Motor Nema 17_",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_189_00"
+      ],
+      "reason": "Motor sobre carro, propuesta por posicion CAD",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:193",
+      "name": "Power suply",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_190_00"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:194",
+      "name": "RepRap",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_191_00",
+        "pieza_191_01"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:195",
+      "name": "Flexible_coupling_for_3d_print",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_192_00"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:196",
+      "name": "V Wheel",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_193_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:197",
+      "name": "grbk",
+      "body_group": 4,
+      "geom_names": [
+        "pieza_194_00"
+      ],
+      "reason": "Propuesta del conjunto distal; limites con brazo 2 y giro de muneca pendientes",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:198",
+      "name": "MG995",
+      "body_group": 4,
+      "geom_names": [
+        "pieza_195_00"
+      ],
+      "reason": "Propuesta del conjunto distal; limites con brazo 2 y giro de muneca pendientes",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:199",
+      "name": "Stepper Motor Nema 17_",
+      "body_group": 2,
+      "geom_names": [
+        "pieza_196_00"
+      ],
+      "reason": "Motor montado sobre primer brazo, propuesta por posicion CAD",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:202",
+      "name": "2040 Aluminim profile",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_199_00"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:203",
+      "name": "2040 Aluminim profile",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_200_00"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:204",
+      "name": "T8x 500mmLeadScrew",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_201_00"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:205",
+      "name": "Stepper Motor Nema 17_",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_202_00"
+      ],
+      "reason": "Motor inferior, candidato a accionamiento Z fijo",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:206",
+      "name": "Steel rod 12mm_MIR",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_203_00"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:207",
+      "name": "Brazo",
+      "body_group": 2,
+      "geom_names": [
+        "pieza_204_00"
+      ],
+      "reason": "Carcasa principal del primer brazo",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:208",
+      "name": "Top lid",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_205_00"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:209",
+      "name": "Bottom Lid",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_206_00"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:211",
+      "name": "Base-new",
+      "body_group": 0,
+      "geom_names": [
+        "pieza_217_00"
+      ],
+      "reason": "Propuesta de pieza fija en traslacion; tornillo/acople conservan giro interno pendiente",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:212",
+      "name": "Cover Arm1",
+      "body_group": 2,
+      "geom_names": [
+        "pieza_218_00"
+      ],
+      "reason": "Carcasa principal del primer brazo",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:213",
+      "name": "Brazo1_CPY",
+      "body_group": 3,
+      "geom_names": [
+        "pieza_219_00"
+      ],
+      "reason": "Carcasa principal del segundo brazo",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:214",
+      "name": "Shoulder",
+      "body_group": 1,
+      "geom_names": [
+        "pieza_220_00"
+      ],
+      "reason": "Propuesta de soporte del carro o elementos montados en el carro",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:215",
+      "name": "Extremo Efector",
+      "body_group": 3,
+      "geom_names": [
+        "pieza_221_00"
+      ],
+      "reason": "Candidate fixed wrist support/stator on arm 2; analytic axis corroborated, rigid-body ownership still requires review.",
+      "rigid_ownership_confirmed": false
+    },
+    {
+      "instance": "0:1:1:1:216",
+      "name": "CoverArm2",
+      "body_group": 3,
+      "geom_names": [
+        "pieza_222_00"
+      ],
+      "reason": "Carcasa principal del segundo brazo",
+      "rigid_ownership_confirmed": false
+    }
+  ],
+  "excluded_components": [
+    {
+      "instance": "0:1:1:1:1",
+      "name": "bearing_6817",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:2",
+      "name": "bearing_6817",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:5",
+      "name": "6302 bearing",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:6",
+      "name": "6002",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:21",
+      "name": "DIN 7985 (H) - M2.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:22",
+      "name": "DIN 7985 (H) - M2.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:23",
+      "name": "DIN 7985 (H) - M4x18-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:24",
+      "name": "DIN 7985 (H) - M4x18-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:25",
+      "name": "DIN 7985 (H) - M4x18-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:26",
+      "name": "DIN 7985 (H) - M4x18-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:27",
+      "name": "DIN 7985 (H) - M4x18-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:28",
+      "name": "DIN 7985 (H) - M4x18-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:29",
+      "name": "DIN 7985 (H) - M2.5x5-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:30",
+      "name": "DIN 7985 (H) - M2.5x5-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:31",
+      "name": "DIN 7985 (H) - M2.5x5-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:32",
+      "name": "DIN 7985 (H) - M2.5x5-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:33",
+      "name": "DIN 7985 (H) - M2.5x5-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:34",
+      "name": "DIN 7985 (H) - M2.5x5-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:35",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:36",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:37",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:38",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:39",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:40",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:41",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:42",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:43",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:44",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:45",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:46",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:47",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:48",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:49",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:50",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:51",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:52",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:53",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:54",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:55",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:56",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:57",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:58",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:59",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:60",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:61",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:62",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:63",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:64",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:65",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:66",
+      "name": "DIN 7985 (H) - M3.5x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:67",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:68",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:69",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:70",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:71",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:72",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:73",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:74",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:75",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:76",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:77",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:78",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:79",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:80",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:81",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:82",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:83",
+      "name": "DIN 7985 (H) - M3x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:84",
+      "name": "DIN 7985 (H) - M3x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:85",
+      "name": "DIN 7985 (H) - M3x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:86",
+      "name": "DIN 7985 (H) - M3x10-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:87",
+      "name": "DIN 7985 (H) - M3.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:88",
+      "name": "DIN 7985 (H) - M3.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:89",
+      "name": "DIN 7985 (H) - M3.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:90",
+      "name": "DIN 7985 (H) - M3.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:91",
+      "name": "DIN 7985 (H) - M3.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:92",
+      "name": "DIN 7985 (H) - M3.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:93",
+      "name": "DIN 7985 (H) - M2.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:94",
+      "name": "DIN 7985 (H) - M2.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:95",
+      "name": "DIN 7985 (H) - M2.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:96",
+      "name": "DIN 7985 (H) - M2.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:97",
+      "name": "DIN 7985 (H) - M5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:98",
+      "name": "DIN 7985 (H) - M5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:99",
+      "name": "DIN 7985 (H) - M5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:100",
+      "name": "DIN 7985 (H) - M5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:101",
+      "name": "DIN 7985 (H) - M3.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:102",
+      "name": "DIN 7985 (H) - M3.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:103",
+      "name": "DIN 7985 (H) - M3.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:104",
+      "name": "DIN 7985 (H) - M3.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:105",
+      "name": "DIN 7985 (H) - M3.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:106",
+      "name": "DIN 7985 (H) - M3.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:107",
+      "name": "DIN 7985 (H) - M3.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:108",
+      "name": "DIN 7985 (H) - M3.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:109",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:110",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:111",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:112",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:113",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:114",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:115",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:116",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:117",
+      "name": "DIN 7985 (H) - M2.5x28-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:118",
+      "name": "DIN 7985 (H) - M2.5x28-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:119",
+      "name": "DIN 7985 (H) - M2.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:120",
+      "name": "DIN 7985 (H) - M2.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:121",
+      "name": "DIN 7985 (H) - M2.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:122",
+      "name": "DIN 7985 (H) - M2.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:123",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:124",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:125",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:126",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:127",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:128",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:129",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:130",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:131",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:132",
+      "name": "DIN 7985 (H) - M2.5x20-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:133",
+      "name": "DIN 7985 (H) - M2.5x20-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:134",
+      "name": "DIN 7985 (H) - M2.5x20-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:135",
+      "name": "DIN 7985 (H) - M2.5x20-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:136",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:137",
+      "name": "DIN 7985 (H) - M3.5x12-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:138",
+      "name": "DIN 7985 (H) - M3.5x12-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:139",
+      "name": "DIN 7985 (H) - M3.5x12-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:140",
+      "name": "DIN 7985 (H) - M3.5x12-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:141",
+      "name": "DIN 7985 (H) - M3.5x12-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:142",
+      "name": "DIN 7985 (H) - M3.5x12-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:143",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:144",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:145",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:146",
+      "name": "DIN 7985 (H) - M3.5x14-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:147",
+      "name": "DIN 7985 (H) - M2.5x28-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:148",
+      "name": "DIN 7985 (H) - M2.5x28-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:149",
+      "name": "DIN 7985 (H) - M2.5x28-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:150",
+      "name": "DIN 7985 (H) - M2.5x28-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:151",
+      "name": "DIN 7985 (H) - M2.5x22-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:152",
+      "name": "DIN 7985 (H) - M2.5x22-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:153",
+      "name": "DIN 7985 (H) - M2.5x22-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:154",
+      "name": "DIN 7985 (H) - M2.5x22-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:155",
+      "name": "DIN 7985 (H) - M2.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:156",
+      "name": "DIN 7985 (H) - M2.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:157",
+      "name": "DIN 7985 (H) - M2.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:158",
+      "name": "DIN 7985 (H) - M2.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:159",
+      "name": "DIN 7985 (H) - M2.5x6-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:160",
+      "name": "DIN 7985 (H) - M2x5-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:161",
+      "name": "DIN 7985 (H) - M2x5-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:162",
+      "name": "DIN 7985 (H) - M3.5x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:163",
+      "name": "DIN 7985 (H) - M3x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:164",
+      "name": "DIN 7985 (H) - M3x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:165",
+      "name": "DIN 7985 (H) - M3x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:166",
+      "name": "DIN 7985 (H) - M3x8-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:167",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:168",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:169",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:170",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:171",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:172",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:173",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:174",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:175",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:176",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:177",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:178",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:179",
+      "name": "DIN 7985 (H) - M2.5x20-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:180",
+      "name": "DIN 7985 (H) - M2.5x20-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:181",
+      "name": "DIN 7985 (H) - M2.5x20-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:182",
+      "name": "DIN 7985 (H) - M2.5x20-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:183",
+      "name": "DIN 7985 (H) - M3.5x35-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:184",
+      "name": "DIN 7985 (H) - M4x25-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:185",
+      "name": "DIN 7985 (H) - M4x25-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:186",
+      "name": "DIN 7985 (H) - M4x25-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:187",
+      "name": "DIN 7985 (H) - M4x25-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:188",
+      "name": "DIN 7985 (H) - M4x25-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:189",
+      "name": "DIN 7985 (H) - M4x25-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:190",
+      "name": "DIN 7985 (H) - M4x28-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:191",
+      "name": "DIN 7985 (H) - M4x28-H",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:200",
+      "name": "GT2 16T Pulley",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:1:201",
+      "name": "GT2 16T Pulley",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:47:1",
+      "name": "SOLID",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:46:2",
+      "name": "Plantet 1 17t_CPY",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:46:3",
+      "name": "Planet 2 17t_CPY",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:46:4",
+      "name": "Planet 3 17t_CPY",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:46:5",
+      "name": "Sun Gear_CPY",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:46:6",
+      "name": "Carrier_CPY",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:46:7",
+      "name": "Planet 4 17t_CPY",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:46:8",
+      "name": "Part16_CPY",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:46:9",
+      "name": "bearing_6809",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:64:1",
+      "name": "Ring 45t",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:64:2",
+      "name": "Plantet 1 17t",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:64:3",
+      "name": "Planet 2 17t",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:64:4",
+      "name": "Planet 3 17t",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:64:5",
+      "name": "Sun Gear",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:64:6",
+      "name": "Carrier",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:64:7",
+      "name": "Planet 4 17t",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:64:8",
+      "name": "Part16",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    },
+    {
+      "instance": "0:1:1:64:9",
+      "name": "bearing_6809",
+      "reason": "Ownership across joints not confirmed; omitted from moving preview, not frozen in world."
+    }
+  ],
+  "known_limitations": [
+    "Nine untriangulated BRep faces from the prior conversion remain.",
+    "Unknown fasteners, bearings and transmission internals are omitted from this moving preview.",
+    "Rigid ownership of wrist support and individual internals is provisional.",
+    "No hardware connection, actuators, calibrated masses, collision validation or SAC training.",
+    "Joint values are offsets from CAD pose, not the old policy coordinates."
+  ],
+  "user_visual_validation": {
+    "wrist_rotation_moves_expected_assembly": true,
+    "evidence": "User tested key 4 in Ubuntu and confirmed the gripper rotates correctly",
+    "other_joints_validated_by_user": false
+  },
+  "proposed_tcp": {
+    "robot_version": "v1",
+    "status": "user_approved_nominal_reference_not_physically_calibrated",
+    "user_approved": true,
+    "source_step_sha256": "600358127d7ac5953c46712f1b94002fb5d3eee3fc4b018ec4ab2ffd614f5bf1",
+    "method": "Midpoint between perimeter centroids of cross-sections through the two distal finger solids, 2 mm above their lowest CAD extent",
+    "finger_solid_indices_in_grbk": [
+      3,
+      4
+    ],
+    "cross_sections": [
+      {
+        "solid_index": 3,
+        "section_level_cad_y_mm": 54.05591742906,
+        "section_bounds_mm": [
+          -477.7457683968688,
+          54.05591742905989,
+          -7.494868423765412,
+          -456.44297019151696,
+          54.05591742906004,
+          5.002744478519006
+        ],
+        "section_perimeter_mm": 58.066543665014905,
+        "section_perimeter_centroid_mm": [
+          -467.09436929419286,
+          54.05591742905998,
+          -1.24606197262324
+        ]
+      },
+      {
+        "solid_index": 4,
+        "section_level_cad_y_mm": 54.05591742906,
+        "section_bounds_mm": [
+          -463.87183723673746,
+          54.05591742905997,
+          -83.03228112105914,
+          -442.56903903139016,
+          54.055917429060116,
+          -70.53466821879918
+        ],
+        "section_perimeter_mm": 58.06654366496502,
+        "section_perimeter_centroid_mm": [
+          -453.2204381340637,
+          54.055917429060024,
+          -76.78347466992919
+        ]
+      }
+    ],
+    "section_offset_above_lowest_tip_mm": 2.0,
+    "point_cad_mm": [
+      -460.1574037141283,
+      54.05591742906,
+      -39.014768321276215
+    ],
+    "point_world_m_at_cad_pose": [
+      -0.4601574037141283,
+      0.03901476832127621,
+      0.054055917429060005
+    ],
+    "point_in_wrist_body_m": [
+      -0.012271766904539572,
+      0.0023810422173055137,
+      -0.1426962746647948
+    ],
+    "wrist_axis_planar_offset_m": 0.012500624984373538,
+    "elbow_to_proposed_tcp_planar_distance_m_at_cad_pose": 0.19225985629911319,
+    "legacy_second_length_m": 0.19,
+    "legacy_difference_m_at_cad_pose": 0.002259856299113183,
+    "note": "This is a selected tool convention, not a unique TCP identified by the CAD. Actual contact point depends on object, finger pads and opening.",
+    "opening_is_fixed_to_cad_pose": true,
+    "hardware_zero_or_limits_changed": false,
+    "old_firmware": {
+      "name": "Scara_DM-HC_V1.ino",
+      "status": "old_copy_confirmed_by_user",
+      "used_for_current_parameters": false
+    },
+    "approval_scope": "Chosen nominal reference point between finger tips; not a physical calibration"
+  },
+  "firmware_provenance": {
+    "Scara_DM-HC_V1.ino": "Old copy confirmed by user; do not apply its limits to current v1",
+    "current_confirmed": {
+      "version": "SR-Code-V6.5",
+      "source_directory": "C:\\Users\\hanso\\Downloads\\SR-Code-V6.5\\SR-Code-V6.5\\IDE-V6.5",
+      "user_confirmed_latest_used_on_v1": true,
+      "limits_not_yet_applied_to_cad_model": true
+    }
+  }
+}

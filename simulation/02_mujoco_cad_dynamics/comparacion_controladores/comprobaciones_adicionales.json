@@ -1,0 +1,8 @@
+{
+  "same_target_and_time_arrays": true,
+  "analytic_velocity_checked_against_finite_difference": true,
+  "static_servo_input_matches_base_target": true,
+  "no_servo_input_clipping": true,
+  "no_force_or_torque_saturation": true,
+  "status": "passed"
+}

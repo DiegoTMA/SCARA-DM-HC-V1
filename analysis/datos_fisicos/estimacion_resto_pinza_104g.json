@@ -1,0 +1,24 @@
+{
+  "metodo": "Distribucion autorizada por usuario de masa residual proporcional a volumen CAD; densidad uniforme equivalente comun a montura y mecanismo",
+  "masa_medida_conjunto_g": 180,
+  "servos_cantidad": 2,
+  "masa_servo_g": 38,
+  "estado_masa_servos": "Uno pesado; segundo supuesto identico",
+  "masa_residual_g": 104,
+  "montura_volumen_mm3": 78714.46,
+  "mecanismo_volumen_mm3": 56613.641,
+  "densidad_equivalente_g_cm3": 0.7685026186837571,
+  "densidad_equivalente_lb_in3": 0.02776391850801706,
+  "masa_montura_estimada_g": 60.49226863827786,
+  "masa_mecanismo_estimada_g": 43.50773136172212,
+  "total_g": 179.99999999999997,
+  "material_propuesto": "Pinza_resto_estimado",
+  "estado": "Preparado para ajuste manual; aun no verificado en Inventor",
+  "alcance": "Aplicar solo a Extremo Efector_CPY.ipt y grbk_CPY.ipt, conservar Servo_38g_equivalente en ambos servos",
+  "limitaciones": [
+    "No son masas individuales medidas ni densidad de material fisico",
+    "Ajustar masa total no demuestra que centro de gravedad o inercias sean reales",
+    "Tornillos y cables no modelados quedan absorbidos aproximadamente en el residual",
+    "No aplicar a todo el ensamblaje ni a los servos"
+  ]
+}

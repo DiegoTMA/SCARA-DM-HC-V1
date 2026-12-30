@@ -1,0 +1,17 @@
+{
+  "metodo": "Conservar materiales de rodamientos corregidos y restaurar masa medida C cambiando solo impresos del primer brazo",
+  "masa_C_actual_aproximada_g": 1329.4792364700002,
+  "masa_objetivo_g": 1392,
+  "deficit_g": 62.52076352999984,
+  "densidad_actual_g_cm3": 0.869116,
+  "volumen_total_impresos_cm3": 354.064456,
+  "densidad_nueva_g_cm3": 1.0456961747973252,
+  "material_a_editar": "Primer_brazo_estimado",
+  "piezas": [
+    "Cover Arm1_CPY.ipt",
+    "Brazo_CPY.ipt"
+  ],
+  "estado": "Calculado para ajuste manual",
+  "limitacion": "Continua siendo ajuste equivalente; dato de masa CAD de entrada redondeado a0.001lbmass",
+  "prediccion_D_kg_aproximada": 2.22652076353
+}

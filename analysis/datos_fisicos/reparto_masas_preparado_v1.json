@@ -1,0 +1,19 @@
+{
+  "estado": "Reparto por grupos de pesaje; pendiente asignacion a cuerpos rigidos. No aplicado al XML",
+  "reapertura_confirmada": "Usuario reabrio en Inventor 2027 y repitio informe coincidente, masa CAD 2.077 kg",
+  "grupos_g": {
+    "pinza_y_soporte": 180,
+    "segundo_brazo_sin_pinza": 328,
+    "primer_brazo_y_planetario_codo": 884,
+    "carro_y_planetario_hombro": 982
+  },
+  "suma_g": 2374,
+  "peso_total_N": 23.288940000000004,
+  "pendientes": [
+    "Separar masa fija del servo de muneca de la parte que gira",
+    "Verificar marcos y pose CAD antes de combinar tensores",
+    "Repartir carcasa y salida de planetarios sin duplicar masa",
+    "Materiales genericos y tornilleria sin resolver: inercias estimadas, no calibradas"
+  ],
+  "siguiente_paso": "Auditar correspondencia CAD-MJCF y preparar variante independiente antes de sustituir banco actual"
+}

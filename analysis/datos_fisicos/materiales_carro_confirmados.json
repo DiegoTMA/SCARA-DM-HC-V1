@@ -1,0 +1,24 @@
+{
+  "fecha": "2026-10-30",
+  "fuente": "Confirmacion del usuario",
+  "ruedas_V": {
+    "fabricacion": "Compradas, rodamientos metalicos con recubrimiento plastico",
+    "plastico": "Usuario cree que nylon; no confirmado",
+    "impresas": false,
+    "masa_real": "No medida"
+  },
+  "tuerca_husillo": {
+    "material": "Bronce segun usuario",
+    "impresa": false,
+    "aleacion_exacta": "No confirmada",
+    "masa_real": "No medida"
+  },
+  "polea_GT2_carro": {
+    "material": "Usuario cree aluminio",
+    "impresa": false,
+    "aleacion_exacta": "No confirmada",
+    "masa_real": "No medida"
+  },
+  "estado": "Identificacion suficiente para estimaciones de materiales; masas individuales y grado exacto no medidos",
+  "siguiente_paso": "Obtener propiedades CAD de Nut Lead Screw T8-Pitch2_CPY y GT2 16T Pulley_CPY del carro. Mantener rueda como conjunto mixto: no asignar a toda rueda acero o nylon sin considerar rodamientos."
+}

@@ -1,0 +1,26 @@
+{
+  "metodo": "Ajuste de masa total C a 1392 g variando solo densidad equivalente de cuerpo y tapa impresos en la misma proporcion",
+  "masa_CAD_actual_g": 1438.34140527,
+  "masa_objetivo_medida_g": 1392.0,
+  "correccion_g": 46.341405269999996,
+  "volumen_tapa_mm3": 105571.221,
+  "volumen_cuerpo_mm3": 248493.235,
+  "masa_impresos_actual_g": 354.064456,
+  "masa_impresos_objetivo_g": 307.72305073,
+  "densidad_equivalente_g_cm3": 0.8691159067658574,
+  "densidad_equivalente_lb_in3": 0.031398804145647635,
+  "masa_tapa_estimada_g": 91.75362746779373,
+  "masa_cuerpo_estimada_g": 215.96942326220628,
+  "material_propuesto": "Primer_brazo_estimado",
+  "aplicar_solo_a": [
+    "Cover Arm1_CPY.ipt",
+    "Brazo_CPY.ipt"
+  ],
+  "estado": "Ajuste manual confirmado por informe C de 3.069 lbmass, aproximadamente 1392 g",
+  "limitaciones": [
+    "Masa total tomada de informe redondeado a 0.001 lbmass; verificar resultado final",
+    "Ajuste global no identifica masas individuales reales",
+    "Errores de otros componentes aun sin calibrar pueden quedar absorbidos en este reparto estimado",
+    "Conservar material de motor, servos, segundo brazo, pinza y piezas de reductor"
+  ]
+}

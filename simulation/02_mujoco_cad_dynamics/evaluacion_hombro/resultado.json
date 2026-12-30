@@ -1,0 +1,35 @@
+{
+  "status": "provisional_bench_checks_passed",
+  "mujoco": "3.16.0",
+  "simulated_time_s": 12.000000000000677,
+  "steps": 6000,
+  "segments": [
+    {
+      "target_deg": 0,
+      "final_error_deg": 0.0
+    },
+    {
+      "target_deg": 30,
+      "final_error_deg": 5.38659561435769e-07
+    },
+    {
+      "target_deg": -30,
+      "final_error_deg": 1.321873028273422e-06
+    },
+    {
+      "target_deg": 0,
+      "final_error_deg": 5.386595798207078e-07
+    }
+  ],
+  "max_mount_pose_error": 0.0,
+  "peak_torque_Nm": 1.5,
+  "peak_velocity_deg_s": 182.1815806405491,
+  "physical_parameters_validated": false,
+  "collision_validation": false,
+  "hardware_connected": false,
+  "input_sha256": {
+    "scara_v1_hombro_dinamico.xml": "7e50a8c0ee0b4dbf80795f5c7d3952d0b37819d585c3cb205e07779f5f07d87b",
+    "parametros_hombro_provisionales.json": "6d57577f811d582d675b3b8c4ea1f1b6141e8786f621a9723d7854b318cd02f5",
+    "simular_hombro.py": "12d526802a1944df1fd08e9bae534bbff38d0614b48798943a9eaa61dbd899cb"
+  }
+}

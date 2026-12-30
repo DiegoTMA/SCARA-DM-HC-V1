@@ -1,0 +1,69 @@
+{
+  "fuente": "Informe Inventor del usuario tras corregir 6302 metalico y 6817 impreso",
+  "fecha": "2026-10-30",
+  "documento": "Conjunto_movil_Z_analisis",
+  "masa_CAD_kg": 2.164,
+  "masa_objetivo_medida_kg": 2.374,
+  "diferencia_aproximada_g": 210,
+  "densidad_g_cm3": 1.109,
+  "area_mm2": 812921.429,
+  "volumen_mm3": 1951144.387,
+  "COG_mm_marco_informe": [
+    -172.104,
+    246.027,
+    -44.051
+  ],
+  "tensor_COG_kg_mm2": [
+    [
+      3701.902,
+      -5563.827,
+      1491.359
+    ],
+    [
+      -5563.827,
+      49013.392,
+      148.67
+    ],
+    [
+      1491.359,
+      148.67,
+      50176.263
+    ]
+  ],
+  "tensor_global_kg_mm2": [
+    [
+      138883.695,
+      86062.729,
+      -14914.496
+    ],
+    [
+      86062.729,
+      117308.357,
+      23601.271
+    ],
+    [
+      -14914.496,
+      23601.271,
+      245254.584
+    ]
+  ],
+  "principales_kg_mm2": [
+    2981.143,
+    49684.733,
+    50225.681
+  ],
+  "rotacion_deg": [
+    -3.11,
+    -2.2,
+    -6.78
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.367002,
+  "estado": "Pendiente recalibrar grupos tras correccion de rodamientos. Informe C actualizado aun no recibido",
+  "siguiente_paso": "Obtener informe brazo completo sin carro analisis_CPY para separar correccion en brazo y grupo carro",
+  "limitaciones": [
+    "No atribuir 210 g pendientes solo al carro sin conocer masa actual de C",
+    "6817 impreso puede compartir archivo entre carro y brazo",
+    "Masas de rodamientos estimadas; no pesajes individuales"
+  ]
+}

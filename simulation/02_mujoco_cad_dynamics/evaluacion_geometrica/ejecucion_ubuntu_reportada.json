@@ -1,0 +1,15 @@
+{
+  "robot_version": "v1",
+  "evidence_type": "User-provided terminal screenshot; Ubuntu output transcribed, result files not retrieved",
+  "screenshot": "C:/Users/hanso/AppData/Local/Temp/codex-clipboard-24865fa2-5a28-432b-a3f1-13fbb2e2b539.png",
+  "command": "python evaluar_geometria.py",
+  "working_directory": "/home/hanso/scara_mujoco/scara_v1_cad_articulado",
+  "cases": 1009,
+  "displayed_max_difference_m": 8.844e-16,
+  "script_tolerance_m": 1e-09,
+  "status": "passed_as_shown_in_terminal",
+  "result_directory": "/home/hanso/scara_mujoco/scara_v1_cad_articulado/evaluacion_geometrica",
+  "versions_and_input_hashes_not_retrieved": true,
+  "physical_validation": false,
+  "collision_validation": false
+}

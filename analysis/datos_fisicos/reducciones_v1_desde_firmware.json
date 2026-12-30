@@ -1,0 +1,29 @@
+{
+  "robot_version": "v1",
+  "source": "SR-Code-V6.5/IDE-V6.5/RobotConfig.h",
+  "source_sha256": "8919e2d3f0de5fa2f96be2ef73bf07c96fed332fa38b49b83adc2a3c78f9d34b",
+  "declared_constants": {
+    "StepPerRev": 200,
+    "GEAR_RATIO": 35.637,
+    "MICROSTEP": 2
+  },
+  "configured_rotational_ratio_motor_to_output": {
+    "S": 35.637,
+    "E": 35.637
+  },
+  "configured_pulses_per_degree": {
+    "S": -39.596666666666664,
+    "E": 39.596666666666664
+  },
+  "configured_Z_pulses_per_mm": 200,
+  "belt_ratio_separate": null,
+  "planetary_ratio_separate": null,
+  "physical_ratio_measured": false,
+  "notes": [
+    "One shared GEAR_RATIO is used by both shoulder and elbow step conversion.",
+    "Separate belt/planetary ratios are not declared in the reviewed IDE/Web V6.5 sources.",
+    "Treat 35.637 as configured effective reduction; it may include calibration and has not been mechanically measured.",
+    "No extra factor of 35.637 is applied to Z in the code.",
+    "No simulated inertia, torque, force or firmware values were changed."
+  ]
+}

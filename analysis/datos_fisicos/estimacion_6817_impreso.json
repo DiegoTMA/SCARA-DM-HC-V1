@@ -1,0 +1,14 @@
+{
+  "componente": "bearing_6817_CPY.ipt",
+  "fabricacion": "Impresion 3D confirmada por usuario",
+  "material_CAD_anterior": "Aluminum 6061",
+  "densidad_anterior_g_cm3": 2.7,
+  "material_propuesto": "Rodamiento6817_impreso_estimado",
+  "densidad_equivalente_inicial_g_cm3": 1.0,
+  "volumen_mm3": 36930.279,
+  "masa_estimada_inicial_g": 36.930279,
+  "cambio_masa_por_ocurrencia_g": -62.781474300000006,
+  "estado": "Ajuste manual confirmado por informe de pieza con material Rodamiento6817_impreso_estimado, densidad1g/cm3 y masa0.081lbmass",
+  "limitacion": "Estimacion de densidad efectiva, no densidad fisica confirmada. Material de impresion y relleno exactos pendientes.",
+  "siguiente_paso": "Comprobar masa y luego actualizar brazo sin carro C y conjunto movil D; no asumir una sola ocurrencia"
+}

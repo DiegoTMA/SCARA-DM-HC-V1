@@ -1,0 +1,82 @@
+{
+  "fuente": "Informe Inventor pegado por usuario",
+  "documento": "Codo con Pinza analisis_CPY/Codo con Pinza analisis_CPY:1",
+  "estado": "Masa acumulada ajustada al pesaje B de 508 g; reparto interno estimado",
+  "masa_objetivo_g": 508,
+  "masa_reportada_lbmass": 1.12,
+  "masa_convertida_desde_redondeo_g": 508.02345440000005,
+  "densidad_g_cm3": 0.694,
+  "area_in2": 405.315,
+  "volumen_in3": 44.675,
+  "COG_in_marco_ocurrencia": [
+    -14.36,
+    8.08,
+    -1.483
+  ],
+  "COG_mm_marco_ocurrencia": [
+    -364.74399999999997,
+    205.232,
+    -37.6682
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      3.693,
+      -3.46,
+      0.162
+    ],
+    [
+      -3.46,
+      14.76,
+      0.023
+    ],
+    [
+      0.162,
+      0.023,
+      15.724
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      79.267,
+      126.478,
+      -23.69
+    ],
+    [
+      126.478,
+      248.161,
+      13.444
+    ],
+    [
+      -23.69,
+      13.444,
+      319.772
+    ]
+  ],
+  "principales_COG_lbmass_in2": [
+    2.699,
+    15.765,
+    15.713
+  ],
+  "rotacion_deg": [
+    28.98,
+    7.27,
+    -14.31
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.337683,
+  "pinza_g": 180,
+  "segundo_brazo_y_tapa_g": 328,
+  "material_brazo": "Segundo_brazo_estimado",
+  "densidad_introducida_g_cm3": 0.612684,
+  "componentes_correspondencia": {
+    "cuerpo_segundo_brazo": "Brazo1_CPY_CPY:1",
+    "tapa_segundo_brazo": "CoverArm2_CPY:1",
+    "pinza": "Pinza completa analisi_CPY:1"
+  },
+  "limitaciones": [
+    "Masa medida acumulada satisfecha; centro e inercias siguen dependiendo de distribucion aproximada",
+    "Reparto proporcional a volumen de cuerpo y tapa, autorizado como estimacion",
+    "Conservar informes actualizados para exportar; no combinar con informes iniciales sin ajuste"
+  ],
+  "siguiente_paso": "Obtener informe actualizado de brazo completo sin carro analisis_CPY y ajustar C-B sin modificar motor corregido ni segundo brazo/pinza ya ajustados"
+}

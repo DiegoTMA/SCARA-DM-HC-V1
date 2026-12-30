@@ -1,0 +1,28 @@
+{
+  "evidence_type": "User video reviewed through 15 evenly spaced frames and full-resolution terminal/viewer frames",
+  "path": "C:/Users/hanso/AppData/Local/Packages/Microsoft.ScreenSketch_8wekyb3d8bbwe/TempState/Recordings/20261021-0210-09.7750355.mp4",
+  "duration_s": 44.03333333333333,
+  "fps": 30,
+  "visual_observations": [
+    "Coordinated rotation and Z motion visible.",
+    "Return to initial extended posture visible.",
+    "No missing arm pieces observed in sampled frames."
+  ],
+  "terminal_observations": {
+    "status": "endpoint_checks_passed",
+    "displayed_endpoint_TCP_errors_mm": [
+      0.0,
+      0.0001,
+      0.0002,
+      0.0001
+    ],
+    "displayed_TCP_tracking_max_mm": 55.66,
+    "displayed_TCP_tracking_RMS_mm": 16.67,
+    "script": "python probar_trayectoria.py",
+    "note": "Complete metrics are visible from an earlier execution in the terminal scrollback; video then shows another execution."
+  },
+  "result_files_retrieved_from_WSL": false,
+  "input_hashes_verified_across_platforms": false,
+  "physical_validation": false,
+  "assessment": "Ubuntu displayed metrics match Windows to the shown precision; endpoint success is separate from path-tracking performance."
+}

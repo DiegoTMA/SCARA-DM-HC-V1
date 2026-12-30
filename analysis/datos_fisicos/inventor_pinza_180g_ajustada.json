@@ -1,0 +1,80 @@
+{
+  "fuente": "Informe Inventor pegado por usuario tras ajustes de componentes",
+  "documento": "Pinza completa analisi_CPY/Pinza completa analisi_CPY:1",
+  "estado": "Masa del conjunto ajustada a pesaje de 180 g; distribucion de montura y mecanismo estimada por volumen",
+  "masa_objetivo_medida_g": 180,
+  "masa_reportada_lbmass": 0.397,
+  "masa_convertida_desde_valor_redondeado_g": 180.07617089000001,
+  "densidad_g_cm3": 0.915,
+  "volumen_in3": 12.006,
+  "area_in2": 128.352,
+  "COG_in_marco_ocurrencia": [
+    -17.803,
+    6.75,
+    -1.443
+  ],
+  "COG_mm_marco_ocurrencia": [
+    -452.1962,
+    171.45,
+    -36.6522
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      1.167,
+      -0.064,
+      0.013
+    ],
+    [
+      -0.064,
+      0.42,
+      -0.015
+    ],
+    [
+      0.013,
+      -0.015,
+      1.117
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      20.075,
+      47.625,
+      -10.181
+    ],
+    [
+      47.625,
+      127.02,
+      3.85
+    ],
+    [
+      -10.181,
+      3.85,
+      144.973
+    ]
+  ],
+  "principales_COG_lbmass_in2": [
+    1.176,
+    0.415,
+    1.114
+  ],
+  "rotacion_deg": [
+    0.07,
+    13.96,
+    4.97
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.240604,
+  "componentes_g": {
+    "servo_1": 38,
+    "servo_2": 38,
+    "montura_estimada": 60.49226863827786,
+    "mecanismo_estimado": 43.50773136172212
+  },
+  "limitaciones": [
+    "Un servo pesado; el segundo se supone identico",
+    "Reparto proporcional a volumen de 104 g autorizado por usuario; no masas individuales medidas",
+    "Los marcos y pose deben validarse para exportar inercias al MJCF",
+    "No se ha aplicado este informe al XML de MuJoCo"
+  ],
+  "siguiente_paso": "Actualizar propiedades de Codo con Pinza analisis_CPY; ajustar segundo brazo y tapa al residuo medido B-A=328 g"
+}

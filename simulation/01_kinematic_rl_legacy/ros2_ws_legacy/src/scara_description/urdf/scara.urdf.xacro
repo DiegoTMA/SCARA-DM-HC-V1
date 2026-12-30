@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="scara_robot">
+
+<!-- Longitudes configurables en metros -->
+<xacro:property name="l1" value="0.20"/>
+<xacro:property name="l2" value="0.15"/>
+<xacro:property name="link_w" value="0.04"/>
+<xacro:property name="base_h" value="0.10"/>
+
+<material name="dark_grey"><color rgba="0.2 0.2 0.2 1.0"/></material>
+<material name="orange"><color rgba="1.0 0.4 0.0 1.0"/></material>
+<material name="blue"><color rgba="0.0 0.4 0.8 1.0"/></material>
+
+<!-- BASE -->
+<link name="base_link">
+<visual>
+  <geometry>
+    <cylinder radius="0.06" length="${base_h}"/>
+  </geometry>
+  <origin xyz="0 0 ${base_h/2}" rpy="0 0 0"/>
+  <material name="dark_grey"/>
+</visual>
+</link>
+
+<!-- ARTICULACION 1 (Theta 1) -->
+<joint name="joint_1" type="revolute">
+<parent link="base_link"/>
+<child link="link_1"/>
+<origin xyz="0 0 ${base_h}" rpy="0 0 0"/>
+<axis xyz="0 0 1"/>
+<limit lower="-2.6" upper="2.6" effort="10.0" velocity="3.14"/>
+</joint>
+
+<!-- ESLABON 1 -->
+<link name="link_1">
+<visual>
+  <geometry>
+    <box size="${l1} ${link_w} 0.03"/>
+  </geometry>
+  <origin xyz="${l1/2} 0 0.015" rpy="0 0 0"/>
+  <material name="orange"/>
+</visual>
+</link>
+
+<!-- ARTICULACION 2 (Theta 2) -->
+<joint name="joint_2" type="revolute">
+<parent link="link_1"/>
+<child link="link_2"/>
+<origin xyz="${l1} 0 0.03" rpy="0 0 0"/>
+<axis xyz="0 0 1"/>
+<limit lower="-2.6" upper="2.6" effort="10.0" velocity="3.14"/>
+</joint>
+
+<!-- ESLABON 2 -->
+<link name="link_2">
+<visual>
+  <geometry>
+    <box size="${l2} ${link_w} 0.03"/>
+  </geometry>
+  <origin xyz="${l2/2} 0 0.015" rpy="0 0 0"/>
+  <material name="blue"/>
+</visual>
+</link>
+
+<!-- ARTICULACION 3 (Eje Z vertical) -->
+<joint name="joint_z" type="prismatic">
+<parent link="link_2"/>
+<child link="end_effector"/>
+<origin xyz="${l2} 0 0.03" rpy="0 0 0"/>
+<axis xyz="0 0 -1"/>
+<limit lower="0.0" upper="0.10" effort="20.0" velocity="0.5"/>
+</joint>
+
+<!-- EFECTOR FINAL -->
+<link name="end_effector">
+<visual>
+  <geometry>
+    <cylinder radius="0.01" length="0.10"/>
+  </geometry>
+  <origin xyz="0 0 0.05" rpy="0 0 0"/>
+  <material name="dark_grey"/>
+</visual>
+</link>
+
+</robot>

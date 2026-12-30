@@ -1,0 +1,63 @@
+{
+  "fuente": "Informe Inventor pegado por usuario",
+  "componente": "PLanetary Gearbox_CPY1/PLanetary Gearbox_CPY1:1",
+  "alcance": "Planetario del hombro montado en carro; distinto del planetario del codo incluido en C",
+  "densidad_g_cm3": 1,
+  "masa_reportada_lbmass": 0.422,
+  "masa_por_volumen_y_densidad_g": 191.587878,
+  "volumen_mm3": 191587.878,
+  "area_mm2": 78037.879,
+  "COG_mm": [
+    -88.2,
+    255.165,
+    -49.15
+  ],
+  "tensor_COG_lbmass_mm2": [
+    [
+      324.567,
+      0,
+      0.001
+    ],
+    [
+      0,
+      394.559,
+      0
+    ],
+    [
+      0.001,
+      0,
+      324.568
+    ]
+  ],
+  "tensor_global_lbmass_mm2": [
+    [
+      28845.673,
+      9505.874,
+      -1831.025
+    ],
+    [
+      9505.874,
+      4700.697,
+      5297.208
+    ],
+    [
+      -1831.025,
+      5297.208,
+      31111.111
+    ]
+  ],
+  "principales_lbmass_mm2": [
+    324.566,
+    394.559,
+    324.568
+  ],
+  "rotacion_rad": [
+    0,
+    -0.38,
+    0
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.504309,
+  "estado": "Propiedades de conjunto antes de estimacion carro; no implica materiales reales de todos los elementos",
+  "siguiente_paso": "Revisar rueda V y rodamientos externos. Evitar cambiar material de todo el reductor como si fuera homogeneo sin verificar componentes."
+}

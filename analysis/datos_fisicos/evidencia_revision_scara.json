@@ -1,0 +1,125 @@
+{
+  "source": "C:\\Users\\hanso\\Desktop\\archivos scara entrenamiento",
+  "method": "static_only_no_policy_execution",
+  "python": "3.12.6",
+  "files": [
+    {
+      "path": "archivos profesor\\bunker3_old.xml",
+      "bytes": 5442,
+      "sha256": "749336f9a88cb0dee5b4b34a6e642dbc4e7de466ac08a87b49731a0faf1d3eb7"
+    },
+    {
+      "path": "archivos profesor\\bunker_rev4_path_following-v23-UTEM.py",
+      "bytes": 84181,
+      "sha256": "cb5cf01db9691dd656cb3b493d69236161b811fd665d34afd06d0628e6e56093"
+    },
+    {
+      "path": "archivos profesor\\scene_base_old.xml",
+      "bytes": 2361,
+      "sha256": "856fdd7ac6cac00a365fa8019f7e8509ae8e38cf5568422d60186940577ca139"
+    },
+    {
+      "path": "archivos profesor\\training_enviroment_sac_take_bestmodel-v23_e0.py",
+      "bytes": 61621,
+      "sha256": "c9b8af0be686e9c529b3709447523eaea60f3259e73595dc88d1d8021e9087ad"
+    },
+    {
+      "path": "scara_train.zip",
+      "bytes": 2385949,
+      "sha256": "be36f40c77a23901147a8edccd3396353ce600e7651cfee4cc1dea42007c465f"
+    }
+  ],
+  "syntax": [
+    {
+      "path": "archivos profesor\\bunker_rev4_path_following-v23-UTEM.py",
+      "ast": "ok"
+    },
+    {
+      "path": "archivos profesor\\training_enviroment_sac_take_bestmodel-v23_e0.py",
+      "ast": "ok"
+    },
+    {
+      "path": "scara_train/scara_kinematics.py",
+      "ast": "ok"
+    },
+    {
+      "path": "scara_train/train_test_100k.py",
+      "ast": "ok"
+    }
+  ],
+  "missing_xml_references": [
+    {
+      "xml": "bunker3_old.xml",
+      "reference": "assets/base_sola3.stl"
+    },
+    {
+      "xml": "scene_base_old.xml",
+      "reference": "texture/ceramic.png"
+    }
+  ],
+  "imports_in_current_python": {
+    "numpy": true,
+    "torch": false,
+    "gymnasium": false,
+    "stable_baselines3": false,
+    "mujoco": false
+  },
+  "training_archive": [
+    {
+      "name": "scara_train/",
+      "bytes": 0
+    },
+    {
+      "name": "scara_train/sac_scara_model_100k.zip",
+      "bytes": 3072962
+    },
+    {
+      "name": "scara_train/scara_kinematics.py",
+      "bytes": 646
+    },
+    {
+      "name": "scara_train/train_test_100k.py",
+      "bytes": 5639
+    },
+    {
+      "name": "scara_train/__pycache__/",
+      "bytes": 0
+    },
+    {
+      "name": "scara_train/__pycache__/scara_kinematics.cpython-312.pyc",
+      "bytes": 1478
+    }
+  ],
+  "policy_metadata": {
+    "num_timesteps": 100000,
+    "_episode_num": 675,
+    "seed": null,
+    "learning_rate": 0.0003,
+    "buffer_size": 150000,
+    "batch_size": 256,
+    "learning_starts": 100,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "ent_coef": "auto",
+    "target_entropy": -3.0,
+    "_n_updates": 99900,
+    "tensorboard_log": null,
+    "observation_shape": [
+      6
+    ],
+    "action_shape": [
+      3
+    ]
+  },
+  "policy_system_info": "- OS: Windows-11-10.0.26200-SP0 10.0.26200\n- Python: 3.12.10\n- Stable-Baselines3: 2.9.0\n- PyTorch: 2.14.1+cpu\n- GPU Enabled: False\n- Numpy: 2.5.0\n- Cloudpickle: 3.1.2\n- Gymnasium: 1.4.0\n",
+  "policy_sb3_version": "2.9.0",
+  "analytical_checks": {
+    "precision_cost_at_3mm": 0.1392920235749422,
+    "precision_cost_at_20mm": 0.6321205588285577,
+    "max_z_delta_m_per_step": 0.04,
+    "z_range_fraction_per_step": 0.22598870056497178,
+    "professor_actual_control_dt_s_from_source": 0.005,
+    "professor_callback_dt_s_from_source": 0.001,
+    "note": "Constants manually transcribed from reviewed sources; inspect again if hashes change."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "robot_version": "v1",
+  "description": "Secuencia articular de demostracion con cero Z virtual y dinamica provisional",
+  "move_duration_s": 3.0,
+  "hold_duration_s": 2.0,
+  "interpolation": "quintic, zero velocity and acceleration at segment boundaries",
+  "waypoints_S_deg_E_deg_Z_mm": [
+    [0, 0, 50],
+    [0, 0, 100],
+    [20, -30, 100],
+    [-20, 30, 130],
+    [0, 0, 50]
+  ],
+  "endpoint_joint_tolerance_deg_deg_mm": [0.2, 0.2, 0.2],
+  "endpoint_TCP_tolerance_mm": 1.0,
+  "collisions_checked": false,
+  "physical_parameters_validated": false,
+  "Z_physical_zero_calibrated": false
+}

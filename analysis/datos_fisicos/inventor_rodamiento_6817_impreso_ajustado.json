@@ -1,0 +1,70 @@
+{
+  "fuente": "Informe Inventor pegado por usuario tras ajuste manual",
+  "fecha": "2026-10-30",
+  "componente": "bearing_6817_CPY",
+  "fabricacion": "Pieza impresa en 3D, confirmado por usuario",
+  "material": "Rodamiento6817_impreso_estimado",
+  "densidad_g_cm3": 1,
+  "masa_reportada_lbmass": 0.081,
+  "masa_estimada_por_volumen_g": 36.930279,
+  "volumen_mm3": 36930.279,
+  "area_mm2": 28349.124,
+  "COG_mm_marco_local_pieza": [
+    0,
+    0,
+    0
+  ],
+  "tensor_COG_lbmass_mm2": [
+    [
+      197.402,
+      0,
+      0
+    ],
+    [
+      0,
+      99.743,
+      0
+    ],
+    [
+      0,
+      0,
+      99.743
+    ]
+  ],
+  "tensor_global_lbmass_mm2": [
+    [
+      197.402,
+      0,
+      0
+    ],
+    [
+      0,
+      99.743,
+      0
+    ],
+    [
+      0,
+      0,
+      99.743
+    ]
+  ],
+  "principales_lbmass_mm2": [
+    197.402,
+    99.743,
+    99.743
+  ],
+  "rotacion_rad": [
+    0,
+    0,
+    0
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.288603,
+  "estado": "Material estimado aplicado y confirmado por informe; guardado y propagacion a conjuntos pendientes",
+  "limitaciones": [
+    "Densidad equivalente inicial estimada, no peso ni densidad real medidos",
+    "Informe en marco local de pieza; no mezclar con coordenadas de ocurrencia del ensamblaje",
+    "Varias ocurrencias pueden compartir este archivo"
+  ],
+  "siguiente_paso": "Guardar y obtener informes actualizados de brazo completo sin carro analisis_CPY y Conjunto_movil_Z_analisis para revisar masas despues de cambiar rodamientos"
+}

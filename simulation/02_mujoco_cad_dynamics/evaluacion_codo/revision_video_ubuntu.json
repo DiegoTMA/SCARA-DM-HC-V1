@@ -1,0 +1,17 @@
+{
+  "evidence_type": "User video reviewed through 12 evenly spaced extracted frames",
+  "video_path": "C:/Users/hanso/AppData/Local/Packages/Microsoft.ScreenSketch_8wekyb3d8bbwe/TempState/Recordings/20261021-0150-28.7901349.mp4",
+  "duration_s": 28.433333333333334,
+  "fps": 30,
+  "observations": [
+    "Blue arm changes orientation relative to orange arm during initial elbow tests.",
+    "Two actuator controls visible after Control panel opened.",
+    "Changing shoulder slider rotates orange and blue arms together.",
+    "Changing elbow slider rotates blue arm relative to orange arm.",
+    "No missing arm pieces observed in the sampled frames."
+  ],
+  "assessment": "Visual response consistent with provisional two-axis bench. No measurement of tracking error, overshoot or physical accuracy from the video.",
+  "running_files_hashes_retrieved": false,
+  "hardware_validation": false,
+  "next_stage": "Possible separate provisional Z actuator with travel 177 mm, maintaining unknown physical height offset explicitly."
+}

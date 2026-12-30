@@ -1,0 +1,13 @@
+{
+  "status": "static_checks_passed_runtime_unavailable",
+  "manifest_files": 423,
+  "python_files_parsed": 40,
+  "XML_file_references_checked": 216,
+  "errors": [],
+  "runtime_tests": {
+    "status": "not_run",
+    "reason": "No module named 'mujoco'"
+  },
+  "packaging_date": "2026-10-23",
+  "new_runtime_validation_note": "Runtime unavailable in packaging session; previous Windows and user-confirmed Ubuntu evaluations are included separately. No fresh physics pass is claimed."
+}

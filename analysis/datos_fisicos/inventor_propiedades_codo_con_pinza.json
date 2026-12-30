@@ -1,0 +1,97 @@
+{
+  "fuente": "Informe Inventor copiado por usuario",
+  "componente": "Codo con Pinza analisis/Codo con Pinza analisis:1",
+  "componentes_agrupados": [
+    "Brazo2 3D",
+    "CoverArm2:1 3D",
+    "Pinza completa analisi:1"
+  ],
+  "alcance": "Segundo brazo con tapa y pinza completa; sin planetario del codo segun seleccion visual",
+  "densidad_g_cm3": 1,
+  "masa_lbmass": 1.614,
+  "masa_CAD_kg": 0.7320980851800001,
+  "masa_medida_kg": 0.508,
+  "masa_medida_brazo_sin_pinza_derivada_kg": 0.328,
+  "area_in2": 405.315,
+  "volumen_in3": 44.675,
+  "COG_in_marco_informe": [
+    -13.907,
+    8.242,
+    -1.491
+  ],
+  "COG_m_marco_informe": [
+    -0.3532378,
+    0.20934680000000003,
+    -0.0378714
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      5.191,
+      -4.628,
+      0.212
+    ],
+    [
+      -4.628,
+      21.085,
+      0.023
+    ],
+    [
+      0.212,
+      0.023,
+      22.002
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      118.428,
+      180.375,
+      -33.256
+    ],
+    [
+      180.375,
+      336.816,
+      19.859
+    ],
+    [
+      -33.256,
+      19.859,
+      443.792
+    ]
+  ],
+  "momentos_principales_lbmass_in2": [
+    3.939,
+    22.338,
+    22.001
+  ],
+  "rotacion_global_a_principal_deg_segun_informe": [
+    5.67,
+    0.84,
+    -15.1
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.337683,
+  "estado": "Referencia CAD pendiente de calibrar distribucion de masas; no aplicada al XML",
+  "notas": [
+    "Conjunto anidado: incluye la pinza de 180 g, no sumar otra vez al total de 508 g.",
+    "No usar el tensor agregado como tensor de cada cuerpo articulado.",
+    "Los marcos y la pose deben comprobarse antes de combinar o restar propiedades de distintos informes.",
+    "Materiales, relleno de impresion y masas reales de servos pendientes."
+  ],
+  "tensor_COG_kg_m2": [
+    [
+      0.001519092440950977,
+      -0.0013543363160703377,
+      0.0000620396065269904
+    ],
+    [
+      -0.0013543363160703377,
+      0.006170307092554682,
+      0.0000067307120288716
+    ],
+    [
+      0.0000620396065269904,
+      0.0000067307120288716,
+      0.006438657654749258
+    ]
+  ]
+}

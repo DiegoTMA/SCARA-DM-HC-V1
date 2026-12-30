@@ -1,0 +1,153 @@
+{
+  "robot_version": "v1",
+  "source": "User statement in chat",
+  "reported_motor_family": "NEMA 17",
+  "reported_transmission_order": [
+    "belt reduction",
+    "planetary gearbox"
+  ],
+  "scope_note": "User has not specified which axes use each motor/transmission assembly; do not assign all details per axis yet. Wrist and gripper remain separate pending identification.",
+  "exact_motor_models": null,
+  "belt_ratios": null,
+  "planetary_ratios": null,
+  "total_ratios": {
+    "S": {
+      "value": 35.637,
+      "source": "Firmware GEAR_RATIO, shared by S and E",
+      "status": "configured_effective_ratio_not_measured"
+    },
+    "E": {
+      "value": 35.637,
+      "source": "Firmware GEAR_RATIO, shared by S and E",
+      "status": "configured_effective_ratio_not_measured"
+    },
+    "Z": null
+  },
+  "driver_models": {
+    "board_marking": "A4988",
+    "source": "User photo of module silkscreen",
+    "same_module_family_on_all_stepper_axes": "Reported by user",
+    "carrier_manufacturer_and_IC_marking_confirmed": false
+  },
+  "driver_current_and_microstepping": {
+    "current_limit_A": null,
+    "Vref_V": null,
+    "board_sense_resistor_markings": [
+      "R100",
+      "R100"
+    ],
+    "microstepping_pin_states": null,
+    "firmware_MICROSTEP_declared": 2,
+    "firmware_MICROSTEP_matches_hardware": null,
+    "source_review": "RobotConfig.h32 MICROSTEP=2;37 Z_StepPerMM=100*MICROSTEP. No referencias MS1/MS2/MS3 encontradas en fuentes IDE-V6.5 revisadas.",
+    "jumpers_reported": "Usuario informa un solo jumper colocado por cada driver en RAMPS1.5; posicionMS1/MS2/MS3 aun no identificada con seguridad en foto",
+    "verification_constraint": "Usuario no quiere retirar RAMPS de su montaje ni arriesgar proyecto. No solicitar desmontaje. Microstepping fisico queda pendiente; no cambiar jumpers, firmware ni mandar movimientos para comprobarlo sin nuevo contexto/autorizacion."
+  },
+  "supply_voltage": 12,
+  "torque_speed_curves": null,
+  "Z_screw_lead_mm_per_rev": {
+    "value": 1,
+    "status": "confirmed_by_user_2026-10-30; avance declarado de1mm por vuelta, sin medicion independiente",
+    "confirmed": true
+  },
+  "mass_COM_inertias": {
+    "nested_assembly_measurements_g": {
+      "A": 180,
+      "B": 508,
+      "C": 1392,
+      "D": 2374
+    },
+    "disjoint_groups_g": {
+      "gripper_and_support_A": 180,
+      "second_arm_B_minus_A": 328,
+      "first_arm_and_elbow_planetary_C_minus_B": 884,
+      "moving_carriage_and_shoulder_planetary_D_minus_C": 982
+    },
+    "total_vertically_moving_mass_kg": 2.374,
+    "scope": "User confirms wheeled carriage and both arm assemblies, excludes fixed base/column, Z motor and screw",
+    "COM_and_inertia_status": "Informes Inventor ajustados y auditados algebraicamente. Masas de grupos calibradas a pesajes; COM/inercias parcialmente estimados, no validados fisicamente. Ver propiedades_grupos_v1_estimadas_SI.json",
+    "measurement_uncertainty": "Not supplied",
+    "source_file": "mediciones_masas_v1.json"
+  },
+  "data_collection": "2026-10-30: etapa de masas CAD cerrada como estimacion; pendientes identificacion de actuacion, limites reales, validacion y exportacion a MJCF",
+  "firmware_note": "SR-Code-V6.5 reviewed again at user request: GEAR_RATIO=35.637 is shared by S/E; separate belt and planetary ratios absent. Z uses 200 pulses/mm, not GEAR_RATIO.",
+  "simulation_note": "MJCF previo conserva parametros provisionales; los materiales e inercias ajustados en Inventor todavia no se aplicaron ni probaron en MuJoCo.",
+  "physical_dynamics_validated": false,
+  "reported_motor_brand": "StepperOnline",
+  "observed_motor_label": {
+    "model": "17HS15-1504S-X1",
+    "axis": null,
+    "source": "Photo supplied by user; some other motors lack readable model codes",
+    "all_axes_same_model_confirmed": false
+  },
+  "supply_power_W": 300,
+  "supply_provenance": "User statement, nameplate not independently checked",
+  "materials": {
+    "shoulder_and_arms": "Primarily PLA Carbon Fiber, reported by user; exact component boundaries to map",
+    "Z_column_base_gripper_and_surrounding_parts": "Basic PLA, reported by user",
+    "printed_part_infill_and_walls": null,
+    "note": "Do not derive printed-part mass solely from solid CAD volume and nominal material density."
+  },
+  "payload": {
+    "reported_kg": 0.5,
+    "mounting": "Base unanchored on table",
+    "status": "Approximate user observation near stability limit; not a rated or validated dynamic payload",
+    "anchored_payload_kg": null
+  },
+  "base_support": {
+    "real_robot": "Unanchored",
+    "current_MuJoCo_models": "Fixed world base, contacts disabled",
+    "tipping_validated": false,
+    "needed": "Total mass without payload, base support footprint and mass distribution/COM; mounting and surface conditions"
+  },
+  "documented_motor_specs_for_identified_part_only": {
+    "part": "17HS15-1504S-X1",
+    "manufacturer_datasheet": "https://omc-stepperonline.com/download/17HS15-1504S-X1.pdf",
+    "holding_torque_Nm": 0.45,
+    "rated_current_per_phase_A": 1.5,
+    "step_angle_deg": 1.8,
+    "resistance_per_phase_ohm": 2.3,
+    "inductance_per_phase_mH": 4.4,
+    "rotor_inertia_kg_m2": 5.4E-06,
+    "note": "Catalog specs, not measured driver setting or moving output-joint torque. Do not apply to unlabelled motors without identification."
+  },
+  "other_photo_identification": "Third photo shows a mechanical lever endstop switch/module; not a second motor driver.",
+  "Z_conversion_consistency": {
+    "firmware_steps_per_mm": 200,
+    "if_200_full_steps_2_microsteps_and_direct_1mm_lead_steps_per_mm": 400,
+    "status": "Acople directo y avance1mm/vuelta confirmados por usuario. Si motorZ200pasos/vuelta: paso completo requiere200pulsos/mm; medio paso requiere400pulsos/mm. Codigo200pulsos/mm y constanteMICROSTEP2. Falta estado real de pinesA4988 y modelo exactoZ. No modificar firmware automaticamente."
+  },
+  "measured_component_masses": {
+    "stepper_g": 287,
+    "stepper_scope": "Uno pesado e identificado por usuario como identico a los dos moviles; cable incluido pendiente",
+    "servo_g": 38,
+    "servo_scope": "Uno pesado; segundo supuesto identico. Modelo fisico exacto aun no confirmado",
+    "nominal_servo_55g_superseded": true
+  },
+  "inventor_calibration_2026_10_30": {
+    "A_target_g": 180,
+    "B_target_g": 508,
+    "C_reported_approx_g": 1393.88935301,
+    "C_target_g": 1392,
+    "D_reported_g": 2374,
+    "D_target_g": 2374,
+    "calculation_checks": "Tensores positivos, desigualdades triangulares y suma de masas2.374kg; no validacion fisica",
+    "bearing6817": "Pieza impresa, densidad equivalente1g/cm3",
+    "bearing6302": "Metalico, estimado como acero7.85g/cm3",
+    "wheels": "Ruedas comerciales plastico/rodamientos;131g pendientes distribuidos en10ruedas y herrajes por estimacion",
+    "SI_file": "propiedades_grupos_v1_estimadas_SI.json",
+    "native_final_save_verified": false
+  },
+  "Z_transmission": {
+    "type": "Acople directo motor-husillo",
+    "motor_revs_per_screw_rev": 1,
+    "source": "Confirmacion explicita del usuario 2026-10-30",
+    "reduction": false
+  },
+  "stepper_carrier_board": {
+    "model": "RAMPS 1.5",
+    "source": "User confirmation",
+    "microstep_jumpers_Z": "Not yet observed"
+  },
+  "next_stage_without_hardware": "Continuar mapeo de cuerpos CAD y preparar variante MuJoCo en unidades fisicas SI; registrar conversion pasos/mmZ como verificacion pendiente antes de integracion al hardware."
+}

@@ -1,0 +1,120 @@
+{
+  "robot_version": "v1",
+  "source": "User-reported measurements",
+  "measurements": [
+    {
+      "assembly_label": "A",
+      "description_user": "Toda la garra y su soporte",
+      "mass_g": 180,
+      "mass_kg": 0.18,
+      "method": "User reports weight; scale resolution/uncertainty not supplied",
+      "included_components_confirmed": true,
+      "photo": "C:/Users/hanso/AppData/Local/Temp/codex-clipboard-788548db-ea4b-4199-a1b6-e245140b2d28.png",
+      "applied_to_simulation": false,
+      "confirmed_scope": "Complete gripper assembly and its support, explicitly confirmed by user; not individual component inventory."
+    },
+    {
+      "assembly_label": "B",
+      "description": "Segundo brazo/codo sin planetario con garra y soporte A instalados",
+      "mass_g": 508,
+      "mass_kg": 0.508,
+      "source": "Scale display in user photo reads 508 g; assembly scope from user description",
+      "photo": "C:/Users/hanso/AppData/Local/Temp/codex-clipboard-4109fe6e-818d-4326-82ee-510f997bcbbb.png",
+      "planetary_gearbox_included": false,
+      "gripper_support_A_included": true,
+      "uncertainty_g": null,
+      "measurement_condition_note": "Assembly remains wired to robot. Cable tension or support from outside scale can bias reading; slack cable and exclusive support by pan have not been confirmed.",
+      "applied_to_simulation": false,
+      "status": "scale_reading_and_scope_explicitly_confirmed_by_user",
+      "prior_photo_reading_g": 508,
+      "latest_user_description": "328 g for elbow/second arm WITH gripper, WITHOUT planetary gearbox",
+      "user_confirmation": "508 g with gripper installed, without planetary gearbox"
+    },
+    {
+      "assembly_label": "C",
+      "description": "Primer brazo/hombro con planetario del codo y conjunto B (segundo brazo y garra); SIN planetario del hombro ni carro Z, segun aclaracion mas reciente del usuario",
+      "mass_g": 1392,
+      "mass_kg": 1.392,
+      "source": "Scale display in user photo reads 1392 g",
+      "photo": "C:/Users/hanso/AppData/Local/Temp/codex-clipboard-4e31aaa8-1c2c-4391-af3d-763da91ccf94.png",
+      "nested_B_included": true,
+      "exclusive_scale_support_confirmed": true,
+      "measurement_condition_note": "User confirms assembly excludes Z carriage, rests solely on scale, and connected cables do not affect reading. Not independently verified; scale uncertainty unspecified.",
+      "uncertainty_g": null,
+      "applied_to_simulation": false,
+      "mechanically_separated_from_Z_carriage": true,
+      "cables_not_affecting_measurement": "Explicitly confirmed by user",
+      "status": "user_reported_mass_with_support_condition_confirmed",
+      "planetary_gearboxes_included": 1,
+      "component_assignment_note": "User corrected prior claim of two gearboxes in C. C includes elbow gearbox only; rigid-body distribution of housing/output parts and COM/inertia still to map.",
+      "included_gearbox": "elbow planetary gearbox",
+      "excluded_gearbox": "shoulder planetary gearbox, mounted on Z assembly"
+    },
+    {
+      "assembly_label": "D",
+      "description_user": "Peso total con carril eje Z, planetario hombro y resto del brazo",
+      "mass_g": 2374,
+      "mass_kg": 2.374,
+      "source": "User explicitly reports 2.374 gr as 2374 grams, consistent with attached scale photo",
+      "photo": "C:/Users/hanso/AppData/Local/Temp/codex-clipboard-1acc40ae-cfaf-4f29-a19e-dc9f0bc03ae9.png",
+      "scope_status": "Confirmed by user: wheeled moving carriage with shoulder planetary gearbox and C; excludes fixed base, Z motor and screw",
+      "nested_C_included": true,
+      "uncertainty_g": null,
+      "applied_to_simulation": false,
+      "description": "Carro movil con ruedas, planetario del hombro y conjunto C",
+      "included_fixed_base_or_column": false,
+      "excluded_components": [
+        "Fixed base/column",
+        "Z motor",
+        "Z screw"
+      ]
+    }
+  ],
+  "elbow_gearbox_assignment_rule": "Fixed housing and motor belong to the body carrying them; if fixed to upper arm and not rotating with elbow relative motion, assign their rigid-body mass to upper arm. Output flange/shaft parts carried by forearm belong to forearm. Internal rotating inertia/transmission effects require separate treatment; do not duplicate full gearbox mass in both bodies.",
+  "derived_masses": {
+    "second_arm_without_gripper_and_without_planetary": {
+      "mass_g": 328,
+      "mass_kg": 0.328,
+      "calculation": "508 - 180",
+      "status": "Derived subtraction, NOT a separate weighing. Component mapping/inertia pending.",
+      "applied_to_simulation": false
+    },
+    "remaining_C_minus_B_with_elbow_planetary_only": {
+      "mass_g": 884,
+      "mass_kg": 0.884,
+      "calculation": "1392 - 508",
+      "description": "Remaining first-arm assembly including elbow planetary gearbox, excluding shoulder gearbox and B.",
+      "status": "Derived subtraction, not an additional weighing; exact rigid-body attachment/COM/inertia not yet validated.",
+      "applied_to_simulation": false
+    },
+    "added_Z_set_and_shoulder_planetary_D_minus_C": {
+      "mass_g": 982,
+      "mass_kg": 0.982,
+      "calculation": "2374 - 1392",
+      "status": "Derived D-C with moving carriage scope confirmed by user; COM/inertia/component mapping still pending.",
+      "applied_to_simulation": false,
+      "description": "Carro movil con ruedas y planetario del hombro; sin conjunto C, base fija, motor Z ni husillo"
+    }
+  },
+  "reported_mass_summary_g": {
+    "A_gripper_and_support": 180,
+    "B_second_arm_with_A_without_elbow_planetary": 508,
+    "C_first_arm_elbow_planetary_and_B": 1392,
+    "D_all_vertically_moving_parts": 2374
+  },
+  "remaining_mass_measurements": [
+    "Z moving carriage excluding complete arm (or explicitly identified accumulated assembly)",
+    "Fixed base/column for support stability assessment"
+  ],
+  "next_measurement": {
+    "remaining": "Physical Z-zero height, screw lead, per-axis motor identification, driver current/microsteps, wrist references; fixed base mass/COM/support footprint for stability",
+    "moving_mass_collection_status": "Four nested assembly weighings recorded; not independent measurements of each derived group."
+  },
+  "derived_disjoint_mass_groups_g": {
+    "gripper_and_support_A": 180,
+    "second_arm_B_minus_A": 328,
+    "first_arm_and_elbow_planetary_C_minus_B": 884,
+    "moving_carriage_and_shoulder_planetary_D_minus_C": 982
+  },
+  "simulation_update_status": "Not applied to MJCF yet: separate confirmed/reported masses from COM/inertia/transmission assumptions."
+}

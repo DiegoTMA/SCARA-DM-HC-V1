@@ -1,0 +1,48 @@
+{
+  "fuente": "Informe Inventor copiado por usuario",
+  "componente": "MG995/MG995:2",
+  "material": "Generic",
+  "densidad_g_cm3": 1,
+  "masa_reportada_lbmass": 0.068,
+  "masa_reportada_convertida_kg": 0.030844281160000004,
+  "volumen_mm3": 30709.378,
+  "masa_por_volumen_y_densidad_kg": 0.030709378,
+  "COG_mm_marco_informe": [
+    -443.368,
+    156.377,
+    -34.168
+  ],
+  "tensor_COG_lbmass_mm2": [
+    [
+      11.482,
+      -0.001,
+      0.287
+    ],
+    [
+      -0.001,
+      17.425,
+      0
+    ],
+    [
+      0.287,
+      0,
+      10.368
+    ]
+  ],
+  "momentos_principales_lbmass_mm2": [
+    11.552,
+    17.425,
+    10.298
+  ],
+  "rotacion_global_a_principal_rad_segun_informe": [
+    0,
+    0.24,
+    0
+  ],
+  "estado": "Masa CAD geometrica con material generico; masa fisica del servo y correspondencia del modelo CAD pendientes. No aplicado a XML.",
+  "notas": [
+    "La masa en lbmass esta redondeada a tres decimales; la masa derivada del volumen y densidad es aproximadamente 30.709 g.",
+    "No cambiar el archivo de pieza compartido desde el ensamblaje de analisis sin una copia independiente.",
+    "El nombre MG995 del CAD no confirma por si solo el modelo del servo instalado."
+  ]
+}

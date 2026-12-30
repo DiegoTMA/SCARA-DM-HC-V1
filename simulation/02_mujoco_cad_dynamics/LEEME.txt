@@ -1,0 +1,132 @@
+SCARA v1 - articulaciones geometricas identificadas en el CAD
+
+EJECUCION EN UBUNTU:
+  source ~/scara_mujoco/.venv/bin/activate
+  python ver_articulaciones.py
+
+El programa comprueba el montaje y comienza mostrando solo Z.
+Teclas del visor:
+  1: subir/bajar el carro y todo el brazo
+  2: giro de hombro
+  3: giro de codo
+  4: giro de muneca con la apertura de pinza fija en la postura del CAD
+  Espacio: pausar/reanudar
+  A: mostrar/ocultar marcas de los ejes
+
+Tambien se puede usar --modo z, --modo hombro, --modo codo o --modo muneca.
+Para comprobar sin abrir ventana: python ver_articulaciones.py --solo-verificar
+
+QUE SE HA IDENTIFICADO:
+Se extrajeron ejes de superficies cilindricas analiticas del STEP con OCCT.
+Los ejes de hombro y codo coinciden con rodamientos, carcasas y reductores.
+El eje de muneca coincide en el servo superior, brazo 2, soporte y pinza.
+El husillo Z, su tuerca y el motor inferior comparten la linea vertical.
+Las lineas de esos ejes son paralelas al Y del CAD y al Z de esta escena.
+El origen elegido a lo largo de cada linea es una referencia de dibujo,
+no un cero o centro axial unico validado mecanicamente.
+
+DISTANCIAS IMPORTANTES:
+  Hombro -> codo: 180 mm en el CAD.
+  Codo -> eje de muneca: 180 mm en el CAD.
+El codigo anterior usaba longitudes de 180 y 190 mm. La segunda distancia
+del CAD NO establece todavia el punto de agarre/TCP. No se cambio el codigo
+historico ni se concluye que los 10 mm sean la causa de errores anteriores.
+
+QUE REPRESENTA LA VISTA:
+Cadena base -> carro Z -> hombro -> codo -> muneca -> pinza.
+Se incluyen 35 componentes principales en 36 mallas. Los 195 componentes
+pendientes (sobre todo tornillos, rodamientos y transmisiones) se omiten
+en esta vista movil, en lugar de dejarlos flotando o asignarlos por cercania.
+La caja/estator del servo superior y el soporte de muneca se proponen fijos
+al brazo 2. El conjunto de pinza y servo inferior gira con la muneca.
+Esa pertenencia mecanica sigue pendiente de revision con el montaje real.
+Los rotores dentro de mallas comerciales y los engranajes no se animan.
+
+QUE NO SE HA CALIBRADO:
+Los cuatro valores articulares son offsets desde la postura del STEP,
+no coordenadas compatibles directamente con la politica SAC anterior.
+No hay limites fisicos validados: los joints del XML estan sin limites y
+el programa solo impone amplitudes pequenas de ilustracion (Z hasta 40 mm,
+hombro +/-0.25 rad, codo +/-0.35 rad, muneca +/-0.5 rad). No son rangos seguros
+del robot ni consignas para el hardware. Cambiar de modo vuelve a la postura
+de referencia y no implementa una transicion de control suave.
+
+Se usan masas e inercias de relleno exclusivamente para compilar. Gravedad
+y contactos estan desactivados. La animacion llama mj_forward y no mj_step.
+No hay actuadores, control por fuerzas, SAC o conexion con el robot real.
+La apertura de la pinza permanece fija; requiere separar y relacionar dedos
+y engranajes del mecanismo. No se sustituye por girar el servo sin modelo.
+Persisten las caras no trianguladas de la conversion anterior; no se reparo CAD.
+
+ARCHIVOS DE EVIDENCIA:
+ejes_identificados.csv: lineas geometricas y referencias elegidas.
+ejes_y_componentes.json: respaldo por componente, distancias, inclusiones y pendientes.
+superficies_cilindricas_cad.json: superficies analiticas extraidas del STEP.
+referencia_pose_cad.json: posiciones/orientaciones de la vista estatica previa.
+resultado_articulaciones.json: comprobaciones de montaje y movimientos individuales.
+
+Se comprobo con MuJoCo 3.16.0 que la postura inicial conserva las 36 geometrias
+y que al mover cada articulacion se transforman los grupos previstos mientras
+los demas permanecen fijos. Son comprobaciones geometricas, no validacion fisica.
+
+El modelo del v2 y los originales ROS/NumPy permanecen separados.
+
+ACTUALIZACION TCP:
+El usuario confirmo que la tecla 4 gira correctamente el conjunto de pinza.
+Se agrego un TCP propuesto de color rosa entre los extremos de los dedos,
+calculado con secciones CAD a 2 mm por encima de los extremos mas bajos.
+La marca blanca muestra la proyeccion del eje de muneca a esa misma altura.
+La linea blanca indica la separacion radial entre dicho eje y el TCP propuesto.
+Ese punto queda a 12.5 mm del eje y cambia de posicion al girar la muneca.
+La distancia proyectada codo->TCP en la postura CAD es aproximadamente
+192.26 mm, distinta tanto de 180 mm hasta muneca como de los 190 mm del codigo.
+Esto NO demuestra una causa de errores previos ni define el TCP fisico real.
+La ubicacion util depende de apertura de pinza, objeto y superficie de agarre.
+tcp_propuesto.json conserva la construccion. El usuario aprobo el punto rosa
+como referencia nominal entre las puntas; no es una calibracion fisica.
+
+El archivo Scara_DM-HC_V1.ino hallado en el Escritorio fue confirmado como
+copia antigua por el usuario. Sus limites no se usan para parametrizar v1.
+
+CEROS Y LIMITES V6.5:
+Ver ceros_y_limites_v1.md y ceros_y_limites_v1.json.
+Los limites declarados se registraron separados del XML; falta establecer
+la postura y los sentidos del robot respecto al CAD.
+
+NUEVA VISTA DE CEROS NOMINALES S/E:
+  python ver_ceros.py
+Muestra ambos brazos extendidos con S=E=0. Usa un XML separado con limites
+de comando S/E. Norte nominal hacia fuera de la columna, por revisar.
+Z y muneca conservan la postura CAD: no representa todo el homing.
+Ver ceros_y_limites_v1.md, seccion de actualizacion final.
+
+BANCO DINAMICO SEPARADO, SOLO HOMBRO:
+  python simular_hombro.py
+Ver LEEME_HOMBRO.md. Servo ideal con supuestos provisionales documentados,
+1 eje libre; no es el modelo dinamico identificado del robot real.
+Panel Control: hombro_objetivo_rad (radianes); teclas 7 +30, 8 -30, 9 cero; 6 pausa.
+
+BANCO DINAMICO SEPARADO, HOMBRO Y CODO:
+  python simular_codo.py
+Ver LEEME_CODO.md. Dos servos ideales provisionales; teclas 7/8/9 controlan
+CODO +30/-30/0; 6 pausa. Dos sliders Control en radianes. Hombro controlado,
+puede desviarse transitoriamente y corregir mientras acelera el codo.
+
+BANCO DINAMICO SEPARADO, Z/HOMBRO/CODO:
+  python simular_z.py
+Ver LEEME_Z.md. Cero Z virtual elegido en altura CAD, NO cero fisico calibrado.
+Teclas 7 +30mm, 8 -30mm, 9 objetivo50mm, 6 pausa. Z control en METROS.
+S/E conservan sliders +/-45 y +/-60 grados. Todos los parametros provisionales.
+
+SECUENCIA COORDINADA AUTOMATICA:
+  python probar_trayectoria.py
+Ver LEEME_TRAYECTORIA.md. 20s, tres ejes; 6 pausa, al terminar queda en pausa.
+Cian=TCPprevisto, rosa=TCPdinamico. Guarda evaluacion_trayectoria.
+Pasa criterios finales; desfase durantemovimiento max55.66mm en Windows:
+resultado de banco provisional, NO precision fisica.
+
+COMPARACION Y MEJORA DEL SEGUIMIENTO:
+  python comparar_controladores.py
+Ver LEEME_CONTROLADOR.md. Compara base/velocidad en iguales condiciones y
+abre secuencia mejorada. 6 pausa. Conserva limites/modelo/ganancias.
+Resultados locales max55.66->7.97mm; RMS16.67->2.32mm. Aun provisional.

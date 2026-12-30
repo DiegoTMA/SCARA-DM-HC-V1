@@ -1,0 +1,46 @@
+{
+  "fuente": "Informe Inventor pegado por usuario tras cambiar material",
+  "pieza": "Stepper Motor Nema 17__CPY.ipt",
+  "material": "Motor_NEMA17_equivalente",
+  "densidad_reportada_g_cm3": 3.518,
+  "densidad_introducida_g_cm3": 3.517744,
+  "masa_reportada_lbmass": 0.633,
+  "masa_real_medida_g": 287,
+  "volumen_mm3": 81586.375,
+  "centro_masa_mm_marco_local_pieza": [
+    0,
+    -0.156,
+    23.753
+  ],
+  "tensor_COG_lbmass_mm2": [
+    [
+      212.093,
+      0,
+      0
+    ],
+    [
+      0,
+      209.87,
+      -1.962
+    ],
+    [
+      0,
+      -1.962,
+      176.208
+    ]
+  ],
+  "principales_lbmass_mm2": [
+    212.093,
+    209.984,
+    176.094
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.15955,
+  "estado": "Ajuste manual de material confirmado por informe. Guardado y propagacion al ensamblaje pendientes",
+  "limitaciones": [
+    "Densidad uniforme equivalente: centro interno e inercias reales del motor no medidos",
+    "El informe anterior era de una ocurrencia en ensamblaje; este es local a la pieza. No comparar coordenadas directamente",
+    "Peso de 287 g aplicable a motores identicos al pesado; cable incluido pendiente de confirmar",
+    "Comprobar cuantas ocurrencias comparten esta pieza antes de corregir otros motores"
+  ]
+}

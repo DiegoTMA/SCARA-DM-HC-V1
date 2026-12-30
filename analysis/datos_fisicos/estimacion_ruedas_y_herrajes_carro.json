@@ -1,0 +1,25 @@
+{
+  "metodo": "Representacion equivalente del peso pendiente del carro distribuida en diez ruedas y herrajes asociados; eleccion estimativa, no identificacion fisica unica",
+  "masa_D_actual_kg": 2.243,
+  "masa_D_medida_objetivo_kg": 2.374,
+  "masa_pendiente_g": 131.00000000000023,
+  "ruedas_cantidad": 10,
+  "fuente_cantidad": "Arbol del ensamblaje nuevo en capturas del usuario muestra V Wheel_CPY:1 hasta :10",
+  "volumen_por_rueda_mm3": 4357.333,
+  "densidad_actual_g_cm3": 1,
+  "densidad_nueva_equivalente_g_cm3": 4.0064261785821795,
+  "densidad_nueva_lb_in3": 0.14474132843041781,
+  "masa_nueva_equivalente_por_rueda_g": 17.457333000000023,
+  "material_propuesto": "RuedaV_y_herrajes_estimados",
+  "archivo": "V Wheel_CPY.ipt",
+  "estado": "Aplicacion confirmada por informe de conjunto movil2.374kg",
+  "limitaciones": [
+    "No es densidad de nylon ni acero: aproxima conjunto mixto y absorbe masa de herrajes/otros detalles no modelados",
+    "Los131g pendientes no se han medido como ruedas: asignacion autorizada por estimacion general, no evidencia de origen exacto",
+    "Centros de masa e inercias dependen de ubicacion asumida de esta masa; no validacion fisica",
+    "No cambiar motor, servos, pinza o brazo por ajuste global",
+    "Verificar que hay diez ocurrencias en este ensamblaje y que el cambio no alcanza piezas fijas fuera del modelo de analisis"
+  ],
+  "masa_C_actual_aproximada_g": 1393.88935301,
+  "masa_C_medida_g": 1392
+}

@@ -1,0 +1,20 @@
+{
+  "fuente": "Informe Physical Properties copiado por el usuario desde Autodesk Inventor",
+  "documento": "Scara DM-HC",
+  "alcance": "Ensamblaje completo; no corresponde exclusivamente a la masa movil Z",
+  "estado": "Referencia CAD pendiente de revisar; no aplicada al XML ni validada fisicamente",
+  "densidad_g_cm3": 1.048,
+  "masa_kg": 4.581,
+  "volumen_mm3": 4373011.591,
+  "area_mm2": 1991692.557,
+  "centro_gravedad_mm_marco_CAD": [-73.314, 208.502, -47.268],
+  "tensor_en_COG_kg_mm2_marco_CAD": [[86872.739, 19375.966, 3857.979], [19375.966, 133707.668, -979.731], [3857.979, -979.731, 208016.278]],
+  "tensor_en_origen_global_kg_mm2": [[296253.267, 89400.072, -12016.822], [89400.072, 168564.844, 44167.496], [-12016.822, 44167.496, 431783.795]],
+  "convencion_productos": "Calculated using negative integral",
+  "momentos_principales_COG_kg_mm2": [79773.640, 140682.180, 208140.864],
+  "rotacion_global_a_principal_deg_segun_informe": [-0.29, -1.78, 19.79],
+  "error_relativo_reportado_masa_pct": 0.197177,
+  "advertencias_literales": ["*Calculations are based on user overwritten values", "**Values do not reflect user-overridden mass or volume"],
+  "interpretacion": "Masa y volumen aparecen marcados como basados en valores sobrescritos. COG e inercias no reflejan las sobrescrituras. Revisar su procedencia y la distribucion de materiales por componente antes de utilizarlos. El error relativo informado es de calculo CAD, no de exactitud fisica.",
+  "conversion_unidades_inercia": "kg mm^2 multiplicado por 1e-6 da kg m^2; aun falta transformar marcos y separar cuerpos rigidos."
+}

@@ -1,0 +1,87 @@
+{
+  "fuente": "Informe Inventor copiado por usuario",
+  "documento": "Conjunto_movil_Z_analisis",
+  "alcance": "Ensamblaje independiente creado con Copy, Copy Relationships desactivado y Ground New Components activado segun instrucciones. Carro movil Z y brazo completo; sin base, columna, motor Z ni husillo fijo.",
+  "densidad_g_cm3": 1.064,
+  "masa_CAD_kg": 2.077,
+  "masa_medida_kg": 2.374,
+  "area_mm2": 812921.429,
+  "volumen_mm3": 1951144.387,
+  "COG_mm_marco_informe": [
+    -212.359,
+    242.91,
+    -42.74
+  ],
+  "tensor_COG_kg_mm2": [
+    [
+      4351.88,
+      -5999.21,
+      1418.836
+    ],
+    [
+      -5999.21,
+      45170.401,
+      160.844
+    ],
+    [
+      1418.836,
+      160.844,
+      46262.367
+    ]
+  ],
+  "tensor_global_kg_mm2": [
+    [
+      130691.424,
+      101133.469,
+      -17431.26
+    ],
+    [
+      101133.469,
+      142622.481,
+      21722.872
+    ],
+    [
+      -17431.26,
+      21722.872,
+      262466.272
+    ]
+  ],
+  "momentos_principales_kg_mm2": [
+    3440.853,
+    46027.344,
+    46316.452
+  ],
+  "rotacion_global_a_principal_deg_segun_informe": [
+    -8.28,
+    -3.09,
+    -7.82
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.367002,
+  "estado": "Referencia CAD no aplicada al XML; distribucion de masas, materiales, piezas faltantes y marcos pendientes de verificar.",
+  "notas": [
+    "Pesajes anidados: 180, 508, 1392 y 2374 g. No sumar estos cuatro totales.",
+    "Restos de masa medida: segundo brazo sin pinza 328 g, primer brazo con planetario codo y componentes 884 g, carro con planetario hombro y componentes 982 g.",
+    "No restar tensores respecto a COG directamente: comprobar pose y marcos y trasladar a origen comun.",
+    "El total CAD no valida la distribucion de masas; Generic confirmado en servo MG995:2.",
+    "La agrupacion Demote de Z fallo por asociaciones cruzadas y referencias geometricas, y fue cancelada. Se utilizo Copy a ensamblaje separado.",
+    "No se ha confirmado mediante apertura nativa el estado guardado de los archivos."
+  ],
+  "tensor_COG_kg_m2": [
+    [
+      0.00435188,
+      -0.00599921,
+      0.001418836
+    ],
+    [
+      -0.00599921,
+      0.045170401,
+      0.000160844
+    ],
+    [
+      0.001418836,
+      0.000160844,
+      0.046262367
+    ]
+  ]
+}

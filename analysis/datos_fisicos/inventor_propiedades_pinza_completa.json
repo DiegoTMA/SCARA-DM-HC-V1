@@ -1,0 +1,94 @@
+{
+  "fuente": "Informe de Inventor pegado por el usuario",
+  "documento": "Pinza completa analisi/Pinza completa analisi:1",
+  "estado": "Referencia CAD; no aplicado al XML. Materiales, distribucion de masa y marco respecto a la muneca pendientes.",
+  "componentes_seleccionados": [
+    "grbk:1",
+    "MG995:1",
+    "MG995:2",
+    "Extreme Effector:1 3D"
+  ],
+  "densidad_g_cm3": 1,
+  "masa_CAD_lbmass": 0.434,
+  "masa_CAD_kg": 0.19685908858,
+  "masa_medida_con_soporte_kg": 0.18,
+  "centro_gravedad_pulgadas_marco_informe": [
+    -17.815,
+    6.7,
+    -1.453
+  ],
+  "centro_gravedad_m_marco_informe": [
+    -0.452501,
+    0.17018,
+    -0.0369062
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      1.43,
+      -0.101,
+      0.018
+    ],
+    [
+      -0.101,
+      0.512,
+      -0.022
+    ],
+    [
+      0.018,
+      -0.022,
+      1.353
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      21.818,
+      51.674,
+      -11.208
+    ],
+    [
+      51.674,
+      139.094,
+      4.201
+    ],
+    [
+      -11.208,
+      4.201,
+      158.492
+    ]
+  ],
+  "momentos_principales_lbmass_in2": [
+    1.446,
+    0.501,
+    1.349
+  ],
+  "rotacion_global_a_principal_deg_segun_informe": [
+    0.08,
+    12.64,
+    6.35
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.240604,
+  "notas": [
+    "Datos originales redondeados a tres decimales por Inventor.",
+    "No confundir centro de gravedad respecto al marco del informe con coordenadas locales de muneca.",
+    "No se verifica la distribucion fisica solo por la cercania entre masa CAD y medida.",
+    "El grupo de pesaje completo puede requerir separacion por cuerpos moviles para simular la muneca y la apertura."
+  ],
+  "tensor_COG_kg_m2": [
+    [
+      0.000418474704403756,
+      -0.0000295566049963492,
+      0.000005267513761725599
+    ],
+    [
+      -0.0000295566049963492,
+      0.0001498315025557504,
+      -0.000006438072375442399
+    ],
+    [
+      0.000005267513761725599,
+      -0.000006438072375442399,
+      0.0003959414510897076
+    ]
+  ]
+}

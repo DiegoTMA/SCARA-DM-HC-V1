@@ -1,0 +1,68 @@
+{
+  "fuente": "Informe Inventor del usuario tras corregir tuerca y polea",
+  "fecha": "2026-10-30",
+  "documento": "Conjunto_movil_Z_analisis",
+  "masa_CAD_kg": 2.243,
+  "masa_objetivo_medida_kg": 2.374,
+  "deficit_aproximado_g": 131,
+  "densidad_g_cm3": 1.149,
+  "area_mm2": 812921.429,
+  "volumen_mm3": 1951144.387,
+  "COG_mm": [
+    -171.191,
+    246.936,
+    -44.083
+  ],
+  "tensor_COG_kg_mm2": [
+    [
+      3863.52,
+      -5504.501,
+      1521.394
+    ],
+    [
+      -5504.501,
+      49910.803,
+      147.21
+    ],
+    [
+      1521.394,
+      147.21,
+      51101.714
+    ]
+  ],
+  "tensor_global_kg_mm2": [
+    [
+      144964.984,
+      89294.132,
+      -15401.987
+    ],
+    [
+      89294.132,
+      119988.653,
+      24558.569
+    ],
+    [
+      -15401.987,
+      24558.569,
+      253565.233
+    ]
+  ],
+  "principales_kg_mm2": [
+    3165.937,
+    50557.952,
+    51152.147
+  ],
+  "rotacion_deg": [
+    -2.85,
+    -2.17,
+    -6.62
+  ],
+  "convencion": "negative integral",
+  "estado": "Informe D recibido tras ajustes de tuerca/polea; masa C actual aun pendiente",
+  "siguiente_paso": "Recibir solo masa actual de brazo completo sin carro analisis_CPY y despues calcular estimacion residual del grupo carro",
+  "limitaciones": [
+    "No concluir que todo el residual de131g es masa fisica de ruedas",
+    "No asignar centro/inercia precisos solo por ajuste de masa total",
+    "Archivo de polea puede compartir ocurrencias entre carro y brazo"
+  ]
+}

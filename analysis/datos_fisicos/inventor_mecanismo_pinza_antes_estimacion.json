@@ -1,0 +1,62 @@
+{
+  "fuente": "Informe Inventor pegado por usuario",
+  "componente": "grbk_CPY/grbk_CPY:1",
+  "material": "Generic",
+  "densidad_g_cm3": 1,
+  "masa_reportada_lbmass": 0.125,
+  "masa_por_volumen_y_densidad_g": 56.613641,
+  "volumen_mm3": 56613.641,
+  "area_mm2": 35095.951,
+  "COG_mm_marco_ocurrencia": [
+    -461.651,
+    119.232,
+    -38.95
+  ],
+  "tensor_COG_lbmass_mm2": [
+    [
+      239.322,
+      1.148,
+      15.655
+    ],
+    [
+      1.148,
+      95.148,
+      -1.294
+    ],
+    [
+      15.655,
+      -1.294,
+      161.307
+    ]
+  ],
+  "tensor_global_lbmass_mm2": [
+    [
+      2203.03,
+      6871.227,
+      -2228.609
+    ],
+    [
+      6871.227,
+      26884.537,
+      578.339
+    ],
+    [
+      -2228.609,
+      578.339,
+      28535.704
+    ]
+  ],
+  "principales_lbmass_mm2": [
+    242.352,
+    95.107,
+    158.318
+  ],
+  "rotacion_deg": [
+    -1.37,
+    10.92,
+    -0.6
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.004431,
+  "estado": "Referencia CAD anterior al ajuste estimado de densidad"
+}

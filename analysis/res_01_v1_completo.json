@@ -1,0 +1,19 @@
+{
+  "version": "V1",
+  "L1_m": 0.18,
+  "L2_arm_m": 0.18,
+  "offset_m": 0.015,
+  "L2_eff_m": 0.195,
+  "R_min_m": 0.015000000000000013,
+  "R_max_m": 0.375,
+  "Z_fisico_m": 0.177,
+  "poses_verificadas_fk_ik": 1000,
+  "error_max_fk_ik_m": 1.6199010924212654e-16,
+  "masa_movil_total_kg": 2.374,
+  "fuerza_gravedad_Z_N": 23.289,
+  "mujoco_base_max_mm": 55.661,
+  "mujoco_base_rms_mm": 16.674,
+  "mujoco_ff_max_mm": 7.974,
+  "mujoco_ff_rms_mm": 2.318,
+  "reduccion_rms_pct": 86.1
+}

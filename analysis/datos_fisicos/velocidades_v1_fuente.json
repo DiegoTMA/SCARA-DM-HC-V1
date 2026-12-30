@@ -1,0 +1,46 @@
+{
+  "source_directory": "C:\\Users\\hanso\\Downloads\\SR-Code-V6.5\\SR-Code-V6.5\\IDE-V6.5",
+  "source_sha256": {
+    "RobotConfig.h": "8919e2d3f0de5fa2f96be2ef73bf07c96fed332fa38b49b83adc2a3c78f9d34b",
+    "ScaraController.cpp": "d62a40b0f2da85ff64de2a534283a4dd729d7c35d33291ad7d36578315ff7914"
+  },
+  "values_type": "Constructor defaults only, not runtime measured limits",
+  "S": {
+    "max_steps_s": 4000,
+    "accel_steps_s2": 4000,
+    "converted_default_deg_s": 101.01860425961782,
+    "converted_default_deg_s2": 101.01860425961782
+  },
+  "E": {
+    "max_steps_s": 4000,
+    "accel_steps_s2": 4000,
+    "converted_default_deg_s": 101.01860425961782,
+    "converted_default_deg_s2": 101.01860425961782
+  },
+  "Z": {
+    "max_steps_s": 4000,
+    "accel_steps_s2": 3000,
+    "converted_default_mm_s": 20,
+    "converted_default_mm_s2": 15
+  },
+  "units_note": "Conversions use declared GEAR_RATIO=35.637 and MICROSTEP=2, not mechanically confirmed.",
+  "runtime_overrides": [
+    "loadFromEEPROM restores saved speed/acceleration",
+    "V and Q commands update configured values",
+    "F factor scales maximum speed",
+    "Synchronized motions can temporarily reduce speed"
+  ],
+  "status_report": {
+    "command": "P",
+    "function": "sendStatusSerial",
+    "reports": [
+      "POS",
+      "VEL",
+      "F",
+      "ACC"
+    ],
+    "effect_in_reviewed_code": "Reports configured state without commanding homing or movement; no command sent by assistant.",
+    "access_note": "Prefer reading an already-open control interface; opening/resetting serial is a separate operation and is not requested here."
+  },
+  "not_motor_torque_speed_curve": true
+}

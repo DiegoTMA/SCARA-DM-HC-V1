@@ -1,0 +1,29 @@
+{
+  "mujoco": "3.16.0",
+  "robot_version": "v1",
+  "status": "geometric_checks_passed",
+  "cases": [
+    "postura_CAD",
+    "Z",
+    "hombro",
+    "codo",
+    "muneca"
+  ],
+  "geometries_checked": 36,
+  "max_position_error_m": 1.962615573354719e-16,
+  "max_orientation_matrix_error": 5.162864646383164e-16,
+  "joint_count": 4,
+  "actuator_count": 0,
+  "simulation_steps": 0,
+  "hardware_zero_validated": false,
+  "physical_dynamics_validated": false,
+  "joint_limits_validated": false,
+  "opening_simulated": false,
+  "proposed_tcp_check": {
+    "status": "geometric_checks_passed",
+    "hardware_calibrated": false,
+    "wrist_axis_planar_offset_m": 0.012500624984373538,
+    "max_tcp_error_m": 2.776424787817943e-16,
+    "opening_fixed_to_cad_pose": true
+  }
+}

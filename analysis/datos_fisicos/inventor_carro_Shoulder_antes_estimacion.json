@@ -1,0 +1,63 @@
+{
+  "fuente": "Informe Inventor del usuario",
+  "componente": "Shoulder_CPY/Shoulder_CPY:1",
+  "material": "Generic",
+  "densidad_g_cm3": 1,
+  "masa_reportada_kg": 0.19,
+  "masa_por_volumen_g": 189.92213,
+  "volumen_mm3": 189922.13,
+  "area_mm2": 77771.858,
+  "COG_mm": [
+    -24.611,
+    245.982,
+    -49.493
+  ],
+  "tensor_COG_kg_mm2": [
+    [
+      160.888,
+      -53.472,
+      -0.59
+    ],
+    [
+      -53.472,
+      667.317,
+      -1.126
+    ],
+    [
+      -0.59,
+      -1.126,
+      643.675
+    ]
+  ],
+  "tensor_global_kg_mm2": [
+    [
+      12117.74,
+      1096.284,
+      -231.927
+    ],
+    [
+      1096.284,
+      1247.574,
+      2311.051
+    ],
+    [
+      -231.927,
+      2311.051,
+      12250.339
+    ]
+  ],
+  "principales_kg_mm2": [
+    155.303,
+    672.94,
+    643.638
+  ],
+  "rotacion_deg": [
+    2.05,
+    0.3,
+    -5.96
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.496264,
+  "estado": "Previo a estimacion del grupo carro. No atribuir todo el residual de 157 g solo a esta pieza",
+  "siguiente_paso": "Examinar informe de planetario de hombro montado en carro y rueda V representativa"
+}

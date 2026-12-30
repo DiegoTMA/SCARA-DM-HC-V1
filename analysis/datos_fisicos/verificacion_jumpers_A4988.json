@@ -1,0 +1,21 @@
+{
+  "fuente": "Tabla primaria Pololu A4988 Stepper Motor Driver Carrier",
+  "url": "https://www.pololu.com/product/1182",
+  "half_step": {
+    "MS1": "High",
+    "MS2": "Low",
+    "MS3": "Low"
+  },
+  "quarter_step": {
+    "MS1": "Low",
+    "MS2": "High",
+    "MS3": "Low"
+  },
+  "full_step": {
+    "MS1": "Low",
+    "MS2": "Low",
+    "MS3": "Low"
+  },
+  "observacion": "Un jumper por posicion informado por usuario; foto no permite identificar cual con confianza",
+  "pendiente": "Identificar el par puenteado en Z sin cambiar configuracion"
+}

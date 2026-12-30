@@ -1,0 +1,33 @@
+{
+  "status": "nominal_geometric_checks_passed",
+  "mujoco": "3.16.0",
+  "zero_alignment_direction_error": 4.881579836289124e-16,
+  "cases_S_E_deg": [
+    [
+      0,
+      0
+    ],
+    [
+      -90,
+      0
+    ],
+    [
+      90,
+      0
+    ],
+    [
+      0,
+      -180
+    ],
+    [
+      0,
+      180
+    ]
+  ],
+  "shoulder_positive_clockwise": true,
+  "elbow_positive_counterclockwise": true,
+  "Z_offset_calibrated": false,
+  "W_calibrated": false,
+  "physical_validation": false,
+  "simulation_steps": 0
+}

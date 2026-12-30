@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-10-30",
+  "fuente": "Aclaracion explicita del usuario",
+  "bearing_6817": {
+    "fabricacion": "Impreso en 3D; no consiguieron rodamiento comercial",
+    "material_CAD_actual": "Aluminum 6061",
+    "densidad_actual_g_cm3": 2.7,
+    "volumen_mm3": 36930.279,
+    "masa_CAD_actual_g": 99.71175330000001,
+    "material_impresion_exacto": "Pendiente; usuario previamente describe piezas aledanas PLA basico",
+    "relleno": "Desconocido",
+    "accion": "No asignar acero. Preparar material equivalente de pieza impresa y revisar efecto en otras ocurrencias compartidas."
+  },
+  "bearing_6302": {
+    "fabricacion": "Rodamiento comercial metalico",
+    "material_CAD_actual": "Generic",
+    "volumen_mm3": 10549.972,
+    "aproximacion_propuesta": "Acero homogeneo equivalente, no masa pesada",
+    "densidad_estimada_g_cm3": 7.85,
+    "masa_estimada_g": 82.8172802,
+    "masa_estimada_lbmass": 0.1825808494089087,
+    "marca_modelo_sufijo": "No confirmado",
+    "accion": "Aplicar estimacion solo en copia 6302 bearing_CPY y verificar informe"
+  },
+  "nota": "Cambiar 6817 compartido puede modificar brazo ya ajustado a1392g. Recalcular los ajustes acumulados despues de corregir materiales fisicos; no preservar a ciegas ajuste que absorbia aluminio incorrecto."
+}

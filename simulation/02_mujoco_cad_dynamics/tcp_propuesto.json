@@ -1,0 +1,78 @@
+{
+  "robot_version": "v1",
+  "status": "user_approved_nominal_reference_not_physically_calibrated",
+  "user_approved": true,
+  "source_step_sha256": "600358127d7ac5953c46712f1b94002fb5d3eee3fc4b018ec4ab2ffd614f5bf1",
+  "method": "Midpoint between perimeter centroids of cross-sections through the two distal finger solids, 2 mm above their lowest CAD extent",
+  "finger_solid_indices_in_grbk": [
+    3,
+    4
+  ],
+  "cross_sections": [
+    {
+      "solid_index": 3,
+      "section_level_cad_y_mm": 54.05591742906,
+      "section_bounds_mm": [
+        -477.7457683968688,
+        54.05591742905989,
+        -7.494868423765412,
+        -456.44297019151696,
+        54.05591742906004,
+        5.002744478519006
+      ],
+      "section_perimeter_mm": 58.066543665014905,
+      "section_perimeter_centroid_mm": [
+        -467.09436929419286,
+        54.05591742905998,
+        -1.24606197262324
+      ]
+    },
+    {
+      "solid_index": 4,
+      "section_level_cad_y_mm": 54.05591742906,
+      "section_bounds_mm": [
+        -463.87183723673746,
+        54.05591742905997,
+        -83.03228112105914,
+        -442.56903903139016,
+        54.055917429060116,
+        -70.53466821879918
+      ],
+      "section_perimeter_mm": 58.06654366496502,
+      "section_perimeter_centroid_mm": [
+        -453.2204381340637,
+        54.055917429060024,
+        -76.78347466992919
+      ]
+    }
+  ],
+  "section_offset_above_lowest_tip_mm": 2.0,
+  "point_cad_mm": [
+    -460.1574037141283,
+    54.05591742906,
+    -39.014768321276215
+  ],
+  "point_world_m_at_cad_pose": [
+    -0.4601574037141283,
+    0.03901476832127621,
+    0.054055917429060005
+  ],
+  "point_in_wrist_body_m": [
+    -0.012271766904539572,
+    0.0023810422173055137,
+    -0.1426962746647948
+  ],
+  "wrist_axis_planar_offset_m": 0.012500624984373538,
+  "elbow_to_proposed_tcp_planar_distance_m_at_cad_pose": 0.19225985629911319,
+  "legacy_second_length_m": 0.19,
+  "legacy_difference_m_at_cad_pose": 0.002259856299113183,
+  "note": "This is a selected tool convention, not a unique TCP identified by the CAD. Actual contact point depends on object, finger pads and opening.",
+  "opening_is_fixed_to_cad_pose": true,
+  "hardware_zero_or_limits_changed": false,
+  "old_firmware": {
+    "name": "Scara_DM-HC_V1.ino",
+    "status": "old_copy_confirmed_by_user",
+    "used_for_current_parameters": false
+  },
+  "approval_scope": "Chosen nominal reference point between finger tips; not a physical calibration"
+}

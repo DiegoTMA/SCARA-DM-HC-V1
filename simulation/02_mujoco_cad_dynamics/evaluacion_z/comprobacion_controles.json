@@ -1,0 +1,27 @@
+{
+  "test": "Mock viewer keyboard and control bounds",
+  "keys": "777777888888966",
+  "Z_targets_m": [
+    0.08,
+    0.11,
+    0.14,
+    0.17,
+    0.177,
+    0.177,
+    0.147,
+    0.117,
+    0.087,
+    0.057,
+    0.027,
+    0,
+    0.05,
+    0.05,
+    0.05
+  ],
+  "S_E_controls_unchanged": true,
+  "pause_resume_passed": true,
+  "all_geometry_groups_visible": true,
+  "status": "passed",
+  "live_UI_confirmation_pending": true,
+  "script_sha256": "6fb1c849f88259853c725222a3b5cf0f0d980fa3998b4d3088fae5e921c1f733"
+}

@@ -1,0 +1,19 @@
+{
+  "fuente": "Usuario pesa un servo: 38 g; indica que los dos deberian ser identicos",
+  "masa_medida_un_servo_g": 38,
+  "masa_asignada_otro_servo_g": 38,
+  "segundo_servo_medicion_independiente": false,
+  "cable_incluido": "No confirmado",
+  "modelo_real_exacto": "No confirmado",
+  "sustituye": "55 g nominales usados previamente",
+  "pieza_CAD": "MG995_CPY.ipt",
+  "material_propuesto": "Servo_38g_equivalente",
+  "volumen_CAD_mm3": 30709.378,
+  "densidad_g_cm3": 1.2374070227016645,
+  "densidad_lb_in3": 0.04470416483209721,
+  "masa_lbmass": 0.08377565963025348,
+  "masa_pinza_real_g": 180,
+  "resto_pinza_derivado_g": 104,
+  "estado": "Calculo para ajuste manual; aun no confirmado en Inventor",
+  "limitacion": "Densidad uniforme equivalente, no distribucion interna calibrada"
+}

@@ -1,0 +1,384 @@
+{
+  "status": "audited_estimates_for_weighing_groups_not_yet_MJCF",
+  "sources": [
+    {
+      "label": "A",
+      "file": "inventor_pinza_180g_ajustada.json",
+      "reported_mass_converted_kg": 0.18007617089000003,
+      "com_cad_m": [
+        -0.4521962,
+        0.17145,
+        -0.0366522
+      ],
+      "COG_inertia_cad_kg_m2": [
+        [
+          0.0003415104755518764,
+          -1.8728937819468802e-05,
+          3.8043154945796e-06
+        ],
+        [
+          -1.8728937819468802e-05,
+          0.000122908654440264,
+          -4.389594801438e-06
+        ],
+        [
+          3.8043154945796e-06,
+          -4.389594801438e-06,
+          0.0003268784928804164
+        ]
+      ],
+      "global_inertia_report_rounding_difference_max_kg_m2": 1.7615640884656447e-05
+    },
+    {
+      "label": "B",
+      "file": "inventor_codo_508g_ajustado.json",
+      "reported_mass_converted_kg": 0.5080234544000001,
+      "com_cad_m": [
+        -0.36474399999999996,
+        0.205232,
+        -0.0376682
+      ],
+      "COG_inertia_cad_kg_m2": [
+        [
+          0.0010807182401140357,
+          -0.001012533200865032,
+          4.74076238555304e-05
+        ],
+        [
+          -0.001012533200865032,
+          0.004319361284614992,
+          6.7307120288716e-06
+        ],
+        [
+          4.74076238555304e-05,
+          6.7307120288716e-06,
+          0.004601465910520741
+        ]
+      ],
+      "global_inertia_report_rounding_difference_max_kg_m2": 8.053443262365234e-06
+    },
+    {
+      "label": "C",
+      "file": "inventor_brazo_sin_carro_tras_tuerca_polea.json",
+      "reported_mass_converted_kg": 1.39388935301,
+      "com_cad_m": [
+        -0.2596134,
+        0.2439924,
+        -0.0409448
+      ],
+      "COG_inertia_cad_kg_m2": [
+        [
+          0.0031926986189125726,
+          -0.004369695305004815,
+          0.000501877005631078
+        ],
+        [
+          -0.004369695305004815,
+          0.017681287860192265,
+          0.00011471474414424641
+        ],
+        [
+          0.000501877005631078,
+          0.00011471474414424641,
+          0.018928810702760947
+        ]
+      ],
+      "global_inertia_report_rounding_difference_max_kg_m2": 8.354458555348554e-06
+    },
+    {
+      "label": "D",
+      "file": "inventor_conjunto_Z_2374g_ajustado.json",
+      "reported_mass_converted_kg": 2.374,
+      "com_cad_m": [
+        -0.16053800000000001,
+        0.24715299999999998,
+        -0.044363
+      ],
+      "COG_inertia_cad_kg_m2": [
+        [
+          0.00416158,
+          -0.005624043,
+          0.001642592
+        ],
+        [
+          -0.005624043,
+          0.05477855,
+          0.00014962799999999998
+        ],
+        [
+          0.001642592,
+          0.00014962799999999998,
+          0.055958838999999996
+        ]
+      ],
+      "global_inertia_report_rounding_difference_max_kg_m2": 4.060922102200326e-05
+    }
+  ],
+  "method": "Subtract nested first moments and origin inertias, then move each difference to its own COM. Use CAD masses for geometric separation; scale each group tensor uniformly to its measured/derived mass.",
+  "assumptions": [
+    "All reports use the same CAD pose and common assembly coordinate frame, supported by preserved Copy placement; native file transforms not independently inspected.",
+    "Printed parts and mixed wheels/fasteners use documented equivalent materials.",
+    "Masses for A, B, C, D are nested physical weighings; individual groups B-A, C-B, D-C are derived.",
+    "Negative integral convention matches the inertia tensor.",
+    "Rotor dynamics, friction, transmission efficiency, backlash and true internal component distribution are not identified."
+  ],
+  "groups": [
+    {
+      "group": "pinza_y_soporte",
+      "cad_difference_mass_kg": 0.18007617089000003,
+      "measured_or_derived_mass_kg": 0.18,
+      "estimated_com_cad_m": [
+        -0.4521962,
+        0.17145,
+        -0.0366522
+      ],
+      "estimated_com_world_m_at_cad_pose": [
+        -0.4521962,
+        0.0366522,
+        0.17145
+      ],
+      "estimated_inertia_COG_cad_kg_m2": [
+        [
+          0.00034136601914357676,
+          -1.8721015617128463e-05,
+          3.8027062972292184e-06
+        ],
+        [
+          -1.8721015617128463e-05,
+          0.00012285666498740552,
+          -4.387738035264483e-06
+        ],
+        [
+          3.8027062972292184e-06,
+          -4.387738035264483e-06,
+          0.00032674022569269517
+        ]
+      ],
+      "estimated_inertia_COG_world_kg_m2": [
+        [
+          0.00034136601914357676,
+          -3.8027062972292184e-06,
+          -1.8721015617128463e-05
+        ],
+        [
+          -3.8027062972292184e-06,
+          0.00032674022569269517,
+          4.387738035264483e-06
+        ],
+        [
+          -1.8721015617128463e-05,
+          4.387738035264483e-06,
+          0.00012285666498740552
+        ]
+      ],
+      "principal_inertias_kg_m2": [
+        0.00012118451310099168,
+        0.0003258107579194139,
+        0.00034396763880327203
+      ],
+      "cad_tensor_positive_definite": true,
+      "cad_triangle_margin_kg_m2": 0.00010307123058624778
+    },
+    {
+      "group": "segundo_brazo_sin_pinza",
+      "cad_difference_mass_kg": 0.32794728351,
+      "measured_or_derived_mass_kg": 0.328,
+      "estimated_com_cad_m": [
+        -0.3167239123098201,
+        0.22378172890733058,
+        -0.03822608658367911
+      ],
+      "estimated_com_world_m_at_cad_pose": [
+        -0.3167239123098201,
+        0.03822608658367911,
+        0.22378172890733058
+      ],
+      "estimated_inertia_COG_cad_kg_m2": [
+        [
+          0.00042063607129648743,
+          -0.0001697084726982375,
+          1.882067711689427e-05
+        ],
+        [
+          -0.0001697084726982375,
+          0.0020630709041051464,
+          1.5460788022415703e-06
+        ],
+        [
+          1.882067711689427e-05,
+          1.5460788022415703e-06,
+          0.001823103733849277
+        ]
+      ],
+      "estimated_inertia_COG_world_kg_m2": [
+        [
+          0.00042063607129648743,
+          -1.882067711689427e-05,
+          -0.0001697084726982375
+        ],
+        [
+          -1.882067711689427e-05,
+          0.001823103733849277,
+          -1.5460788022415703e-06
+        ],
+        [
+          -0.0001697084726982375,
+          -1.5460788022415703e-06,
+          0.0020630709041051464
+        ]
+      ],
+      "principal_inertias_kg_m2": [
+        0.00040303284551591206,
+        0.001823354203364779,
+        0.002080423660370221
+      ],
+      "cad_tensor_positive_definite": true,
+      "cad_triangle_margin_kg_m2": 0.00014593992912781796
+    },
+    {
+      "group": "primer_brazo_y_planetario_codo",
+      "cad_difference_mass_kg": 0.88586589861,
+      "measured_or_derived_mass_kg": 0.884,
+      "estimated_com_cad_m": [
+        -0.19932345017921146,
+        0.2662205863799283,
+        -0.04282385376344087
+      ],
+      "estimated_com_world_m_at_cad_pose": [
+        -0.19932345017921146,
+        0.04282385376344087,
+        0.2662205863799283
+      ],
+      "estimated_inertia_COG_cad_kg_m2": [
+        [
+          0.0009005594967859944,
+          -9.962396613656205e-05,
+          0.00017873478297734
+        ],
+        [
+          -9.962396613656205e-05,
+          0.004508912552287155,
+          6.4494492742870004e-06
+        ],
+        [
+          0.00017873478297734,
+          6.4494492742870004e-06,
+          0.004282452832945493
+        ]
+      ],
+      "estimated_inertia_COG_world_kg_m2": [
+        [
+          0.0009005594967859944,
+          -0.00017873478297734,
+          -9.962396613656205e-05
+        ],
+        [
+          -0.00017873478297734,
+          0.004282452832945493,
+          -6.4494492742870004e-06
+        ],
+        [
+          -9.962396613656205e-05,
+          -6.4494492742870004e-06,
+          0.004508912552287155
+        ]
+      ],
+      "principal_inertias_kg_m2": [
+        0.0008883871212386215,
+        0.004291866302517958,
+        0.004511671458262062
+      ],
+      "cad_tensor_positive_definite": true,
+      "cad_triangle_margin_kg_m2": 0.0006699931715579638
+    },
+    {
+      "group": "carro_y_planetario_hombro",
+      "cad_difference_mass_kg": 0.9801106469900001,
+      "measured_or_derived_mass_kg": 0.982,
+      "estimated_com_cad_m": [
+        -0.019635393106254128,
+        0.2516479278968177,
+        -0.04922428030655644
+      ],
+      "estimated_com_world_m_at_cad_pose": [
+        -0.019635393106254128,
+        0.04922428030655644,
+        0.2516479278968177
+      ],
+      "estimated_inertia_COG_cad_kg_m2": [
+        [
+          0.0008974330456109527,
+          -0.00019749816427544343,
+          -2.687609109074221e-06
+        ],
+        [
+          -0.00019749816427544343,
+          0.00392436661269522,
+          -1.5652270798676871e-06
+        ],
+        [
+          -2.687609109074221e-06,
+          -1.5652270798676871e-06,
+          0.0038627359116179777
+        ]
+      ],
+      "estimated_inertia_COG_world_kg_m2": [
+        [
+          0.0008974330456109527,
+          2.687609109074221e-06,
+          -0.00019749816427544343
+        ],
+        [
+          2.687609109074221e-06,
+          0.0038627359116179777,
+          1.5652270798676871e-06
+        ],
+        [
+          -0.00019749816427544343,
+          1.5652270798676871e-06,
+          0.00392436661269522
+        ]
+      ],
+      "principal_inertias_kg_m2": [
+        0.0008845986888126914,
+        0.003862712660295657,
+        0.003937224220815804
+      ],
+      "cad_tensor_positive_definite": true,
+      "cad_triangle_margin_kg_m2": 0.0008085285330235031
+    }
+  ],
+  "recomposed_mass_kg": 2.374,
+  "recomposed_estimated_com_cad_m": [
+    -0.1603894883009206,
+    0.24714350068918955,
+    -0.04436818971666676
+  ],
+  "recomposed_estimated_inertia_COG_cad_kg_m2": [
+    [
+      0.004160318398648376,
+      -0.005625322558795007,
+      0.00164327113513381
+    ],
+    [
+      -0.005625322558795007,
+      0.05480635809864161,
+      0.0001496727398552772
+    ],
+    [
+      0.00164327113513381,
+      0.0001496727398552772,
+      0.05598579588610736
+    ]
+  ],
+  "checks": {
+    "positive_definite_each_group": true,
+    "triangle_inequalities_each_group": true,
+    "total_mass_matches_2374g": true
+  },
+  "remaining_before_MJCF": [
+    "Map each part to the correct rigid body, especially stationary wrist servo/support versus rotating gripper, planetary fixed housings versus outputs.",
+    "Transform each group inertia and COM from the common CAD frame to the intended local MJCF frame at a verified pose.",
+    "Validate in MuJoCo and document that these are fitted estimates rather than experimentally identified inertias."
+  ]
+}

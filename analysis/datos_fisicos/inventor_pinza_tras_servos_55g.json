@@ -1,0 +1,66 @@
+{
+  "fuente": "Informe Inventor pegado por usuario tras ajuste de servos",
+  "documento": "Pinza completa analisi_CPY/Pinza completa analisi_CPY:1",
+  "masa_CAD_lbmass": 0.541,
+  "masa_CAD_aproximada_g": 245.39347217000002,
+  "masa_real_medida_g": 180,
+  "servos_nominales_cantidad": 2,
+  "servo_nominal_g": 55,
+  "resto_real_inferido_g": 70,
+  "estado_resto": "70 g derivados usando dos servos nominales; no es pesaje independiente",
+  "densidad_g_cm3": 1.247,
+  "area_in2": 128.352,
+  "volumen_in3": 12.006,
+  "COG_in_marco_informe": [
+    -17.8,
+    6.762,
+    -1.441
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      1.545,
+      -0.078,
+      0.017
+    ],
+    [
+      -0.078,
+      0.557,
+      -0.019
+    ],
+    [
+      0.017,
+      -0.019,
+      1.483
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      27.399,
+      65.023,
+      -13.852
+    ],
+    [
+      65.023,
+      173.044,
+      5.25
+    ],
+    [
+      -13.852,
+      5.25,
+      197.579
+    ]
+  ],
+  "principales_lbmass_in2": [
+    1.556,
+    0.551,
+    1.479
+  ],
+  "rotacion_global_a_principal_deg": [
+    0.06,
+    14.45,
+    4.58
+  ],
+  "convencion": "negative integral",
+  "estado": "Incremento de masa compatible con dos servos actualizados. Ajuste de montura y mecanismo pendiente.",
+  "advertencia": "El peso conjunto no determina por si solo el reparto entre montura, mecanismo, tornillos y cables. No asignar todo el residuo a una sola pieza sin datos."
+}

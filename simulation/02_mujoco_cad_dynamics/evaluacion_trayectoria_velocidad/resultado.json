@@ -1,0 +1,97 @@
+{
+  "status": "endpoint_checks_passed",
+  "complete": true,
+  "steps": 10000,
+  "simulated_time_s": 19.999999999999794,
+  "controller": "velocidad",
+  "velocity_feedforward_ratios_s": [
+    0.2,
+    0.15,
+    0.1125
+  ],
+  "servo_input_clipped_samples": [
+    0,
+    0,
+    0
+  ],
+  "output_limit_samples": [
+    0,
+    0,
+    0
+  ],
+  "joint_peak_errors_deg_deg_mm": [
+    0.8045181854454803,
+    0.8443019144766999,
+    0.2798053755486002
+  ],
+  "peak_actuator_outputs_Nm_Nm_N": [
+    0.06039422541100903,
+    0.030596893662816704,
+    22.707082052101825
+  ],
+  "TCP_tracking_max_mm": 7.974039979256838,
+  "TCP_tracking_rms_mm": 2.31839967443209,
+  "endpoints": [
+    {
+      "segment": 1,
+      "passed": true,
+      "errors_deg_deg_mm": [
+        0.0,
+        0.0,
+        4.718447854656915e-13
+      ],
+      "TCP_error_mm": 3.925844416168177e-13
+    },
+    {
+      "segment": 2,
+      "passed": true,
+      "errors_deg_deg_mm": [
+        -1.0398340824622071e-05,
+        9.295525974674032e-06,
+        2.0816681711721685e-13
+      ],
+      "TCP_error_mm": 9.562817007476539e-05
+    },
+    {
+      "segment": 3,
+      "passed": true,
+      "errors_deg_deg_mm": [
+        2.106745509963472e-05,
+        -1.880000035931296e-05,
+        4.440892098500626e-13
+      ],
+      "TCP_error_mm": 0.00019423632511048018
+    },
+    {
+      "segment": 4,
+      "passed": true,
+      "errors_deg_deg_mm": [
+        -1.924065633607e-05,
+        1.6825901131586467e-05,
+        -7.355227538141662e-13
+      ],
+      "TCP_error_mm": 0.00018146660096753957
+    }
+  ],
+  "versions": {
+    "mujoco": "3.16.0",
+    "numpy": "2.5.4",
+    "python": "3.12.6"
+  },
+  "physical_accuracy_measured": false,
+  "collisions_checked": false,
+  "Z_physical_zero_calibrated": false,
+  "pass_criteria": "Endpoint errors and speeds only; no path tracking tolerance has been specified",
+  "policy": "Deterministic joint-space quintic trajectory, no learned policy",
+  "input_sha256": {
+    "probar_trayectoria.py": "e246932abe9102a086042932ec45dc891e22ac95c789a04dcf30a3b65292dbb3",
+    "simular_z.py": "6fb1c849f88259853c725222a3b5cf0f0d980fa3998b4d3088fae5e921c1f733",
+    "evaluar_geometria.py": "bc3fdc69f05744986f92f45a97ada99de513054a7ef01ce7a4598bf97cf4bb63",
+    "scara_v1_trayectoria.xml": "2c0c1ab59dadd241b401ec81fe22b2d5a0a4db7574ae4da1188256c7b6401642",
+    "trayectoria_prueba_v1.json": "548b269e2d91c7eb41f9e83791bedd65e4cac6f16498fcb6e8c67853158111b0",
+    "parametros_z_provisionales.json": "37d0ab1a7a53fb91187b70e06929e284bc954f9472cf2769d934c26b355ae946",
+    "ceros_y_limites_v1.json": "bbed848cb41ba457da095d57f93b41010a193ee867029851874ed3e5caca345b",
+    "ejes_y_componentes.json": "cb46bb7427a8b921e21503546623313afa7e70d361416f849288878919aa7071",
+    "tcp_propuesto.json": "9e65056376d5c432753fb42b7617cb5281c0ac07acb0d32005ca282b6f42c8ce"
+  }
+}

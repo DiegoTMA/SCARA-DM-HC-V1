@@ -1,0 +1,64 @@
+{
+  "fuente": "Informe Inventor pegado por usuario tras ajustes de motor, pinza y segundo brazo",
+  "documento": "brazo completo sin carro analisis_CPY/brazo completo sin carro analisis_CPY:1",
+  "masa_lbmass": 3.171,
+  "masa_CAD_aproximada_g": 1438.34140527,
+  "masa_objetivo_medida_g": 1392,
+  "diferencia_aproximada_g": 46.341405269999996,
+  "densidad_g_cm3": 1.032,
+  "area_in2": 880.096,
+  "volumen_in3": 85.081,
+  "COG_in_marco_ocurrencia": [
+    -10.276,
+    9.614,
+    -1.607
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      11.067,
+      -14.719,
+      1.687
+    ],
+    [
+      -14.719,
+      60.12,
+      0.378
+    ],
+    [
+      1.687,
+      0.378,
+      64.136
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      312.355,
+      298.566,
+      -50.675
+    ],
+    [
+      298.566,
+      403.166,
+      49.366
+    ],
+    [
+      -50.675,
+      49.366,
+      692.095
+    ]
+  ],
+  "principales_lbmass_in2": [
+    6.937,
+    64.279,
+    64.107
+  ],
+  "rotacion_deg": [
+    42.67,
+    9.35,
+    -12.51
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.355978,
+  "estado": "Primer brazo pendiente de ajuste estimado; subgrupo B ya ajustado a 508 g y NEMA17 a 287 g",
+  "siguiente_paso": "Obtener volumen y material del cuerpo Brazo_CPY y tapa Cover Arm1_CPY. Ajustar solo estos componentes impresos conservando motor, rodamientos y reductores hasta disponer de datos adicionales."
+}

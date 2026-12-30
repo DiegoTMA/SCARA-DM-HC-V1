@@ -1,0 +1,23 @@
+{
+  "fuente": "Pesajes anidados B=508 g, A=180 g y volumenes CAD de ambos subconjuntos",
+  "masa_objetivo_brazo_y_tapa_g": 328,
+  "volumen_conjunto_in3": 44.675,
+  "volumen_pinza_in3": 12.006,
+  "volumen_residual_in3": 32.669,
+  "volumen_residual_mm3": 535348.993816,
+  "densidad_equivalente_g_cm3": 0.6126844428379256,
+  "densidad_equivalente_lb_in3": 0.02213462977031432,
+  "material_propuesto": "Segundo_brazo_estimado",
+  "metodo": "Masa residual de 328 g repartida proporcionalmente al volumen de cuerpo y tapa",
+  "alcance": "Solo cuerpo y tapa del segundo brazo, excluyendo pinza y planetario del codo",
+  "supuestos": [
+    "Codo con pinza incluye exactamente cuerpo, tapa y subconjunto de pinza como seleccion confirmada previamente",
+    "Ambas piezas restantes conservaron material Generic de densidad 1 g/cm3 segun informe CAD previo"
+  ],
+  "limitaciones": [
+    "Volumenes de informes redondeados a 0.001 in3; comprobar masa final tras aplicar",
+    "Densidad equivalente estimada, no densidad material real de PLA-CF",
+    "Tornillos y cableado ausentes absorbidos aproximadamente en masa residual"
+  ],
+  "estado": "Aplicacion manual confirmada por informe conjunto 1.120 lbmass, aproximadamente 508 g"
+}

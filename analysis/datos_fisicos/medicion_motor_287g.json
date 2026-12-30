@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-10-27",
+  "pieza_CAD": "Stepper Motor Nema 17__CPY.ipt",
+  "masa_medida_g": 287,
+  "fuente": "Usuario pesa un motor que describe como identico al instalado",
+  "codigo_exacto_del_motor_pesado": "Pendiente de confirmar",
+  "cable_incluido": "Pendiente de confirmar",
+  "volumen_CAD_mm3": 81586.375,
+  "densidad_equivalente_g_cm3": 3.517744231190563,
+  "densidad_equivalente_lb_in3": 0.12708657302183135,
+  "alcance": "Aplicar solamente a motores cuya identidad fisica respecto al pesado se confirme",
+  "metodo": "Material de densidad equivalente sobre geometria CAD actual, aproxima distribucion uniforme",
+  "limitacion": "No determina distribucion interna real, centro de masa interno ni inercia del rotor; verificar que la geometria CAD corresponde al motor pesado",
+  "estado": "Valor calculado para guiar ajuste manual en Inventor; aplicacion pendiente"
+}

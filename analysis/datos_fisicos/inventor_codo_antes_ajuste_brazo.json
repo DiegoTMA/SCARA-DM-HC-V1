@@ -1,0 +1,61 @@
+{
+  "documento": "Codo con Pinza analisis_CPY/Codo con Pinza analisis_CPY:1",
+  "fuente": "Informe Inventor del usuario tras ajustar pinza a 180 g",
+  "masa_lbmass": 1.577,
+  "masa_aproximada_g": 715.31516749,
+  "masa_objetivo_medida_g": 508,
+  "densidad_g_cm3": 0.977,
+  "area_in2": 405.315,
+  "volumen_in3": 44.675,
+  "COG_in_marco_ocurrencia": [
+    -13.812,
+    8.291,
+    -1.49
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      4.776,
+      -4.275,
+      0.216
+    ],
+    [
+      -4.275,
+      20.377,
+      0.032
+    ],
+    [
+      0.216,
+      0.032,
+      20.997
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      116.685,
+      176.326,
+      -32.229
+    ],
+    [
+      176.326,
+      324.742,
+      19.508
+    ],
+    [
+      -32.229,
+      19.508,
+      430.273
+    ]
+  ],
+  "principales_lbmass_in2": [
+    3.678,
+    21.473,
+    20.999
+  ],
+  "rotacion_deg": [
+    2.82,
+    -0.02,
+    -14.38
+  ],
+  "convencion": "negative integral",
+  "estado": "Antes de ajustar segundo brazo y tapa; pinza ya ajustada a 180 g"
+}

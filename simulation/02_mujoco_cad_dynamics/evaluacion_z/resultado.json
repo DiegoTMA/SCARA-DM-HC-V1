@@ -1,0 +1,160 @@
+{
+  "status": "provisional_three_axis_checks_passed",
+  "mujoco": "3.16.0",
+  "simulated_time_s": 20.99999999999924,
+  "steps": 10500,
+  "segments": [
+    {
+      "target_S_deg": 0,
+      "target_E_deg": 0,
+      "target_Z_mm": 50.0,
+      "final_errors_deg_deg_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_speeds_deg_s_deg_s_mm_s": [
+        0.0,
+        0.0,
+        2.194726596942394e-14
+      ],
+      "observed_Z_min_max_mm": [
+        50.0,
+        50.0
+      ]
+    },
+    {
+      "target_S_deg": 0,
+      "target_E_deg": 0,
+      "target_Z_mm": 120.0,
+      "final_errors_deg_deg_mm": [
+        0.0,
+        0.0,
+        2.0816681711721685e-13
+      ],
+      "final_speeds_deg_s_deg_s_mm_s": [
+        0.0,
+        0.0,
+        1.8168672032633274e-12
+      ],
+      "observed_Z_min_max_mm": [
+        50.08648648648649,
+        119.99999999999979
+      ]
+    },
+    {
+      "target_S_deg": 0,
+      "target_E_deg": 0,
+      "target_Z_mm": 20.0,
+      "final_errors_deg_deg_mm": [
+        0.0,
+        0.0,
+        4.85722573273506e-14
+      ],
+      "final_speeds_deg_s_deg_s_mm_s": [
+        0.0,
+        0.0,
+        4.467911205168538e-13
+      ],
+      "observed_Z_min_max_mm": [
+        20.00000000000005,
+        119.87644787644766
+      ]
+    },
+    {
+      "target_S_deg": 0,
+      "target_E_deg": 0,
+      "target_Z_mm": 177.0,
+      "final_errors_deg_deg_mm": [
+        0.0,
+        0.0,
+        4.440892098500626e-13
+      ],
+      "final_speeds_deg_s_deg_s_mm_s": [
+        0.0,
+        0.0,
+        3.875652538566636e-12
+      ],
+      "observed_Z_min_max_mm": [
+        20.095331120332,
+        176.99999999999955
+      ]
+    },
+    {
+      "target_S_deg": 0,
+      "target_E_deg": 0,
+      "target_Z_mm": 0,
+      "final_errors_deg_deg_mm": [
+        0.0,
+        0.0,
+        1.0116303908023047e-14
+      ],
+      "final_speeds_deg_s_deg_s_mm_s": [
+        0.0,
+        0.0,
+        1.967387525856893e-13
+      ],
+      "observed_Z_min_max_mm": [
+        1.0116303908023047e-14,
+        176.8297709543564
+      ]
+    },
+    {
+      "target_S_deg": 20,
+      "target_E_deg": 30,
+      "target_Z_mm": 80.0,
+      "final_errors_deg_deg_mm": [
+        2.2285505494323843e-06,
+        1.684349335562274e-07,
+        2.220446049250313e-13
+      ],
+      "final_speeds_deg_s_deg_s_mm_s": [
+        2.9530794019080602e-05,
+        2.1408627089195545e-05,
+        1.779849121125668e-12
+      ],
+      "observed_Z_min_max_mm": [
+        0.09533112033195994,
+        79.99999999999977
+      ]
+    },
+    {
+      "target_S_deg": 0,
+      "target_E_deg": 0,
+      "target_Z_mm": 50.0,
+      "final_errors_deg_deg_mm": [
+        4.840634193689086e-06,
+        1.6317918298467455e-06,
+        1.0408340855860843e-13
+      ],
+      "final_speeds_deg_s_deg_s_mm_s": [
+        5.782750279410138e-05,
+        4.7369542838749164e-05,
+        9.646822070747233e-13
+      ],
+      "observed_Z_min_max_mm": [
+        50.00000000000011,
+        79.96293436293413
+      ]
+    }
+  ],
+  "max_mount_pose_error": 4.440892098500626e-16,
+  "peak_actuator_outputs_Nm_Nm_N": [
+    1.3962636583409542,
+    0.8,
+    80.0
+  ],
+  "static_Z_support_force_N": 22.563,
+  "static_Z_gravity_load_N": 22.563000000000002,
+  "drop_when_actuation_disabled_m": 0.0020342651583917654,
+  "drop_test_duration_s": 0.02,
+  "Z_zero_physically_calibrated": false,
+  "physical_parameters_validated": false,
+  "collision_validation": false,
+  "hardware_connected": false,
+  "input_sha256": {
+    "scara_v1_z_dinamico.xml": "f66686b651ea2e6ad9e6078b28285eee9d60e2618b2c2c7aa7b85b1a704234db",
+    "parametros_z_provisionales.json": "37d0ab1a7a53fb91187b70e06929e284bc954f9472cf2769d934c26b355ae946",
+    "simular_z.py": "6fb1c849f88259853c725222a3b5cf0f0d980fa3998b4d3088fae5e921c1f733"
+  }
+}

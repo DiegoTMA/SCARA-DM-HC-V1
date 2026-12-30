@@ -1,0 +1,78 @@
+{
+  "fuente": "Informe Inventor del usuario tras ajustar primer brazo",
+  "documento": "brazo completo sin carro analisis_CPY/brazo completo sin carro analisis_CPY:1",
+  "estado": "Masa acumulada C ajustada al pesaje de 1392 g; distribucion interna parcialmente estimada",
+  "masa_objetivo_g": 1392,
+  "masa_reportada_lbmass": 3.069,
+  "masa_convertida_desde_redondeo_g": 1392.07498353,
+  "densidad_g_cm3": 0.998,
+  "area_in2": 880.096,
+  "volumen_in3": 85.081,
+  "COG_in_marco_ocurrencia": [
+    -10.384,
+    9.566,
+    -1.603
+  ],
+  "COG_mm_marco_ocurrencia": [
+    -263.7536,
+    242.9764,
+    -40.7162
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      10.643,
+      -14.234,
+      1.599
+    ],
+    [
+      -14.234,
+      57.832,
+      0.359
+    ],
+    [
+      1.599,
+      0.359,
+      61.763
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      299.353,
+      290.612,
+      -49.474
+    ],
+    [
+      290.612,
+      396.632,
+      47.409
+    ],
+    [
+      -49.474,
+      47.409,
+      673.508
+    ]
+  ],
+  "principales_lbmass_in2": [
+    6.634,
+    61.719,
+    61.886
+  ],
+  "rotacion_deg": [
+    -40.52,
+    -11.54,
+    -10.63
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.355978,
+  "pinza_medida_g": 180,
+  "subgrupo_B_medido_g": 508,
+  "material_impresos_primer_brazo": "Primer_brazo_estimado",
+  "densidad_impresos_g_cm3": 0.869116,
+  "siguiente_paso": "Actualizar informe del conjunto movil Z y evaluar residual D-C=982 g preservando ajustes previos",
+  "limitaciones": [
+    "Masa total medida respetada; masas de cuerpo y tapa estimadas por ajuste",
+    "Partes del planetario y rodamientos conservan propiedades CAD anteriores",
+    "No aplicar tensores acumulados directamente a cada articulacion",
+    "No se ha actualizado XML de MuJoCo"
+  ]
+}

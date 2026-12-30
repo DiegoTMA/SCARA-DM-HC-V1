@@ -1,0 +1,365 @@
+PUNTO PARA RETOMAR - SCARA v1 / MuJoCo / ROS 2
+
+Trabajo retomado: referencias de ceros y limites del v1 revisadas en V6.5.
+
+CONFIRMADO:
+- Laptop principal: ROS 2 Humble en Ubuntu 22.04 / WSL2.
+- MuJoCo 3.16.0 instalado en ~/scara_mujoco/.venv; visor y fisica probados.
+- STEP Scara DM-HC.stp confirmado como v1 construido.
+- Z en la base mueve ambos brazos y pinza.
+- CAD articulado: Z, hombro, codo y muneca; apertura de pinza fija.
+- El usuario probo tecla 4 y confirmo que gira el conjunto correcto de pinza.
+- Firmware vigente confirmado por el usuario: SR-Code-V6.5 en Descargas.
+- Scara_DM-HC_V1.ino es una copia antigua; NO usar como referencia actual.
+
+ULTIMA CARPETA PROBADA POR EL USUARIO EN UBUNTU:
+~/scara_mujoco/scara_v1_cad_articulado
+Conserva cuatro articulaciones geometricas, sin control fisico o SAC.
+
+ACTUALIZACIONES PREPARADAS EN WINDOWS, TODAVIA NO CONFIRMADAS EN UBUNTU:
+outputs/scara_v1_cad_articulado incorpora un punto TCP propuesto de color rosa
+entre extremos de los dedos, con su construccion en tcp_propuesto.json.
+Se comprobaron su transformacion con Z y su giro con muneca en MuJoCo.
+El usuario aprobo el punto rosa entre las puntas como TCP nominal.
+NO es un TCP calibrado fisicamente.
+No se debe asumir que esta ultima modificacion ya fue copiada a Ubuntu.
+
+DISTANCIAS QUE FALTA RECONCILIAR:
+- Hombro -> codo: 180 mm en CAD.
+- Codo -> muneca: 180 mm en CAD.
+- TCP propuesto: 12.5 mm fuera del eje de muneca; proyeccion codo->TCP en
+  esta postura aproximadamente 192.26 mm.
+- El codigo historico NumPy usaba 180/190 mm; permanece separado.
+- Recorrido declarado Z: prototipo SAC 177 mm; firmware V6.5 180 mm.
+  No se ampliaron limites del modelo ni se trato la declaracion como medida.
+
+PROXIMO PASO:
+1. TCP nominal confirmado. Revisar ceros_y_limites_v1.md y .json en
+   outputs/scara_v1_cad_articulado. Se verificaron hashes de 4 fuentes V6.5.
+2. Revisar V6.5 y definir la correspondencia entre postura CAD, ceros de
+   homing, signos y limites de comandos. No mezclar grados/mm con radianes/m.
+3. Conservar muneca/apertura fijas en primeras pruebas de posicionamiento,
+   si sigue siendo el alcance acordado; orientar/abrir requiere contrato propio.
+4. Obtener/calibrar masas, inercias, motores y transmisiones antes de usar
+   dinamica o entrenamiento fisico. Los actuales valores inerciales son relleno.
+
+No se conecto hardware ni se cargo o modifico firmware.
+No se inicio entrenamiento SAC. No se implementaron dinamica calibrada,
+colisiones, apertura de dedos ni puente ROS a motores. V2 permanece separado.
+No se creo un recordatorio o ejecucion programada.
+
+REVISION ACTUAL DE CEROS:
+- Limites declarados: S +/-90 grados; E +/-180 grados; Z 0..180 mm;
+  W 0..180 grados de comando servo; C 0..100 por ciento.
+- Interruptores: S +90, E -180, Z 0. Final de homing: S 0, E 0, Z 100 mm.
+- W no hace homing y conserva comando; C se abre al empezar homing.
+- Usuario confirmo Z=0 abajo. Describio interruptor S al extremo derecho
+  visto desde arriba y E plegado bajo el hombro; no confirmo postura S=E=0.
+- Usuario confirmo E hacia interruptor en sentido horario visto desde arriba.
+  E positivo antihorario es inferencia nominal documentada, offset CAD pendiente.
+- Pendiente: orientacion S=0 tras homing respecto a norte/derecha.
+- Faltan offsets y sentidos CAD/firmware; no se trasladaron limites al XML.
+- Luego faltan referencia Z en postura STEP y correspondencia del servo W.
+
+ULTIMA ACTUALIZACION:
+Usuario confirma S=E=0 extendidos hacia norte al terminar homing (foto).
+Modelo separado scara_v1_referencia_giros.xml y visor ver_ceros.py preparados.
+S positivo horario; E positivo antihorario. Norte nominal desde husillo hacia
+hombro, pendiente contraste visual. Cinco poses S/E verificadas en MuJoCo.
+Z y W siguen en postura CAD; no llamar a esta vista homing completo.
+Pendiente copiar cambios a Ubuntu y ejecutar python ver_ceros.py.
+
+Z Y MUNECA, ULTIMA INFORMACION DEL USUARIO:
+- Recorrido Z indicado: 17.7 cm = 177 mm. Firmware conserva 180 mm.
+- Intervalo nominal previsto 0..177 mm, sin aplicar al CAD por offset pendiente.
+- Falta altura del centro del hombro respecto a cara inferior de placa de
+  montaje con el carro en el interruptor inferior. No asumir STEP en Z=0.
+- Robot en sede universitaria, no disponible ahora. Calibracion W pospuesta.
+- W fijo en postura CAD, sin asignarle comando 90 grados ni otro conocido.
+
+EVALUACION GEOMETRICA REPRODUCIBLE:
+Preparado evaluar_geometria.py (semilla 20261020, 1000 casos aleatorios
++ 9 combinaciones limites/cero). Compara TCP de MuJoCo con calculo vectorial
+independiente a partir de ejes CAD. Z y W fijos en postura STEP.
+Paso en Windows con MuJoCo 3.16.0: diferencia maxima 8.833e-16 m.
+CSV y JSON identicos al repetir. No mide precision fisica ni colisiones.
+Resultados en scara_v1_cad_articulado/evaluacion_geometrica.
+Siguiente: ejecutar la misma evaluacion en Ubuntu; luego definir actuadores
+provisionales y dinamica separada del modelo geometrico, con supuestos
+explicitos sobre masas, inercias y accionamientos aun pendientes de validar.
+
+EVALUACION EN UBUNTU CONFIRMADA POR CAPTURA:
+Usuario ejecuto python evaluar_geometria.py: 1009 posiciones, diferencia
+maxima mostrada 8.844e-16 m, sin error. Evidencia transcrita a
+evaluacion_geometrica/ejecucion_ubuntu_reportada.json. No se recuperaron
+JSON/CSV de WSL; no afirmar cotejo de hashes entre plataformas.
+Pendiente siguiente etapa: banco dinamico separado de un eje con actuador
+y supuestos explicitos; no reutilizar inercias de relleno como medidas.
+
+BANCO DINAMICO DEL HOMBRO PREPARADO:
+- simular_hombro.py abre visor tras pasar comprobacion; --solo-verificar sin GUI.
+- scara_v1_hombro_dinamico.xml: 1 DOF/1 servo ideal de posicion; slider
+  hombro_objetivo_rad +/-45 grados (en radianes); teclas 1 +30, 2 -30, 0 cero.
+- Joint hombro nominal +/-90, positivo horario. Otros joints eliminados
+  del banco: E fijo en cero nominal; Z/W/C fijos en CAD.
+- Masas/inercias/ganancias/par EXPLICITAMENTE supuestos de demostracion.
+  Ver parametros_hombro_provisionales.json y LEEME_HOMBRO.md.
+- Fisica avanza con mj_step, dt .002, implicitfast, gravedad activa, sin contactos.
+- Paso 6000 pasos de ensayo 0,+30,-30,0 en Windows, y prueba adicional +/-45.
+  Montaje inicial cotejado con modelo geometrico; par limitado 1.5 Nm.
+- evaluacion_hombro guarda CSV/JSON de respuesta; falta prueba usuario en Ubuntu.
+- No representa motor real ni valida su capacidad, colisiones o estabilidad fisica.
+
+ULTIMA PRUEBA USUARIO, HOMBRO EN UBUNTU:
+Usuario confirma movimiento correcto +/-30 grados y muestra slider Control.
+Reporta piezas que desaparecen al pulsar numeros: conflicto con atajos nativos
+0..5 para visibilidad geomgroup. Corregido en simular_hombro.py y en
+ver_articulaciones.py: restaurar todos los geomgroup cada iteracion.
+Verificado manejo con visor simulado, objetivos 1/2/0 y visibilidad. Pendiente
+actualizar simular_hombro.py en Ubuntu y confirmar visualmente.
+No se cambio dinamica ni actuadores; CSV anterior conserva hash del script
+previo y la proxima ejecucion actualizara su evidencia automaticamente.
+
+VIDEO USUARIO REVISADO (17.8 s):
+Cambios de consigna y vuelta a cero visibles. Ocultacion breve brazo naranja
+en torno a 11.3 s: restaurar grupos por frame no elimina el conflicto nativo.
+Revision ejecutada en video no verificada por hash. Remapeado simular_hombro.py:
+7 +30, 8 -30, 9 cero, 6 pausa/reanudar. Retirados 0/1/2/P.
+Deslizador sin cambios; parametros dinamicos sin cambios. Mock test pasa.
+Falta actualizar script en Ubuntu y confirmar que no desaparecen piezas.
+
+MOTOR CODO PREPARADO:
+- Usuario confirma que con teclas 6..9 ya no desaparecen piezas del hombro.
+- Nuevo modelo separado scara_v1_codo_dinamico.xml, simular_codo.py,
+  parametros_codo_provisionales.json; ver LEEME_CODO.md.
+- 2 ejes libres y 2 servos ideales; S positivo horario, E antihorario.
+- Teclas 7/8/9 ahora controlan CODO +30/-30/0; 6 pausa/reanuda.
+- Control: dos sliders en radianes; S +/-45, E +/-60 para demostracion.
+- Hombro controlado a su consigna, no fijo rigidamente: puede reaccionar y
+  corregir al mover codo. Primer escalon E+30 provoca pico S~2.17 grados;
+  inversion +30 a -30 provoca ~4.30 grados en este banco provisional.
+- Z/W/C siguen fijos CAD. Todas las masas/inercias/pares son provisionales.
+- Prueba Windows paso 10500 mj_step (21 s), 7 consignas con extremos E
+  +/-60 y movimiento conjunto S20 E30; errores/velocidades finales <0.2.
+- Comparadas piezas en 3 poses con geometria anterior (error ~4.44e-16).
+- Mock test teclas afecta solo ctrl E, pausa/reanuda, piezas visibles.
+- Evidencia CSV/JSON en evaluacion_codo. Falta copiar y probar en Ubuntu.
+
+VIDEO CODO EN UBUNTU REVISADO:
+Grabacion 28.43 s, 12 fotogramas muestreados: azul gira respecto a naranja;
+ambos controles visibles. Slider S gira conjunto; slider E cambia angulo
+relativo. No se observan piezas de brazo desaparecidas en fotogramas.
+Respuesta visual compatible con banco provisional; no mide precision ni
+error/estabilidad fisica. Evidencia: evaluacion_codo/revision_video_ubuntu.json.
+Posible siguiente etapa: Z provisional con recorrido indicado 177 mm, manteniendo
+altura de cero fisico sin calibrar; no confundir posicion CAD con home real.
+
+ACTUADOR Z PREPARADO A PETICION DEL USUARIO:
+- Conservar limites actuales de giros. Nuevo XML scara_v1_z_dinamico.xml,
+  simular_z.py, parametros_z_provisionales.json y LEEME_Z.md.
+- Z provisional 0..177 mm (dato usuario), CAD elegido como cero VIRTUAL.
+  No es cero fisico ni prueba de postura STEP; altura de home pendiente.
+- Arranca Z=50 mm virtuales, S=E=0. W y apertura fijas.
+- Teclas 7 subir objetivo30mm, 8 bajar30mm (recorte0..177), 9 objetivo50mm,
+  6 pausa/reanuda. Control Z en metros: 0.100 = 100 mm.
+- 3 joints y3actuadores; S/E conservan sus sliders +/-45 y +/-60 grados.
+- Z servo lineal ideal PD + compensacion explicita peso supuesto2.3kg:
+  kp800N/m, kv90Ns/m, FF22.563N; fuerza total limitada +/-80N.
+  Carro1.2kg supuesto, amortiguamientojoint5Ns/m e inerciaequivalente.1kg.
+- Windows MuJoCo3.16.0 paso: geometria3poses, sosten interior con gravedad,
+  caida sinactuacion2.03mm/.02s, 7 consignas/10500 pasos con extremos0/177
+  y movimiento conjunto, limites fuerzas, estados finitos, sin warnings.
+- Mock teclas/aplicacionlimites y pausa paso; renderZ150mm inspeccionado.
+- Evidencia CSV/JSON evaluacion_z. Falta copiar modelo y ejecutar Ubuntu.
+- Sin contactos, hardware ni SAC; no valida capacidad real de elevar carga.
+
+TRES EJES PROBADOS Y SECUENCIA COORDINADA PREPARADA:
+Usuario confirma Z sube/baja ambos brazos y pinza juntos. Referencias Z/W
+fisicas siguen pendientes. Preparados probar_trayectoria.py, plan JSON,
+scara_v1_trayectoria.xml y LEEME_TRAYECTORIA.md.
+- Secuencia automatica20s, cuatrotramos de3s movim +2s espera:
+  S/E/Zmm: inicio0/0/50 ->0/0/100 ->20/-30/100 ->-20/30/130 ->0/0/50.
+- Modelo conserva3actuadores. Punto cian previsto (sinmasa) y rosa actual.
+- Tecla6 pausa durante secuencia; sliders actualizados por script. Final
+  queda en pausa hasta cerrar. --sin-visor guarda prueba sin GUI.
+- evaluacion_trayectoria CSV10kpasos +JSON hashes/metrica/versiones.
+- Windows pasa SOLO criterios finales (endpoint_checks_passed). Seguimiento
+  durante movimiento: max55.66mm RMS16.67mm. NO llamarlo preciso ni confundir
+  con diferencia numerica geometrica anterior. Analizar controlador antes
+  de atribuir causas; no es precision/estabilidad del robot fisico.
+- Repeticion identica CSV/JSON verificada. Render marcador inspeccionado.
+- Falta usuario copiar y probar secuencia en Ubuntu. Despues analizar
+  seguimiento/baseline y contrato Gymnasium/SAC. No hay entrenamiento aun.
+
+SECUENCIA COORDINADA USUARIO UBUNTU REVISADA:
+Video44.03s revisado en15fotogramas y terminal ampliada. Terminal muestra
+endpoint_checks_passed; finalesTCP0.0000/0.0001/0.0002/0.0001mm, max55.66mm,
+RMS16.67mm durante seguimiento. Coincide redondeado con Windows.
+La terminal contiene una ejecucion completa anterior; video muestra otra
+ejecucion. Se ve movimiento coordinado y regreso, piezas presentes.
+No se obtuvieron archivos JSON/CSV WSL ni se cotejaron hashes entre maquinas.
+Evidencia guardada en evaluacion_trayectoria/revision_video_ubuntu.json.
+Siguiente trabajo: analizar desfase de seguimiento en registros; separar
+criterios finales y transitorios antes de preparar entorno Gymnasium/SAC.
+No hay validacion mecanica, colisiones ni parametros fisicos identificados.
+
+ANALISIS Y MEJORA DEL CONTROLADOR ANTES DE SAC:
+- User pidio analizar/mejorar retraso; preparado comparar_controladores.py.
+- Base sin saturacion en10kpasos. Picos S/E/Z .0568Nm/.0297Nm/22.705N.
+  Errores articulares max5.37deg/6.19deg/5.80mm; correlacionerrorvel>0.99.
+- Servo base amortigua velocidadactual sin referencia velocidad. Nueva opcion
+  probar_trayectoria.py --controlador velocidad usa u=qref+(kv/kp)*vref.
+  Ratio .2/.15/.1125s derivado de ganancias, mismas inercias/masas/ganancias/
+  limites/duracion/objetivos. Marcador y referencia TCP NO desplazados.
+- Comparacion Windows: max55.66 ->7.97mm (85.7%menos); RMS16.67->2.32mm
+  (86.1%menos). Amboscumplenfinales, sinsaturacion ni recorteentradas.
+- Datos comparacion_controladores/base y velocidad, comparacion.json,
+  seguimiento.png. Comprobadas firmasmodelos iguales, referencias/tiempos
+  identicos, derivadas por diferenciasfinitas, entradas enespera iguales.
+- Sigue banco provisional, sincolisiones nihardware, no valida otrosrecorridos.
+- Usuario debe copiar carpeta y ejecutar python comparar_controladores.py:
+  correcomparaciones sinGUI y despues abretrayectoria concompensacion.
+- 6 pausa envisor; al terminarpausa. Control muestra entradascompensadas.
+- Evidencia visual se guarda aparte en reproduccion_visual. --sin-visor
+  para comparar solo terminal. Opcion base sigue por defecto enscriptviejo.
+- LEEME_CONTROLADOR.md explica ecuacion, evidencia, alcance y limites.
+
+MEJORA DE VELOCIDAD CONFIRMADA EN UBUNTU:
+Dos capturas muestran comparar_controladores.py completo: base y velocidad
+endpoint_checks_passed. Max55.66->7.97mm, RMS16.67->2.32mm, 85.7/86.1%menos.
+Reproduccion_visual tambien completa4tramos y mismasmetricas mejoradas.
+Evidencia transcrita comparacion_controladores/confirmacion_ubuntu.json.
+No se recuperaron archivosWSL ni cotejaronhashes entreplataformas.
+Siguiente paso recomendado: validar compensacion en otrastrayectorias y
+velocidades conservando masas/ganancias/limites; despues contratoGymnasium
+antesSAC. No afirmar robustez deotrastrayectorias ni precisionreal.
+
+DATOS MECANICOS REPORTADOS Y PENDIENTES:
+Profesor pidio modelos motores/fuerzas/pesos. Se aclaro al usuario que
+parametros dinamicos de los bancos son supuestos, no modelo fisico fiel.
+Usuario reporta NEMA17 -> reduccion por correa -> reductor planetario.
+No recuerda relaciones ni modelos exactos; los facilitara en universidad.
+No asignar esta cadena a cada eje sin confirmacion. No inferir par ni curva
+de velocidad por la familia NEMA17. V6.5 GEAR_RATIO35.637 no confirmado
+mecanicamente ni descompuesto en etapas. Ver hardware_v1_pendiente.json.
+No pedir de nuevo datos de memoria ni modificar parametrosdemo como si
+fueran validados. Faltan modelos/drivers/alimentacion/transmisiones/masas/
+COM/inercias, husillo Z, referencias y limites fisicos de muneca.
+Se puede avanzar en software y evaluacion identificando todos los supuestos.
+
+DATOS NUEVOS USUARIO EN UNIVERSIDAD (2026-10-21):
+- Todos motores pasoapaso StepperOnline NEMA17; algunos muestran etiqueta
+  17HS15-1504S-X1, otros sincodigo confirmado. NO asumir mismo modelo.
+- Foto driver rotuladoA4988, resistenciasR100; usuario dice mismotipo todos
+  ejes. Fabricantecarrier/IC, corrienteVref y microsteppinghardware pendientes.
+- Fuente12V300W reportada. Husillo1mm/vuelta TENTATIVO, reduccionespendientes.
+- Material brazos/zonas importantes PLA-CF; columna/garra/base y restoPLA
+  basico. Relleno/paredes y distribucion exacta pendientes, no CADmacizo.
+- Cargareportada~500g sinanclar cercaestabilidad, NO carganominalvalidada.
+  Robotfisico NO anclado; modelosMuJoCo basefija sincontactos, NO vuelco.
+- Fichaoficial modeloidentificado: mantenimiento.45Nm,1.5A/fase,1.8deg,
+  rotorinercia5.4e-6kgm2. No aplicarmotoresnoidentificados nipardinamicosalida.
+- Pesos pedirconjuntosdisjuntos carroZ/primerbrazo/segundobrazo/munecapinza,
+  y basecolumnaparaestabilidad. Admitirpesosacumulados identificandoincluidos
+  y restar para no duplicar. Motor pertenece al conjuntoque lo transporta.
+- Revisado V6.5: velocidadesdefecto4000pasos/s todo, accel4000/4000/3000;
+  EEPROM/V/Q/F puedencambiar. No afirmarvaloresruntime del archivo.
+- Condicionalhusillo:200pasosvuelta*2micro/1mm=400pulsosmm, codigo200.
+  Confirmaravance/micro/transmision antesdecambiar, sin asumirfallo.
+- Ver hardware_v1_pendiente.json, velocidades_v1_fuente.json y
+  mediciones_v1_universidad.md. Modelosdinamicos/firmware sinmodificaciones.
+
+REDUCCIONES V6.5 REVISADAS A PETICION DEL USUARIO:
+RobotConfig.h contiene GEAR_RATIO35.637 compartido por S y E, MICROSTEP2,
+StepPerRev200. Conversion S-39.5966667 y E+39.5966667 pulsos/grado.
+Z usa200pulsos/mm sinmultiplicarGEAR_RATIO. Nohaydesglosecorrea/planetario
+enIDE/WebV6.5. Registrar35.637:1 como reduccionefectivaconfigurada, no
+medida fisica nueva; no pedir al usuario recordar ese numero.
+Fuente/hash en reducciones_v1_desde_firmware.json y hardware actualizado.
+No se modificaron XML/inercias/pares/firmware. ZIP previo es snapshot sin
+esta actualizacion, no se reemplazo. Pendientes utiles: pesos y avanceZ.
+
+PRIMER PESO RECIBIDO:
+A garra sola180g=.180kg reportado por usuario; falta confirmar inclusiones
+(servos/soportes o solo mecanismo), resolucionbalanza noinformada.
+Guardado mediciones_masas_v1.json, aunNOaplicado almodelo.
+Usuario pregunta planetariocodo: asignar carcasa/motor al cuerpoquesostiene
+si fijo a primerbrazo, salida/brida al segundo si acompanamovimientorelativo.
+No duplicarmasacaja ambos cuerpos; inercia interna/reflejada se trata aparte.
+Pesos acumulados B/C requieren identificar claramente esas pertenencias.
+
+ACLARACION PESO A:
+Usuario confirma180g incluyen toda garra y soporte. Proximo pesaje B sera
+brazo delcodo SINplanetario y CONgarra puesta. EsperarvalorB; B-180g da
+ese conjunto de segundo brazo sinplanetario si garra/soporte sonlosmismos.
+No se ha aplicado A a simulacion ni recibido B aun.
+
+PESO B RECIBIDO EN FOTO:
+B (brazo codo sinplanetario + garra/soporteA) marca508g enbalanza.
+A confirmado180g. Diferencia B-A=328g para segundo brazo sinA/planetario.
+Cables siguen conectados en foto: pendiente confirmarflojos y apoyo solo
+enplataforma; resolucion/incertidumbre de balanza noestablecida.
+Datos en mediciones_masas_v1.json, aunNOaplicados a XML/inercias.
+Siguiente primerbrazo con los componentesquesujeta/planetario: documentar
+si se pesa solo (sin B) o acumulado (con B) antes de restar.
+
+LECTURA C EN FOTO:
+Balanza1392g para primerbrazo con planetario y B instalado (alcanceacordado).
+C-B=1392-508=884g provisional para primerbrazo/planetario sinB.
+PENDIENTE confirmar si conjuntolibre decarroZ/apoyos externos ysolo
+sostenido porbalanza, cablesflojos. Fotonoestablece desacople mecanico.
+No afirmar masa totalconfirmada ni actualizar XML con esta lectura aun.
+Registro mediciones_masas_v1.json; A180+Bnet328+Cnet884=1392g si pesosvalidos.
+
+CONFIRMACION CONDICIONES PESO C:
+Usuario confirma C1392g es solo brazo, sincarroZ, libredeapoyomecanico
+delrobot; cables conectados noafectanmedicion segunusuario.
+Aceptar C como masareportada con condicionesaclaradas, incertidumbrebalanza
+sinconocer. Resumen A180g, segundoB-A328g, primeroC-B884g, totalbrazo1392g.
+Falta carroZmovil y base/columna fija paraestabilidad; COM/inercias/mapeo
+componentes siguenpendientes. No se actualizaron modelosdinamicos aun.
+
+CORRECCION IMPORTANTE DE PESOS/ALCANCES:
+Usuario cuestiona884g: es calculo1392-508, NO pesaje independiente.
+328g se habia calculado508-180, NO lectura nueva segun registro anterior.
+Usuario ahora dice B=328g CONgarra SINplanetario; foto fue transcrita508g.
+PENDIENTE respuesta para aclarar lectura B508 o328 congarra. No elegir
+sinconfirmacion. Derivados328/884 SUSPENDIDOS, no modificar XML.
+Usuario confirma C1392g incluye hombro, AMBOSplanetarios, primerbrazo,
+codo ygarra. No asignar C-B como masa rigidaprimerbrazo sin mapear carcasa
+y salidas de ambosplanetarios. Solo A180 y C1392 quedan resumen seguro.
+Solicitudaclaracionenviada; conservarhistorial pero nueva nota prevalece.
+
+ACLARACION B RESUELTA POR USUARIO:
+B=508g CONgarra instalada SINplanetario, confirmadoexplicitamente.
+TRESpesajes directos A180, B508, C1392g. Derivados: B-A328g sinA/planetario;
+C-B884g resto primerbrazo/hombro Y AMBOSplanetarios. 884 NO corresponde
+auna medicionextra ni automaticamente aun soloeslabon. Mapear carcasa/
+salidas antesdeasignarmasasrigidas. Sin cambiosXML/parametrosdinamicos.
+
+CORRECCION MAS RECIENTE DE PLANETARIOS EN PESO C:
+Usuario corrige: C1392g incluye primerbrazo + planetario CODO + B (codo/garra),
+SIN planetario HOMBRO. Planetario hombro esta en conjunto Z.
+La nota anterior de AMBOSplanetarios en C queda INVALIDADA. A180/B508 no cambian.
+Derivado C-B884g ahora = resto primerbrazo conplanetariocodo solamente,
+no pesajeextra ni inercia conocida. Actualizado mediciones_masas_v1.json.
+Usuario va pesar todo con carril Z/planetariohombro: confirmar si incluye
+solo CARROmovil o tambien columna/carril/baseFIJOS. D-1392 da conjunto
+agregado, no masa movil si incluye piezas fijas. Esperar valor y alcance.
+
+PESO D REPORTADO:
+Usuario informa total2374g=2.374kg con carrilZ+planetariohombro+restobrazo;
+foto recibida. D-C=2374-1392=982g es diferencia delconjuntoagregado.
+PENDIENTE confirmar D solo partesmovilesZ, columna/carrilfijo/base fuera
+delpesaje. No asignar982g a masa movil si incluye fijos.
+4pesajes directos: A180/B508/C1392/D2374g, con alcanceD aunpendiente.
+No se modificaron modelosdinamicos/COM/inercias ni ZIP snapshotprevio.
+
+ALCANCE D CONFIRMADO POR USUARIO:
+D2374g incluye solo carro conruedas+planetariohombro+C (brazos/pinza).
+Basefija, motorZ yhusilloEXCLUIDOS. A180/B508/C1392/D2374 son4pesajes
+acumulados; gruposcalculados sin solapar: garra180, brazo2sinA328,
+brazo1conplanetariocodo884, carroconplanetariohombro982g. Suma2374g.
+Masa movilvertical reportada2.374kg. No afirmar COM/inerciasmedidas.
+Registrohardware y mediciones actualizado; XML dinamicos aunprovisionales
+y sin aplicar nuevasmasas. ZIP entregadoantes sigue snapshot anterior.

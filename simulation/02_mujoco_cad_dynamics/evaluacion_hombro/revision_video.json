@@ -1,0 +1,16 @@
+{
+  "evidence": "User video sampled at 12 evenly spaced frames",
+  "path": "C:/Users/hanso/AppData/Local/Packages/Microsoft.ScreenSketch_8wekyb3d8bbwe/TempState/Recordings/20261021-0140-57.0187831.mp4",
+  "duration_s": 17.8,
+  "fps": 30,
+  "observations": [
+    "Target changes and return to center visible.",
+    "Brief missing orange arm near 11.3 seconds.",
+    "Running script revision not confirmed by hash."
+  ],
+  "action": "Remap shoulder commands to 7/8/9 and pause to 6; remove bindings 0/1/2/P.",
+  "mock_viewer_test": "passed: target changes, pause/resume, full visibility",
+  "live_confirmation_pending": true,
+  "current_script_sha256": "f60bd5798c451501818d2c53e33563fadc9a21e5bbb2d42dfb09ca66c1c5f093",
+  "physical_parameters_changed": false
+}

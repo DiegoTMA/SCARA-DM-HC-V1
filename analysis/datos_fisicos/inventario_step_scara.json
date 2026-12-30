@@ -1,0 +1,379 @@
+{
+  "source": "C:\\Users\\hanso\\Desktop\\archivos scara entrenamiento\\Scara DM-HC.stp",
+  "sha256": "600358127d7ac5953c46712f1b94002fb5d3eee3fc4b018ec4ab2ffd614f5bf1",
+  "size_bytes": 71526875,
+  "review_method": "STEP text inspection, no CAD kernel import or visual inspection yet",
+  "robot_version": "v1",
+  "products": [
+    {
+      "step_id": 1077312,
+      "id": "Assembly1",
+      "name": "Scara DM-HC"
+    },
+    {
+      "step_id": 1077313,
+      "id": "bearing_6817 3D",
+      "name": "bearing_6817"
+    },
+    {
+      "step_id": 1077314,
+      "id": "Nut Lead Screw T8-Pitch2",
+      "name": "Nut Lead Screw T8-Pitch2"
+    },
+    {
+      "step_id": 1077315,
+      "id": "6302 bearing",
+      "name": "6302 bearing"
+    },
+    {
+      "step_id": 1077316,
+      "id": "6002",
+      "name": "6002"
+    },
+    {
+      "step_id": 1077317,
+      "id": "MakerBot_Endstop",
+      "name": "MakerBot_Endstop"
+    },
+    {
+      "step_id": 1077318,
+      "id": "MakerBot_Endstop_1",
+      "name": "MakerBot_Endstop"
+    },
+    {
+      "step_id": 1077319,
+      "id": "Fused switch AC 250V male socket AC 08 by proma",
+      "name": "Fused switch AC 250V male socket "
+    },
+    {
+      "step_id": 1077320,
+      "id": "907",
+      "name": "907"
+    },
+    {
+      "step_id": 1077321,
+      "id": "DIN 7985 (H) - M2.5x10-H",
+      "name": "DIN 7985 (H) - M2.5x10-H"
+    },
+    {
+      "step_id": 1077322,
+      "id": "DIN 7985 (H) - M4x18-H",
+      "name": "DIN 7985 (H) - M4x18-H"
+    },
+    {
+      "step_id": 1077323,
+      "id": "DIN 7985 (H) - M2.5x5-H",
+      "name": "DIN 7985 (H) - M2.5x5-H"
+    },
+    {
+      "step_id": 1077324,
+      "id": "DIN 7985 (H) - M3.5x10-H",
+      "name": "DIN 7985 (H) - M3.5x10-H"
+    },
+    {
+      "step_id": 1077325,
+      "id": "DIN 7985 (H) - M3x10-H",
+      "name": "DIN 7985 (H) - M3x10-H"
+    },
+    {
+      "step_id": 1077326,
+      "id": "DIN 7985 (H) - M5x8-H",
+      "name": "DIN 7985 (H) - M5x8-H"
+    },
+    {
+      "step_id": 1077327,
+      "id": "DIN 7985 (H) - M3.5x6-H",
+      "name": "DIN 7985 (H) - M3.5x6-H"
+    },
+    {
+      "step_id": 1077328,
+      "id": "DIN 7985 (H) - M2.5x8-H",
+      "name": "DIN 7985 (H) - M2.5x8-H"
+    },
+    {
+      "step_id": 1077329,
+      "id": "DIN 7985 (H) - M3.5x12-H",
+      "name": "DIN 7985 (H) - M3.5x12-H"
+    },
+    {
+      "step_id": 1077330,
+      "id": "DIN 7985 (H) - M3.5x14-H",
+      "name": "DIN 7985 (H) - M3.5x14-H"
+    },
+    {
+      "step_id": 1077331,
+      "id": "DIN 7985 (H) - M2.5x28-H",
+      "name": "DIN 7985 (H) - M2.5x28-H"
+    },
+    {
+      "step_id": 1077332,
+      "id": "DIN 7985 (H) - M2.5x22-H",
+      "name": "DIN 7985 (H) - M2.5x22-H"
+    },
+    {
+      "step_id": 1077333,
+      "id": "DIN 7985 (H) - M2.5x6-H",
+      "name": "DIN 7985 (H) - M2.5x6-H"
+    },
+    {
+      "step_id": 1077334,
+      "id": "DIN 7985 (H) - M2x5-H",
+      "name": "DIN 7985 (H) - M2x5-H"
+    },
+    {
+      "step_id": 1077335,
+      "id": "DIN 7985 (H) - M3.5x8-H",
+      "name": "DIN 7985 (H) - M3.5x8-H"
+    },
+    {
+      "step_id": 1077336,
+      "id": "DIN 7985 (H) - M3x8-H",
+      "name": "DIN 7985 (H) - M3x8-H"
+    },
+    {
+      "step_id": 1077337,
+      "id": "DIN 7985 (H) - M2.5x20-H",
+      "name": "DIN 7985 (H) - M2.5x20-H"
+    },
+    {
+      "step_id": 1077338,
+      "id": "DIN 7985 (H) - M3.5x35-H",
+      "name": "DIN 7985 (H) - M3.5x35-H"
+    },
+    {
+      "step_id": 1077339,
+      "id": "DIN 7985 (H) - M4x25-H",
+      "name": "DIN 7985 (H) - M4x25-H"
+    },
+    {
+      "step_id": 1077340,
+      "id": "DIN 7985 (H) - M4x28-H",
+      "name": "DIN 7985 (H) - M4x28-H"
+    },
+    {
+      "step_id": 1077341,
+      "id": "Power suply",
+      "name": "Power suply"
+    },
+    {
+      "step_id": 1077342,
+      "id": "RepRap",
+      "name": "RepRap"
+    },
+    {
+      "step_id": 1077343,
+      "id": "Flexible_coupling_for_3d_print",
+      "name": "Flexible_coupling_for_3d_print"
+    },
+    {
+      "step_id": 1077344,
+      "id": "V Wheel",
+      "name": "V Wheel"
+    },
+    {
+      "step_id": 1077345,
+      "id": "grbk 3D",
+      "name": "grbk"
+    },
+    {
+      "step_id": 1077346,
+      "id": "MG995",
+      "name": "MG995"
+    },
+    {
+      "step_id": 1077347,
+      "id": "GT2 16T Pulley",
+      "name": "GT2 16T Pulley"
+    },
+    {
+      "step_id": 1077348,
+      "id": "2040 Aluminim profile",
+      "name": "2040 Aluminim profile"
+    },
+    {
+      "step_id": 1077349,
+      "id": "T8x 500mmLeadScrew",
+      "name": "T8x 500mmLeadScrew"
+    },
+    {
+      "step_id": 1077350,
+      "id": "Stepper Motor Nema 17",
+      "name": "Stepper Motor Nema 17_"
+    },
+    {
+      "step_id": 1077351,
+      "id": "Steel rod 12mm_MIR",
+      "name": "Steel rod 12mm_MIR"
+    },
+    {
+      "step_id": 1077352,
+      "id": "Brazo 3D",
+      "name": "Brazo"
+    },
+    {
+      "step_id": 1077353,
+      "id": "Top lid 3D",
+      "name": "Top lid"
+    },
+    {
+      "step_id": 1077354,
+      "id": "Bottom Lid 3D",
+      "name": "Bottom Lid"
+    },
+    {
+      "step_id": 1077355,
+      "id": "PLanetary Gearbox 3D",
+      "name": "PLanetary Gearbox_CPY"
+    },
+    {
+      "step_id": 1077356,
+      "id": "Ring 45t_CPY",
+      "name": "Ring 45t_CPY"
+    },
+    {
+      "step_id": 1077357,
+      "id": "Plantet 1 17t_CPY",
+      "name": "Plantet 1 17t_CPY"
+    },
+    {
+      "step_id": 1077358,
+      "id": "Planet 2 17t_CPY",
+      "name": "Planet 2 17t_CPY"
+    },
+    {
+      "step_id": 1077359,
+      "id": "Planet 3 17t_CPY",
+      "name": "Planet 3 17t_CPY"
+    },
+    {
+      "step_id": 1077360,
+      "id": "Sun Gear_CPY",
+      "name": "Sun Gear_CPY"
+    },
+    {
+      "step_id": 1077361,
+      "id": "Carrier_CPY",
+      "name": "Carrier_CPY"
+    },
+    {
+      "step_id": 1077362,
+      "id": "Planet 4 17t_CPY",
+      "name": "Planet 4 17t_CPY"
+    },
+    {
+      "step_id": 1077363,
+      "id": "Part16_CPY",
+      "name": "Part16_CPY"
+    },
+    {
+      "step_id": 1077364,
+      "id": "Base-new 3D",
+      "name": "Base-new"
+    },
+    {
+      "step_id": 1077365,
+      "id": "Cover Arm1 3D",
+      "name": "Cover Arm1"
+    },
+    {
+      "step_id": 1077366,
+      "id": "Brazo2 3D",
+      "name": "Brazo1_CPY"
+    },
+    {
+      "step_id": 1077367,
+      "id": "Shoulder 3D",
+      "name": "Shoulder"
+    },
+    {
+      "step_id": 1077368,
+      "id": "Extremo Efector 3D",
+      "name": "Extremo Efector"
+    },
+    {
+      "step_id": 1077369,
+      "id": "CoverArm2 3D",
+      "name": "CoverArm2"
+    },
+    {
+      "step_id": 1077370,
+      "id": "PLanetary Gearbox 3D_1",
+      "name": "PLanetary Gearbox"
+    },
+    {
+      "step_id": 1077371,
+      "id": "Ring 45t",
+      "name": "Ring 45t"
+    },
+    {
+      "step_id": 1077372,
+      "id": "Plantet 1 17t",
+      "name": "Plantet 1 17t"
+    },
+    {
+      "step_id": 1077373,
+      "id": "Planet 2 17t",
+      "name": "Planet 2 17t"
+    },
+    {
+      "step_id": 1077374,
+      "id": "Planet 3 17t",
+      "name": "Planet 3 17t"
+    },
+    {
+      "step_id": 1077375,
+      "id": "Sun Gear",
+      "name": "Sun Gear"
+    },
+    {
+      "step_id": 1077376,
+      "id": "Carrier",
+      "name": "Carrier"
+    },
+    {
+      "step_id": 1077377,
+      "id": "Planet 4 17t",
+      "name": "Planet 4 17t"
+    },
+    {
+      "step_id": 1077378,
+      "id": "Part16",
+      "name": "Part16"
+    },
+    {
+      "step_id": 1077379,
+      "id": "bearing_6809",
+      "name": "bearing_6809"
+    }
+  ],
+  "assembly_usage_records": 235,
+  "solid_records": {
+    "MANIFOLD_SOLID_BREP": 537,
+    "BREP_WITH_VOIDS": 3
+  },
+  "unit_declarations": [
+    "CONVERSION_BASED_UNIT('gram',#510276)\r",
+    "SI_UNIT($,.RADIAN.)\r",
+    "SI_UNIT($,.STERADIAN.)\r",
+    "SI_UNIT(.CENTI.,.METRE.)\r",
+    "SI_UNIT(.KILO.,.GRAM.)\r",
+    "SI_UNIT(.MILLI.,.METRE.)\r"
+  ],
+  "physical_metadata_token_counts": {
+    "MASS_MEASURE": 1,
+    "MASS_DENSITY_MEASURE": 0,
+    "VOLUME_MEASURE": 0,
+    "AREA_MEASURE": 0,
+    "MOMENT_OF_INERTIA_MEASURE": 0,
+    "MEASURE_REPRESENTATION_ITEM": 65,
+    "PROPERTY_DEFINITION": 130,
+    "REPRESENTATION_CONTEXT": 69
+  },
+  "limitations": [
+    "Mixed unit contexts require resolving each representation; not one assumed global scale",
+    "Product labels do not prove fitted motor specifications",
+    "CAD geometry and assembly placement do not establish joint limits or actuator dynamics",
+    "Do not reuse v1 policy for unconfirmed CAD version"
+  ],
+  "version_provenance": "User explicitly confirmed this is the built v1 robot"
+}

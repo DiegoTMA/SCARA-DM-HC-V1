@@ -1,0 +1,17 @@
+{
+  "test": "Simulated native geomgroup toggles in passive viewer loop",
+  "keys": [
+    "1",
+    "2",
+    "0"
+  ],
+  "expected_targets_deg": [
+    30,
+    -30,
+    0
+  ],
+  "all_groups_restored_after_each_key": true,
+  "status": "passed",
+  "live_UI_verification_pending": true,
+  "script_sha256": "df7cbb12162725ad3701ce1e8c65fac2f616c52c41d804681c853c73c369e4e8"
+}

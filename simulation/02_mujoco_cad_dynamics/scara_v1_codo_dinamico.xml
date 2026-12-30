@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="SCARA_v1_HOMBRO_CODO_DINAMICOS_PROVISIONALES">
+  <compiler angle="radian" inertiafromgeom="false" fusestatic="false" />
+  <option gravity="0 0 -9.81" timestep="0.002" integrator="implicitfast">
+    <flag contact="disable" />
+  </option>
+  <statistic center="-0.11 0.049 0.28" extent="0.82" />
+  <asset>
+    <mesh name="pieza_002_00" file="meshes/pieza_002_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_004_00" file="meshes/pieza_004_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_007_00" file="meshes/pieza_007_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_008_00" file="meshes/pieza_008_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_009_00" file="meshes/pieza_009_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_010_00" file="meshes/pieza_010_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_011_00" file="meshes/pieza_011_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_012_00" file="meshes/pieza_012_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_013_00" file="meshes/pieza_013_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_014_00" file="meshes/pieza_014_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_015_00" file="meshes/pieza_015_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_016_00" file="meshes/pieza_016_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_017_00" file="meshes/pieza_017_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_189_00" file="meshes/pieza_189_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_190_00" file="meshes/pieza_190_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_191_00" file="meshes/pieza_191_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_191_01" file="meshes/pieza_191_01.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_192_00" file="meshes/pieza_192_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_193_00" file="meshes/pieza_193_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_194_00" file="meshes/pieza_194_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_195_00" file="meshes/pieza_195_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_196_00" file="meshes/pieza_196_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_199_00" file="meshes/pieza_199_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_200_00" file="meshes/pieza_200_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_201_00" file="meshes/pieza_201_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_202_00" file="meshes/pieza_202_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_203_00" file="meshes/pieza_203_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_204_00" file="meshes/pieza_204_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_205_00" file="meshes/pieza_205_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_206_00" file="meshes/pieza_206_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_217_00" file="meshes/pieza_217_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_218_00" file="meshes/pieza_218_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_219_00" file="meshes/pieza_219_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_220_00" file="meshes/pieza_220_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_221_00" file="meshes/pieza_221_00.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="pieza_222_00" file="meshes/pieza_222_00.stl" scale=".001 .001 .001" inertia="shell" />
+  </asset>
+  <worldbody>
+    <light pos="0 -0.5 1.5" dir="0 0 -1" ambient=".4 .4 .4" diffuse=".8 .8 .8" />
+    <geom name="suelo_visual" type="plane" pos="0 0 -0.020" size="1 1 .01" rgba=".18 .21 .24 1" contype="0" conaffinity="0" group="0" />
+    <body name="carro_z" pos="-0.00192500000000264 0.0491500000000001 0.296100000000009">
+      <site name="eje_joint_z" type="capsule" fromto="0 0 -.055 0 0 .055" size=".0025" rgba="0.65 0.25 0.85 1" group="5" />
+      <site name="centro_joint_z" type="sphere" pos="0 0 0" size=".006" rgba="1 1 0 1" group="5" />
+      <body name="brazo_1" pos="-0.0862750000000032 2.98372437868011e-16 -0.0415978079561579" quat="0.99958014528462025 0 0 -0.028974698493298406">
+        <joint name="joint_1" type="hinge" axis="0 0 -1" limited="true" range="-1.5707963267948966 1.5707963267948966" damping=".05" armature=".005" />
+        <site name="eje_joint_1" type="capsule" fromto="0 0 -.055 0 0 .055" size=".0025" rgba="1 0.48 0.06 1" group="5" />
+        <site name="centro_joint_1" type="sphere" pos="0 0 0" size=".006" rgba="1 1 0 1" group="5" />
+        <body name="brazo_2" pos="-0.179697768065006 -0.010426511998623 0.00500000005000195" quat="0.99973150114301523 0 0 0.023171655580329579">
+          <joint name="joint_2" type="hinge" axis="0 0 1" limited="true" range="-3.1415926535897931 3.1415926535897931" damping=".03" armature=".002" />
+          <site name="eje_joint_2" type="capsule" fromto="0 0 -.055 0 0 .055" size=".0025" rgba="0.08 0.45 1 1" group="5" />
+          <site name="centro_joint_2" type="sphere" pos="0 0 0" size=".006" rgba="1 1 0 1" group="5" />
+          <body name="muneca" pos="-0.179987868744577 -0.0020897618974067 -0.0627499999999982">
+            <site name="eje_joint_muneca" type="capsule" fromto="0 0 -.055 0 0 .055" size=".0025" rgba="0.15 0.8 0.3 1" group="5" />
+            <site name="centro_joint_muneca" type="sphere" pos="0 0 0" size=".006" rgba="1 1 0 1" group="5" />
+            <geom name="pieza_194_00" type="mesh" mesh="pieza_194_00" pos="0.447885636809589 -0.0366337261039707 -0.196752192093855" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.15 0.8 0.3 1" contype="0" conaffinity="0" group="4" />
+            <geom name="pieza_195_00" type="mesh" mesh="pieza_195_00" pos="0.447885636809589 -0.0366337261039707 -0.196752192093855" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.15 0.8 0.3 1" contype="0" conaffinity="0" group="4" />
+            <site name="tcp_propuesto" type="sphere" pos="-0.0122717669045396 0.00238104221730551 -0.142696274664795" size=".004" rgba="1 .05 .65 1" group="4" />
+            <site name="proyeccion_eje_muneca_tcp" type="sphere" pos="0 0 -0.142696274664795" size=".002" rgba="1 1 1 1" group="4" />
+            <site name="radio_eje_tcp" type="capsule" fromto="0 0 -0.142696274664795 -0.0122717669045396 0.00238104221730551 -0.142696274664795" size=".0008" rgba="1 1 1 1" group="4" />
+            <inertial pos="-0.0061358834522697997 0.0011905211086527549 -0.071348137332397504" mass="0.2" diaginertia="0.0005 0.0005 0.0005" />
+          </body>
+          <geom name="pieza_004_00" type="mesh" mesh="pieza_004_00" pos="0.267897768065012 -0.0387234880013774 -0.259502192093853" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.08 0.45 1 1" contype="0" conaffinity="0" group="3" />
+          <geom name="pieza_219_00" type="mesh" mesh="pieza_219_00" pos="0.267897768065012 -0.0387234880013774 -0.259502192093853" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.08 0.45 1 1" contype="0" conaffinity="0" group="3" />
+          <geom name="pieza_221_00" type="mesh" mesh="pieza_221_00" pos="0.267897768065012 -0.0387234880013774 -0.259502192093853" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.08 0.45 1 1" contype="0" conaffinity="0" group="3" />
+          <geom name="pieza_222_00" type="mesh" mesh="pieza_222_00" pos="0.267897768065012 -0.0387234880013774 -0.259502192093853" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.08 0.45 1 1" contype="0" conaffinity="0" group="3" />
+          <inertial pos="-0.089993934372288503 -0.00104488094870335 -0.031374999999999098" mass="0.4" diaginertia="0.001 0.001 0.001" />
+        </body>
+        <geom name="pieza_196_00" type="mesh" mesh="pieza_196_00" pos="0.0882000000000058 -0.0491500000000004 -0.254502192043851" quat=".7071067811865476 .7071067811865476 0 0" rgba="1 0.48 0.06 1" contype="0" conaffinity="0" group="2" />
+        <geom name="pieza_204_00" type="mesh" mesh="pieza_204_00" pos="0.0882000000000058 -0.0491500000000004 -0.254502192043851" quat=".7071067811865476 .7071067811865476 0 0" rgba="1 0.48 0.06 1" contype="0" conaffinity="0" group="2" />
+        <geom name="pieza_218_00" type="mesh" mesh="pieza_218_00" pos="0.0882000000000058 -0.0491500000000004 -0.254502192043851" quat=".7071067811865476 .7071067811865476 0 0" rgba="1 0.48 0.06 1" contype="0" conaffinity="0" group="2" />
+        <inertial pos="-0.089848884032503004 -0.0052132559993114998 0.0025000000250009749" mass="0.5" diaginertia="0.002 0.002 0.002" />
+      </body>
+      <geom name="pieza_002_00" type="mesh" mesh="pieza_002_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_007_00" type="mesh" mesh="pieza_007_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_008_00" type="mesh" mesh="pieza_008_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_009_00" type="mesh" mesh="pieza_009_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_010_00" type="mesh" mesh="pieza_010_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_011_00" type="mesh" mesh="pieza_011_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_012_00" type="mesh" mesh="pieza_012_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_013_00" type="mesh" mesh="pieza_013_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_016_00" type="mesh" mesh="pieza_016_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_017_00" type="mesh" mesh="pieza_017_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_189_00" type="mesh" mesh="pieza_189_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_193_00" type="mesh" mesh="pieza_193_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+      <geom name="pieza_220_00" type="mesh" mesh="pieza_220_00" pos="0.00192500000000264 -0.0491500000000001 -0.296100000000009" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.25 0.85 1" contype="0" conaffinity="0" group="1" />
+    </body>
+    <geom name="pieza_014_00" type="mesh" mesh="pieza_014_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_015_00" type="mesh" mesh="pieza_015_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_190_00" type="mesh" mesh="pieza_190_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_191_00" type="mesh" mesh="pieza_191_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_191_01" type="mesh" mesh="pieza_191_01" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_192_00" type="mesh" mesh="pieza_192_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_199_00" type="mesh" mesh="pieza_199_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_200_00" type="mesh" mesh="pieza_200_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_201_00" type="mesh" mesh="pieza_201_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_202_00" type="mesh" mesh="pieza_202_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_203_00" type="mesh" mesh="pieza_203_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_205_00" type="mesh" mesh="pieza_205_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_206_00" type="mesh" mesh="pieza_206_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+    <geom name="pieza_217_00" type="mesh" mesh="pieza_217_00" pos="-0 -0 -0" quat=".7071067811865476 .7071067811865476 0 0" rgba="0.65 0.68 0.72 1" contype="0" conaffinity="0" group="0" />
+  </worldbody>
+  <actuator>
+    <position name="hombro_objetivo_rad" joint="joint_1" kp="4" kv=".8" ctrllimited="true" ctrlrange="-0.78539816339744828 0.78539816339744828" forcelimited="true" forcerange="-1.5 1.5" />
+    <position name="codo_objetivo_rad" joint="joint_2" kp="2" kv=".3" ctrllimited="true" ctrlrange="-1.0471975511965976 1.0471975511965976" forcelimited="true" forcerange="-.8 .8" />
+  </actuator>
+</mujoco>

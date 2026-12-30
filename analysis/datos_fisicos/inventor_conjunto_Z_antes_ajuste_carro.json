@@ -1,0 +1,71 @@
+{
+  "fuente": "Informe Inventor del usuario tras ajustar subconjuntos A B C",
+  "documento": "Conjunto_movil_Z_analisis",
+  "masa_CAD_kg": 2.217,
+  "masa_objetivo_medida_kg": 2.374,
+  "diferencia_aproximada_g": 157,
+  "masa_C_ajustada_g": 1392,
+  "grupo_carro_CAD_aproximado_g": 825,
+  "grupo_carro_objetivo_derivado_g": 982,
+  "densidad_g_cm3": 1.136,
+  "area_mm2": 812921.429,
+  "volumen_mm3": 1951144.387,
+  "COG_mm_marco_informe": [
+    -175.175,
+    246.894,
+    -43.879
+  ],
+  "tensor_COG_kg_mm2": [
+    [
+      3856.813,
+      -5578.961,
+      1518.168
+    ],
+    [
+      -5578.961,
+      49788.571,
+      149.98
+    ],
+    [
+      1518.168,
+      149.98,
+      50818.121
+    ]
+  ],
+  "tensor_global_kg_mm2": [
+    [
+      143281.644,
+      90316.356,
+      -15524.666
+    ],
+    [
+      90316.356,
+      122096.861,
+      24170.326
+    ],
+    [
+      -15524.666,
+      24170.326,
+      254013.291
+    ]
+  ],
+  "principales_kg_mm2": [
+    3140.102,
+    50454.081,
+    50869.323
+  ],
+  "rotacion_deg": [
+    -4.12,
+    -2.33,
+    -6.67
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.367002,
+  "estado": "Carro movil pendiente de estimacion; A=180 B=508 C=1392 g ya ajustados",
+  "siguiente_paso": "Obtener propiedades de Shoulder_CPY y revisar composicion/materiales de carro, planetario hombro, ruedas y rodamientos antes de ubicar masa residual",
+  "limitaciones": [
+    "La diferencia de 157 g no demuestra que falte masa solo en el plastico del carro",
+    "Mantener 287 g del motor pesado y propiedades de grupos ya ajustados",
+    "Referencias ausentes o volumenes simplificados pueden contribuir al desajuste"
+  ]
+}

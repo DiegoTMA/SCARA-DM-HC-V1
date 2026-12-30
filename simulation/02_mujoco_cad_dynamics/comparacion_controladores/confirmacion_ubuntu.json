@@ -1,0 +1,31 @@
+{
+  "evidence_type": "User-provided terminal screenshots, transcribed",
+  "screenshots": [
+    "C:/Users/hanso/AppData/Local/Temp/codex-clipboard-6ee1c859-e6c9-42da-8314-b01c57a8148b.png",
+    "C:/Users/hanso/AppData/Local/Temp/codex-clipboard-c0ac5fc8-6bf6-4678-b359-2b6db3664e79.png"
+  ],
+  "command": "python comparar_controladores.py",
+  "base": {
+    "status": "endpoint_checks_passed",
+    "TCP_max_mm": 55.66,
+    "TCP_rms_mm": 16.67
+  },
+  "velocity": {
+    "status": "endpoint_checks_passed",
+    "TCP_max_mm": 7.97,
+    "TCP_rms_mm": 2.32
+  },
+  "displayed_reductions_percent": {
+    "max": 85.7,
+    "rms": 86.1
+  },
+  "visual_execution": {
+    "status": "endpoint_checks_passed",
+    "TCP_max_mm": 7.97,
+    "TCP_rms_mm": 2.32,
+    "four_segments_completed": true
+  },
+  "files_retrieved_from_WSL": false,
+  "model_hash_verified_across_platforms": false,
+  "assessment": "Displayed metrics match local evaluation to shown precision. Improvement demonstrated for this provisional model and trajectory; not a robustness or physical validation."
+}

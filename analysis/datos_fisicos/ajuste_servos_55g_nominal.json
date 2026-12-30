@@ -1,0 +1,18 @@
+{
+  "fuente": "Usuario autoriza usar 55 g nominales; referencia de ficha MG996R, modelo instalado pendiente de confirmar",
+  "pieza_CAD_referencia": "MG995",
+  "masa_nominal_g": 55,
+  "masa_medida_g": null,
+  "volumen_CAD_mm3": 30709.378,
+  "densidad_equivalente_g_cm3": 1.790983848647146,
+  "densidad_equivalente_lb_in3": 0.06470339646750912,
+  "masa_objetivo_lbmass": 0.12125424420168267,
+  "aplica_a": "Cada servo representado por la geometria MG995 del CAD; supuesto nominal autorizado para los dos servos de la pinza",
+  "estado": "Referencia historica de 55 g sustituida por pesaje de un servo de 38 g. Ver ajuste_servos_38g_medidos.json",
+  "limitaciones": [
+    "No es un pesaje real",
+    "Modelo fisico MG995 o MG996R aun no confirmado",
+    "Motor interno, caja, engranajes y cable se aproximan con densidad uniforme",
+    "Verificar volumen en la copia antes de aplicar si difiere de 30709.378 mm3"
+  ]
+}

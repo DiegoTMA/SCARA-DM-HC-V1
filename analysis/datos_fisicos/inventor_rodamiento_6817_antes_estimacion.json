@@ -1,0 +1,69 @@
+{
+  "fuente": "Informe Inventor pegado por usuario",
+  "fecha": "2026-10-30",
+  "componente": "bearing_6817_CPY/bearing_6817_CPY:1",
+  "material": "Aluminum 6061",
+  "densidad_g_cm3": 2.7,
+  "masa_reportada_lbmass": 0.22,
+  "masa_por_volumen_y_densidad_g": 99.71175330000001,
+  "volumen_mm3": 36930.279,
+  "area_mm2": 28349.124,
+  "COG_mm_marco_ocurrencia": [
+    -88.2,
+    254.502,
+    -49.15
+  ],
+  "tensor_COG_lbmass_mm2": [
+    [
+      269.306,
+      0,
+      0
+    ],
+    [
+      0,
+      532.985,
+      0
+    ],
+    [
+      0,
+      0,
+      269.306
+    ]
+  ],
+  "tensor_global_lbmass_mm2": [
+    [
+      15038.828,
+      4934.472,
+      -952.956
+    ],
+    [
+      4934.472,
+      2774.111,
+      2749.766
+    ],
+    [
+      -952.956,
+      2749.766,
+      16217.873
+    ]
+  ],
+  "principales_lbmass_mm2": [
+    269.306,
+    532.985,
+    269.306
+  ],
+  "rotacion_rad": [
+    0,
+    -0.45,
+    0
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.288603,
+  "estado": "Referencia CAD antes de ajuste de carro",
+  "pendientes": [
+    "Confirmar si 6817 y 6302 representan rodamientos metalicos comerciales del robot",
+    "Verificar archivo compartido con rodamiento del brazo antes de cambiar material",
+    "No asignar acero a geometria completa sin distinguir simplificacion CAD y masa real de catalogo"
+  ],
+  "consulta_catalogos": "Buscador web devolvio errores; no se verificaron masas de fabricante en esta sesion"
+}

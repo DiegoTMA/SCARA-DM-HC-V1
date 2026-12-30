@@ -1,0 +1,18 @@
+{
+  "fecha": "2026-10-30",
+  "avance_husillo_mm_vuelta": 1,
+  "fuente_avance": "Confirmacion explicita del usuario",
+  "microstep_declarado": 2,
+  "pasos_completos_declarados_por_vuelta": 200,
+  "Z_pulsos_mm_declarados": 200,
+  "formula_Z_codigo": "100.0*MICROSTEP",
+  "formula_fisica_si_acople_directo": "200 pasos/vuelta * 2 pulsos/paso / 1 mm/vuelta = 400 pulsos/mm",
+  "configuracion_MS_pines_en_codigo": "No encontrada en fuentes revisadas",
+  "pendientes": [
+    "Verificar microstepping fisico en A4988, jumpers/cableado de MS1 MS2 MS3",
+    "Identificar modelo del motorZ y sus pasos completos por vuelta",
+    "Contrastar conversion antes de modificar codigo o mandar movimientos"
+  ],
+  "acciones_realizadas": "Solo revision de fuentes y registro; sin modificar codigo, firmware o robot",
+  "transmision_Z_confirmada": "Directa motor-husillo sin reduccion, confirmado por usuario"
+}

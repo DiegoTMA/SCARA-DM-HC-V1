@@ -1,0 +1,120 @@
+{
+  "fuente": "Informes Inventor del usuario antes de ajustar primer brazo",
+  "convencion": "negative integral",
+  "tapa": {
+    "componente": "Cover Arm1_CPY/Cover Arm1_CPY:1",
+    "material": "Generic",
+    "densidad_g_cm3": 1,
+    "masa_reportada_kg": 0.106,
+    "volumen_mm3": 105571.221,
+    "area_mm2": 84286.654,
+    "COG_mm": [
+      -173.488,
+      299.935,
+      -44.201
+    ],
+    "tensor_COG_kg_mm2": [
+      [
+        122.683,
+        -1.862,
+        30.618
+      ],
+      [
+        -1.862,
+        758.045,
+        0.108
+      ],
+      [
+        30.618,
+        0.108,
+        648.606
+      ]
+    ],
+    "tensor_global_kg_mm2": [
+      [
+        9826.256,
+        5491.542,
+        -778.943
+      ],
+      [
+        5491.542,
+        4141.784,
+        1399.725
+      ],
+      [
+        -778.943,
+        1399.725,
+        13323.396
+      ]
+    ],
+    "principales_kg_mm2": [
+      120.901,
+      758.051,
+      650.383
+    ],
+    "rotacion_deg": [
+      0,
+      -3.32,
+      -0.17
+    ],
+    "error_relativo_masa_pct": 0.287918
+  },
+  "cuerpo": {
+    "componente": "Brazo_CPY/Brazo_CPY:1",
+    "material": "Generic",
+    "densidad_g_cm3": 1,
+    "masa_reportada_lbmass": 0.548,
+    "volumen_mm3": 248493.235,
+    "area_mm2": 95679.995,
+    "COG_mm": [
+      -180.788,
+      272.785,
+      -43.951
+    ],
+    "tensor_COG_lbmass_mm2": [
+      [
+        602.941,
+        84.243,
+        151.948
+      ],
+      [
+        84.243,
+        4112.249,
+        -4.253
+      ],
+      [
+        151.948,
+        -4.253,
+        3577.125
+      ]
+    ],
+    "tensor_global_lbmass_mm2": [
+      [
+        42426.309,
+        27101.358,
+        -4201.02
+      ],
+      [
+        27101.358,
+        23076.09,
+        6563.78
+      ],
+      [
+        -4201.02,
+        6563.78,
+        62247.867
+      ]
+    ],
+    "principales_lbmass_mm2": [
+      593.176,
+      4114.27,
+      3584.867
+    ],
+    "rotacion_rad": [
+      0,
+      -0.05,
+      0.02
+    ],
+    "error_relativo_masa_pct": 0.403986
+  }
+}

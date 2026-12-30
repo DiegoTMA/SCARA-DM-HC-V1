@@ -1,0 +1,66 @@
+{
+  "documento": "Pinza completa analisi_CPY/Pinza completa analisi_CPY:1",
+  "fuente": "Informe Inventor del usuario tras ajuste de servos a 38 g",
+  "masa_lbmass": 0.466,
+  "masa_CAD_aproximada_g": 211.37404442000002,
+  "masa_real_conjunto_g": 180,
+  "servos_g_por_unidad": 38,
+  "cantidad_servos": 2,
+  "medicion_servo": "Uno pesado, segundo supuesto identico por usuario",
+  "resto_real_derivado_g": 104,
+  "densidad_g_cm3": 1.074,
+  "volumen_in3": 12.006,
+  "area_in2": 128.352,
+  "COG_in_marco_informe": [
+    -17.81,
+    6.722,
+    -1.449
+  ],
+  "tensor_COG_lbmass_in2": [
+    [
+      1.465,
+      -0.094,
+      0.018
+    ],
+    [
+      -0.094,
+      0.526,
+      -0.021
+    ],
+    [
+      0.018,
+      -0.021,
+      1.392
+    ]
+  ],
+  "tensor_global_lbmass_in2": [
+    [
+      23.493,
+      55.68,
+      -12.002
+    ],
+    [
+      55.68,
+      149.284,
+      4.516
+    ],
+    [
+      -12.002,
+      4.516,
+      170.223
+    ]
+  ],
+  "principales_lbmass_in2": [
+    1.479,
+    0.516,
+    1.388
+  ],
+  "rotacion_deg": [
+    0.07,
+    13.1,
+    5.8
+  ],
+  "convencion": "negative integral",
+  "estado": "Reduccion de masa compatible con ajuste de dos servos de 55 a 38 g. Montura y mecanismo aun pendientes de ajustar",
+  "siguiente_paso": "Obtener propiedades y masa real separada de montura y mecanismo para repartir los 104 g restantes sin forzar distribucion arbitraria"
+}

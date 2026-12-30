@@ -1,0 +1,68 @@
+{
+  "fuente": "Informe Inventor pegado por usuario tras ajustar ruedas y herrajes equivalentes",
+  "fecha": "2026-10-30",
+  "documento": "Conjunto_movil_Z_analisis",
+  "estado": "Masa acumulada D ajustada al pesaje 2374 g; distribucion interna parcialmente estimada",
+  "masa_CAD_kg": 2.374,
+  "masa_objetivo_medida_kg": 2.374,
+  "densidad_g_cm3": 1.216,
+  "area_mm2": 812921.429,
+  "volumen_mm3": 1951144.387,
+  "COG_mm_marco_informe": [
+    -160.538,
+    247.153,
+    -44.363
+  ],
+  "tensor_COG_kg_mm2": [
+    [
+      4161.58,
+      -5624.043,
+      1642.592
+    ],
+    [
+      -5624.043,
+      54778.55,
+      149.628
+    ],
+    [
+      1642.592,
+      149.628,
+      55958.839
+    ]
+  ],
+  "tensor_global_kg_mm2": [
+    [
+      153819.229,
+      88551.621,
+      -15261.49
+    ],
+    [
+      88551.621,
+      120621.439,
+      26173.994
+    ],
+    [
+      -15261.49,
+      26173.994,
+      262116.878
+    ]
+  ],
+  "principales_COG_kg_mm2": [
+    3492.388,
+    55394.399,
+    56012.181
+  ],
+  "rotacion_deg": [
+    -2.62,
+    -2.1,
+    -6.17
+  ],
+  "convencion": "negative integral",
+  "error_relativo_masa_pct": 0.367002,
+  "limitaciones": [
+    "Pesos de conjuntos medidos; distribucion de impresos y ruedas/elementos faltantes estimada",
+    "Masa pendiente131g distribuida entre diez ruedas y herrajes equivalentes; no peso individual real",
+    "Centros de masa e inercias no validados fisicamente",
+    "No representa vuelco de base libre; no se ha aplicado a XML aun"
+  ]
+}
