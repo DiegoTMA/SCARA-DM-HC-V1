@@ -1,0 +1,132 @@
+{
+  "episodes": 10,
+  "seed_start": 100000,
+  "success_rate": 0.7,
+  "mean_initial_distance_mm": 356.6534641059492,
+  "mean_final_distance_mm": 3.825837244351766,
+  "mean_return": 36.82411510476063,
+  "scope": "Estimated MuJoCo plant only, not hardware accuracy. Success requires distance and speed dwell.",
+  "results": [
+    {
+      "seed": 100000,
+      "initial_distance_mm": 383.4960025298808,
+      "final_distance_mm": 4.051254283172225,
+      "closest_distance_mm": 3.9393898265530627,
+      "success": true,
+      "steps": 164,
+      "return": -17.741148369880843,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 46
+    },
+    {
+      "seed": 100001,
+      "initial_distance_mm": 105.61535183685349,
+      "final_distance_mm": 1.191250744629617,
+      "closest_distance_mm": 0.7298457675990601,
+      "success": true,
+      "steps": 176,
+      "return": 39.456221076049836,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100002,
+      "initial_distance_mm": 442.4908190158079,
+      "final_distance_mm": 0.5072970857537829,
+      "closest_distance_mm": 0.2943653014013365,
+      "success": true,
+      "steps": 321,
+      "return": 92.55668893116086,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100003,
+      "initial_distance_mm": 474.28118214208445,
+      "final_distance_mm": 2.1017912926235947,
+      "closest_distance_mm": 0.08638219498881045,
+      "success": true,
+      "steps": 458,
+      "return": 185.32471387949678,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100004,
+      "initial_distance_mm": 568.8603731491521,
+      "final_distance_mm": 3.9297100374496643,
+      "closest_distance_mm": 0.8426185836328444,
+      "success": true,
+      "steps": 219,
+      "return": -22.436451348404184,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100005,
+      "initial_distance_mm": 255.43845265820931,
+      "final_distance_mm": 0.7902286910444166,
+      "closest_distance_mm": 0.29413253298645015,
+      "success": true,
+      "steps": 224,
+      "return": 42.39737841118515,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100006,
+      "initial_distance_mm": 340.16274336689713,
+      "final_distance_mm": 12.784942095311498,
+      "closest_distance_mm": 7.353936435508194,
+      "success": false,
+      "steps": 500,
+      "return": -75.07443399922929,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100007,
+      "initial_distance_mm": 232.50608947793543,
+      "final_distance_mm": 6.389598918108687,
+      "closest_distance_mm": 3.0623892042515126,
+      "success": false,
+      "steps": 500,
+      "return": -62.81327119925691,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 113
+    },
+    {
+      "seed": 100008,
+      "initial_distance_mm": 657.8253312520895,
+      "final_distance_mm": 2.0222132832645143,
+      "closest_distance_mm": 0.09895788406512206,
+      "success": false,
+      "steps": 500,
+      "return": 185.7764563294403,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100009,
+      "initial_distance_mm": 105.85829563058135,
+      "final_distance_mm": 4.49008601215966,
+      "closest_distance_mm": 4.435583243018791,
+      "success": true,
+      "steps": 46,
+      "return": 0.7949973370446304,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    }
+  ],
+  "training_steps": 3600000
+}

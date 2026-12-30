@@ -1,0 +1,6 @@
+# Exact main versions used by the local Windows SAC integration check.
+mujoco==3.16.0
+gymnasium==1.3.0
+stable-baselines3==2.9.0
+torch==2.15.0
+numpy==2.5.4

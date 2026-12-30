@@ -1,0 +1,34 @@
+NOTA: nueva tarea de rango completo. Consultar README.txt; los resultados
+y checkpoints del rango reducido no corresponden a este experimento.
+
+PRUEBA CORTA EN LAPTOP - SAC Y MUJOCO
+2026-11-06
+
+Ubuntu, con el entorno habitual activado y dentro de scara_sac_mujoco_rango_completo:
+python prueba_corta.py
+
+1. Comprueba Gymnasium, SB3, fisica y condicion de exito.
+2. Ejecuta 2000 acciones SAC a25Hz. Cada accion integra20pasos MuJoCo a2ms.
+3. Usa CPU, un hilo de PyTorch, sin visor ni robot fisico.
+4. Realiza512acciones de exploracion inicial y1488actualizaciones de redes.
+5. Evalua en2episodios antes/despues, guarda politica/replay y mide tiempo total.
+No genera checkpoints periodicos intermedios en esta prueba para reducir
+escrituras. Ctrl+C solicita el guardado final del entrenador.
+
+Resultado esperado: comprobar que el proceso entrena y guarda correctamente.
+2000pasos y2episodios de evaluacion no demuestran dominio de la tarea ni
+robustez estadistica. Un0%deexito al inicio no significa por si solo un fallo.
+Compartir el resumen, errores si aparecen y el tiempo medido antes de ampliar.
+
+Archivos en entrenamientos/prueba_corta_FECHA_HORA:
+final.zip, replay.pkl, configuracion.json, resumen.json, prueba_corta.json,
+monitor.csv y evaluaciones. La ruta concreta se imprime al terminar.
+El archivo prueba_corta.json registra tiempo total incluyendo verificaciones,
+arranque y evaluaciones; no extrapolarlo ciegamente a millones de pasos.
+
+Prueba local de RANGO COMPLETO el6nov:2000acciones/1488actualizaciones,
+45.6s incluyendo comprobaciones/evaluacion,0%exito en dos episodios.
+No es una medicion de Ubuntu ni prueba de aprendizaje suficiente.
+Ademas,14recorridos fisicos con controlador de comprobacion alcanzaron sus
+metas sin violacion articular. Ese controlador NO es la politica SAC.
+Se mantienen las limitaciones descritas en README.txt.

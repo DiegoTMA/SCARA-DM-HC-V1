@@ -1,0 +1,32 @@
+NOTA: nueva tarea de rango completo. Consultar README.txt; los resultados
+y checkpoints del rango reducido no corresponden a este experimento.
+
+ENTRENAMIENTO SAC CON FISICA MUJOCO
+
+La politica SAC elige tres tasas de consigna articular. No recibe la solucion
+articular del objetivo ni una trayectoria que le diga como llegar.
+
+Cadena ejecutada:
+observacion -> SAC.predict/learn -> accion -> consigna del controlador PD ->
+fuerzas y pares -> mujoco.mj_step -> nuevo estado fisico -> recompensa.
+
+scara_env.py carga scara_sac.xml con mujoco.MjModel.from_xml_path.
+En step se integran 20 subpasos de 0.002 s por accion, sin asignar qpos al
+objetivo ni a la accion. La inicializacion de qpos ocurre al reiniciar un
+ensayo. Una copia separada de MjData se usa para muestrear metas alcanzables;
+esa solucion articular no se entrega al agente.
+
+El XML incluye masas ajustadas a 2.374 kg, tensores de inercia estimados,
+gravitacion 0 0 -9.81, damping, armature y actuadores limitados.
+La recompensa usa la posicion TCP resultante despues de integrar la fisica.
+El verificador comprueba tambien caida con actuacion desactivada y avance
+real del reloj de MuJoCo de 0.040 s por accion SAC.
+
+El visor es opcional e independiente del calculo fisico. Entrenar sin abrir
+la ventana acelera el proceso y sigue usando el motor MuJoCo.
+
+Alcance actual: alcanzar puntos, pinza fija, base fija, contactos desactivados.
+Es dinamica MuJoCo con parametros estimados; no es aun simulacion de agarre
+ni una identificacion completa de los motores del robot real.
+
+Los comandos de entrenamiento y evaluacion estan en README.txt.

@@ -1,0 +1,25 @@
+RANGO COMPLETO DEL XML - EXPERIMENTO SEPARADO
+SAC, metas y posiciones iniciales: hombro -90..+90 grados, codo -180..+180,
+Z 0..177 mm. Se muestrea uniformemente en coordenadas articulares; la densidad
+en XYZ no es uniforme. Los ceros son nominales, no un homing real calibrado.
+
+Los topes articulares y los rangos de actuador coinciden con las consignas SAC.
+La compensacion de velocidad se recorta si intenta pedir una posicion mas alla
+del tope; puede aumentar control_clipped_substeps cerca de los extremos.
+No confundir ese recorte de consigna con una saturacion de fuerza o par.
+Los limites articulares MuJoCo son restricciones suaves, no un recorte exacto
+de posicion. Se comprueban las violaciones con la tolerancia del entorno.
+
+Tasas de consigna sin cambios:20 grados/s hombro,30 grados/s codo,30 mm/s Z.
+Son parametros provisionales, no velocidades reales certificadas. El episodio
+ahora dura hasta20s (500acciones):360grados a30grados/s requieren12s mas
+asentamiento, por lo que8s no bastaban para todos los recorridos articulares.
+
+Vista geometrica: python ver_limites.py
+Solo asigna qpos y mj_forward para mostrar el recorrido. No valida colisiones.
+Fisica SAC: mj_step,20subpasos de2ms por accion,25Hz de control.
+
+IMPORTANTE: contactos desactivados, base fija, pinza fija, masas medidas pero
+centros e inercias estimados. El rango angular es el solicitado del XML, no una
+certificacion de los limites reales. No llevar esta politica al hardware sin
+calibrar ceros, extremos, transmisiones, colisiones y velocidades.

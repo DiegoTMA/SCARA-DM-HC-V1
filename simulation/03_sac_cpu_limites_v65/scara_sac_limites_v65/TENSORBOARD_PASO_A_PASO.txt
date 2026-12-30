@@ -1,0 +1,107 @@
+NOTA: nueva tarea de rango completo. Consultar README.txt; los resultados
+y checkpoints del rango reducido no corresponden a este experimento.
+
+TENSORBOARD: GUIA PARA ESTE PROYECTO
+2026-11-06
+
+El panel usa los registros del entrenamiento; no mueve el robot ni cambia la
+fisica. No requiere TensorFlow ni una GPU. El entrenamiento sigue siendo SAC
+con PyTorch y transiciones de MuJoCo. No abre el visor MuJoCo.
+
+UBUNTU/WSL - TERMINAL 1: COPIAR E INSTALAR
+cp -r "/mnt/c/Users/hanso/Documents/Codex/2026-10-20/estoy-continuando-un-proyecto-de-control/outputs/scara_sac_mujoco_rango_completo" ~/scara_mujoco/
+cd ~/scara_mujoco/scara_sac_mujoco_rango_completo
+source ../.venv/bin/activate
+python -m pip install -r requirements-tensorboard.txt
+python ver_tensorboard.py --puerto 6007
+
+Dejar esa terminal abierta. Abre http://localhost:6007 en el navegador Windows.
+Es un servidor local; no se publica el entrenamiento en Internet.
+Si el puerto6007 ya se usa, ejecutar python ver_tensorboard.py --puerto 6007
+y abrir http://localhost:6007. Ctrl+C detiene el panel y conserva los registros.
+
+UBUNTU/WSL - TERMINAL 2: GENERAR GRAFICAS CON UNA PRUEBA CORTA
+Abrir otra pestana de Ubuntu y pegar:
+cd ~/scara_mujoco/scara_sac_mujoco_rango_completo
+source ../.venv/bin/activate
+python prueba_corta.py --tensorboard
+
+Genera una nueva carpeta con2000pasos, evaluacion inicial, a1000 y2000pasos,
+y evaluacion final. Conserva los entrenamientos anteriores. El entrenamiento
+normal sigue disponible sin --tensorboard. El panel puede mostrar No dashboards
+are active antes de que se escriban los primeros registros: esperar al arranque.
+Los registros antiguos no contienen perdidas de redes recuperables. Para ver
+esas curvas se necesita una ejecucion nueva con --tensorboard.
+
+QUE MIRAR EN EL NAVEGADOR
+Abrir Time Series o Scalars (el nombre depende de la interfaz instalada).
+En Runs seleccionar la carpeta prueba_corta mas reciente. Poner el eje horizontal
+en Step para ver acciones SAC acumuladas; al principio usar Smoothing=0.
+Escribir eval/ en el filtro de etiquetas para localizar las evaluaciones.
+
+Etiqueta                              Interpretacion
+ eval/mean_final_distance_mm           Distancia final media: menor es mejor.
+ eval/success_rate                     Fraccion de exitos:0.5significa50%.
+ eval/mean_return                      Retorno en evaluacion, misma recompensa.
+ rollout/ep_rew_mean                    Recompensa media de episodios entrenados.
+ rollout/ep_len_mean                    Duracion media, en acciones.
+ train/actor_loss                      Perdida del actor: no debe interpretarse
+ train/critic_loss                     como precision, ni exigir descenso monotono.
+ sim/mean_distance_last200_mm           Media en las ultimas200acciones de
+                                       entrenamiento, con metas cambiantes.
+ time/gradient_updates                 Actualizaciones realizadas por SAC.
+
+La evaluacion usa siempre el mismo conjunto de semillas100000+ para comparar
+el progreso. La prueba externa evaluar_sac.py usa200000+ y no se utiliza para
+seleccionar mejor.zip. La media de dos episodios sirve para esta demostracion,
+no para demostrar generalizacion. El0%deexito al principio puede ser esperado.
+Curvas mas bonitas, menor loss o mayor reward no sustituyen la tasa de exito,
+distancia, inspeccion de movimientos y evaluacion en metas nuevas.
+
+Los registros se guardan en entrenamientos/NOMBRE/tensorboard/.
+Al finalizar el entrenamiento siguen disponibles: puede cerrarse y reabrirse
+TensorBoard. No hace falta mantener el navegador abierto para entrenar.
+Para una ejecucion mayor agregar --tensorboard a entrenar_sac.py, por ejemplo:
+python entrenar_sac.py --pasos 50000 --tensorboard
+No iniciar un entrenamiento largo hasta revisar esta primera configuracion.
+
+AL REANUDAR
+python entrenar_sac.py --pasos 50000 --reanudar "RUTA/final.zip" --tensorboard
+La nueva carpeta contiene una corrida separada; conserva el contador de pasos
+acumulado y permite compararla con la anterior. No se borran los eventos viejos.
+
+WINDOWS DEL PC DE CASA
+Extraer el paquete, seguir EMPEZAR_WINDOWS.txt y crear su propio .venv.
+Ademas de requirements-windows.txt, instalar una vez:
+.\.venv\Scripts\python.exe -m pip install -r requirements-tensorboard.txt
+Terminal1: .\.venv\Scripts\python.exe ver_tensorboard.py
+Terminal2: .\.venv\Scripts\python.exe prueba_corta.py --tensorboard
+Navegador: http://localhost:6007. Tampoco necesita ROS2, WSL ni ROCm para esto.
+Trasladar codigo, modelo, checkpoints, replay y registros; recrear el entorno,
+no copiar una carpeta .venv entre equipos o entre Windows yUbuntu.
+
+COMPATIBILIDAD Y ALCANCE
+Se fija TensorBoard2.20.0 y setuptools>=77.0.3,<80 porque esta version del
+servidor utiliza pkg_resources. El limite menor que80 tambien respeta el
+requisito de colcon-core0.21.3 presente en Ubuntu/ROS2. Si ya se instalo
+setuptools80, repetir pip install -r requirements-tensorboard.txt dentro
+del .venv para corregirlo. Puede aparecer una advertencia de depreciacion
+sobre pkg_resources; no es el error de OpenCV/NumPy corregido anteriormente.
+Puede aparecer TensorFlow installation not found; el panel funciona con los
+registros PyTorch sin instalar TensorFlow. No cambiar NumPy2.2.6 del Ubuntu
+ni su OpenCV4.12 solo por activar el panel.
+El entorno y el XML no cambiaron al agregar estos registros: los checkpoints
+anteriores siguen siendo compatibles. El problema observado al cerrar el visor
+MuJoCo/WSLg no queda diagnosticado o resuelto por instalar TensorBoard.
+
+VERIFICACION LOCAL
+Prueba SAC de2000acciones/1488actualizaciones con TensorBoard completada.
+Archivos de eventos leidos y comparados con JSON. Todas las curvas numericas
+finitas y metrica final igual al ensayo sin TensorBoard con la misma semilla.
+Servidor HTTP y API de curvas devuelven los datos reales; el servidor de prueba
+se cerro al terminar el proceso. El usuario abrira su propio panel en Ubuntu.
+Detalles en verificacion_tensorboard_2026-11-06.json, junto al paquete fuente.
+
+REFERENCIAS
+https://stable-baselines3.readthedocs.io/en/master/guide/tensorboard.html
+https://www.tensorflow.org/tensorboard/get_started

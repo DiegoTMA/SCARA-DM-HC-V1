@@ -1,0 +1,87 @@
+NOTA: nueva tarea de rango completo. Consultar README.txt; los resultados
+y checkpoints del rango reducido no corresponden a este experimento.
+
+EMPEZAR EN WINDOWS - PC DE CASA
+SCARA v1, SAC + fisica MuJoCo, CPU
+2026-11-05
+
+Este paquete funciona directamente en Windows. No requiere WSL, ROS2,
+Inventor ni controladores ROCm para la primera etapa de entrenamiento.
+La laptop conserva su instalacion ROS2 para la futura integracion al robot.
+
+1. EXTRAER
+Extraer el ZIP completo en una carpeta propia, por ejemplo Documentos/SCARA.
+Dentro debe estar scara_sac_mujoco_rango_completo con scara_sac.xml, los .py y meshes/.
+No ejecutar desde el visor de ZIP; extraer primero.
+Entrar a scara_sac_mujoco_rango_completo y abrir PowerShell/Terminal en esa carpeta.
+
+2. PYTHON Y ENTORNO (UNA SOLA VEZ)
+Usar Python3.12 de64bits con pip y el lanzador py. Comprobar:
+py -3.12 --version
+Si no se encuentra esa version, instalar Python3.12 de python.org; no hace
+falta quitar las otras versiones que tenga el PC.
+
+Crear un entorno propio del proyecto:
+py -3.12 -m venv .venv
+
+Instalar los paquetes dentro de ese entorno:
+.\.venv\Scripts\python.exe -m pip install -r requirements-windows.txt
+
+Los comandos llaman directamente a python.exe del entorno. No es necesario
+activar Activate.ps1 ni cambiar la politica de ejecucion de PowerShell.
+La instalacion necesita Internet y espacio de disco. Dejar varios GB libres
+para las librerias y resultados. No copiar el .venv de la laptop: se recrea.
+
+3. VERIFICAR ANTES DE ENTRENAR
+.\.venv\Scripts\python.exe verificar_entorno.py
+Debe terminar con Comprobador SB3: OK y Listo para la prueba corta.
+Si hay un error de importacion o instalacion, conservar el mensaje y revisarlo
+antes de entrenar; no sustituir el motor MuJoCo por calculos cinematicos.
+
+4. PRIMER ENTRENAMIENTO CORTO, CUANDO TENGAS TIEMPO
+.\.venv\Scripts\python.exe entrenar_sac.py --pasos 5000 --evaluar-cada 2500 --episodios-eval 5
+
+El entrenador usa CPU, una red MLP y fisica MuJoCo, sin abrir visor.
+Tiene512pasos iniciales de exploracion; despues actualiza las redes SAC.
+5000pasos sirven para verificar la ejecucion en este PC, no para prometer
+una politica que resuelva la tarea. La tasa de exito y distancias se evaluan.
+No lanzar millones de pasos hasta revisar esta primera ejecucion.
+No se ha medido el tiempo de entrenamiento en el Ryzen5600G del usuario.
+
+5. VER Y CONTINUAR
+Al terminar imprime la carpeta concreta entrenamientos/sac_FECHA_HORA.
+En los comandos siguientes sustituir RUTA por esa carpeta real:
+.\.venv\Scripts\python.exe evaluar_sac.py "RUTA\final.zip" --episodios 5 --ver
+.\.venv\Scripts\python.exe entrenar_sac.py --pasos 50000 --reanudar "RUTA\final.zip"
+
+La continuacion crea otra carpeta para conservar la anterior. El par final.zip
++replay.pkl tiene que mantenerse junto. No reanudar mejor.zip con la memoria
+final, pues puede corresponder a otro instante. Ultimo checkpoint periodico:
+ultimo.zip+replay_ultimo.pkl. Ver README.txt para la evaluacion completa y seeds.
+Ctrl+C solicita guardar la politica y su memoria; esperar a que termine.
+
+6. LLEVAR RESULTADOS A LA LAPTOP
+Copiar esta carpeta de codigo/modelo y la carpeta completa del entrenamiento
+que se quiera evaluar. En la laptop usar su entorno Linux propio, no el .venv
+Windows. La politica puede evaluarse en CPU. Esto aun no conecta al robot:
+faltan contraste fisico, calibraciones pendientes y la integracion ROS2/serial.
+
+QUE SE PRUEBA Y QUE NO
+Este paquete usa SAC y MuJoCo real en cada paso:20subpasos de2ms por accion.
+Tarea inicial: alcanzar una meta XYZ y mantenerse cerca con baja velocidad.
+Pinza y base fijas, contactos desactivados; no hay agarre, objeto ni camara.
+Masas medidas, inercias estimadas y actuadores provisionales. No es un modelo
+completamente identificado del robot real ni una validacion de precision fisica.
+La grafica5700XT no se utiliza para aprender en esta configuracion CPU.
+
+EVIDENCIA LOCAL
+Pruebas de Gymnasium y comprobadorSB3 aprobados en Windows, Python3.12.
+Entrenamiento de integracion:1024pasos y512actualizaciones de SAC; politica
+cargada/evaluada, reanudada32pasos mas hasta1056/544. Tasa de exito0% en esa
+prueba corta. No se incluye una politica aprendida como si resolviera la tarea.
+Ver verificacion_entorno.json y FISICA_MUJOCO.txt.
+
+REFERENCIAS
+https://docs.python.org/3.12/library/venv.html
+https://www.python.org/downloads/windows/
+https://pytorch.org/get-started/locally/

@@ -1,0 +1,105 @@
+{
+  "status": "estimated_not_physically_identified",
+  "source_sha256": "e1c4163410930297be73e905419378d9a1ad0954e56920ac7c31f3bc3c11d2f5",
+  "cad_pose_geometry_error": 0.0,
+  "bodies": {
+    "carro_z": {
+      "mass_kg": 0.982,
+      "com_local_m": [
+        -0.017710393106251488,
+        7.428030655633883e-05,
+        -0.0444520721031913
+      ],
+      "inertia_local_kg_m2": [
+        [
+          0.0008974330456109527,
+          2.687609109074221e-06,
+          -0.00019749816427544343
+        ],
+        [
+          2.687609109074221e-06,
+          0.0038627359116179777,
+          1.5652270798676871e-06
+        ],
+        [
+          -0.00019749816427544343,
+          1.5652270798676871e-06,
+          0.00392436661269522
+        ]
+      ],
+      "source_groups": [
+        "carro_y_planetario_hombro"
+      ]
+    },
+    "brazo_1": {
+      "mass_kg": 0.884,
+      "com_local_m": [
+        -0.11112345017920562,
+        -0.0063261462365595406,
+        0.011718394336077187
+      ],
+      "inertia_local_kg_m2": [
+        [
+          0.0009005594967859944,
+          -0.00017873478297734,
+          -9.962396613656205e-05
+        ],
+        [
+          -0.00017873478297734,
+          0.004282452832945493,
+          -6.4494492742870004e-06
+        ],
+        [
+          -9.962396613656205e-05,
+          -6.4494492742870004e-06,
+          0.004508912552287155
+        ]
+      ],
+      "source_groups": [
+        "primer_brazo_y_planetario_codo"
+      ]
+    },
+    "brazo_2": {
+      "mass_kg": 0.508,
+      "com_local_m": [
+        -0.0968281359460531,
+        -0.0010550777662460056,
+        -0.0542632017757341
+      ],
+      "inertia_local_kg_m2": [
+        [
+          0.0010805725130264526,
+          -4.740368197306006e-05,
+          -0.0010123744154000107
+        ],
+        [
+          -4.740368197306006e-05,
+          0.004601090688650887,
+          -6.7307477037722185e-06
+        ],
+        [
+          -0.0010123744154000107,
+          -6.7307477037722185e-06,
+          0.004319179659490976
+        ]
+      ],
+      "source_groups": [
+        "pinza_y_soporte",
+        "segundo_brazo_sin_pinza"
+      ]
+    }
+  },
+  "assumptions": [
+    "Inventor reports share a common assembly frame and pose; native transforms not independently inspected.",
+    "Nested weighing groups approximate rigid-body allocation: planetary output inertias are not separately identified.",
+    "Gripper, support and servos locked together with distal arm; no wrist or finger actuation.",
+    "Fixed base, contacts disabled, inherited provisional actuator gains/effort limits and armatures.",
+    "Z datum remains virtual. Inertias estimated from equivalent densities, not measured inertias."
+  ],
+  "total_mass_kg": 2.374,
+  "gravity_support_N": 23.288940000000004,
+  "compiled_COM_error_m": 5.551115123125783e-17,
+  "compiled_inertia_error_kg_m2": 1.249000902703301e-16,
+  "geometry_unchanged_error": 0.0,
+  "mujoco_version": "3.16.0"
+}

@@ -1,0 +1,13 @@
+{
+  "initial_steps": 0,
+  "steps_total": 4034447,
+  "new_steps": 4034447,
+  "gradient_updates_total": 4033934,
+  "interrupted": true,
+  "training_and_periodic_eval_wall_s": 28526.161037100002,
+  "effective_new_steps_per_s": 141.42972111645017,
+  "final_success_rate": 0.2,
+  "final_distance_mm": 3.881258605745207,
+  "resume_model": "E:\\Archivos SAC\\scara_sac_limites_v65\\entrenamientos\\largo_20261119_222129_755182\\checkpoints\\paso_004034447_interrumpido\\final.zip",
+  "replay": "E:\\Archivos SAC\\scara_sac_limites_v65\\entrenamientos\\largo_20261119_222129_755182\\checkpoints\\paso_004034447_interrumpido\\replay.pkl"
+}

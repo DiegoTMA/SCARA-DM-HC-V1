@@ -1,0 +1,131 @@
+{
+  "episodes": 10,
+  "seed_start": 100000,
+  "success_rate": 0.2,
+  "mean_initial_distance_mm": 356.6534641059492,
+  "mean_final_distance_mm": 3.881258605745207,
+  "mean_return": 112.02683419709956,
+  "scope": "Estimated MuJoCo plant only, not hardware accuracy. Success requires distance and speed dwell.",
+  "results": [
+    {
+      "seed": 100000,
+      "initial_distance_mm": 383.4960025298808,
+      "final_distance_mm": 4.74212737622081,
+      "closest_distance_mm": 4.664177956067782,
+      "success": true,
+      "steps": 367,
+      "return": -29.011410179692376,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 154,
+      "control_clipped_substeps": 609
+    },
+    {
+      "seed": 100001,
+      "initial_distance_mm": 105.61535183685349,
+      "final_distance_mm": 4.016729945244069,
+      "closest_distance_mm": 0.7729491721104098,
+      "success": false,
+      "steps": 500,
+      "return": 218.92140100799952,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100002,
+      "initial_distance_mm": 442.4908190158079,
+      "final_distance_mm": 1.813011720276664,
+      "closest_distance_mm": 0.13292291605574494,
+      "success": false,
+      "steps": 500,
+      "return": 156.53366958456922,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100003,
+      "initial_distance_mm": 474.28118214208445,
+      "final_distance_mm": 4.2010533748751735,
+      "closest_distance_mm": 0.20264091641022064,
+      "success": false,
+      "steps": 500,
+      "return": 191.04944637074414,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100004,
+      "initial_distance_mm": 568.8603731491521,
+      "final_distance_mm": 4.335428849700132,
+      "closest_distance_mm": 2.344237826848146,
+      "success": true,
+      "steps": 211,
+      "return": -20.77286220969894,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100005,
+      "initial_distance_mm": 255.43845265820931,
+      "final_distance_mm": 1.64290989236441,
+      "closest_distance_mm": 0.28843875406608094,
+      "success": false,
+      "steps": 500,
+      "return": 163.45428415581617,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100006,
+      "initial_distance_mm": 340.16274336689713,
+      "final_distance_mm": 6.718310745080939,
+      "closest_distance_mm": 1.7172433791359578,
+      "success": false,
+      "steps": 500,
+      "return": 67.9609514605239,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100007,
+      "initial_distance_mm": 232.50608947793543,
+      "final_distance_mm": 5.0729830412960535,
+      "closest_distance_mm": 4.135940708157294,
+      "success": false,
+      "steps": 500,
+      "return": -16.730305237582275,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 26,
+      "control_clipped_substeps": 848
+    },
+    {
+      "seed": 100008,
+      "initial_distance_mm": 657.8253312520895,
+      "final_distance_mm": 5.331456372293887,
+      "closest_distance_mm": 0.048641604939458204,
+      "success": false,
+      "steps": 500,
+      "return": 167.34727609363603,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    },
+    {
+      "seed": 100009,
+      "initial_distance_mm": 105.85829563058135,
+      "final_distance_mm": 0.9385747400999382,
+      "closest_distance_mm": 0.45734292826319184,
+      "success": false,
+      "steps": 500,
+      "return": 221.5158909246802,
+      "joint_limit_violations": 0,
+      "command_clipped_steps": 0,
+      "control_clipped_substeps": 0
+    }
+  ]
+}
