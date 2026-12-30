@@ -1,0 +1,38 @@
+MIT License (Software, Firmware, Simulation & Control Scripts)
+
+Copyright (c) 2025-2026 Diego Tomás Maldonado Araneda (DiegoTMA) & Hans Owen Cárdenas Rojas
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Hardware CAD, 3D Models & Technical Documentation Notice:
+All original mechanical CAD files, 3D-printable geometries, BOMs, photos, and
+technical manuals for **SCARA DM-HC V1** in this repository are released under
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0),
+except where third-party COTS CAD models retain their original licenses
+(e.g., GrabCAD gripper mechanism by Ö. Yildiz, MakerBot endstop, Arduino/RAMPS
+reference models).
+
+Scope & Intellectual Property Notice:
+This repository publishes exclusively **SCARA DM-HC V1** (PRRR architecture,
+Arduino Mega 2560 + RAMPS 1.5, planetary + GT2 transmissions, MuJoCo/SAC/MJX/ROS 2
+control stack). Subsequent institutional generations (SCARA DM-HC V2 / Mk2) are
+strictly excluded from this repository and remain under INACAP institutional
+intellectual property rights.

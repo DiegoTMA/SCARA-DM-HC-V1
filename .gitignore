@@ -1,0 +1,39 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Training logs & heavy transient checkpoints
+tensorboard/
+events.out.tfevents.*
+replay.pkl
+*.log
+
+# ROS 2 build artifacts
+log/
+install/
+build/
+
+# CAD temporary & backup files
+OldVersions/
+*.bak
+*.lck
+*.tmp
+~$*.docx
+~$*.xlsx
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+graphify-out/
