@@ -1,0 +1,67 @@
+﻿Categoria,Componente_STEP,Cantidad_CAD,Observacion
+Actuadores y Electronica,MakerBot_Endstop,3,Componente electromecanico/electronico comercial
+Actuadores y Electronica,Stepper Motor Nema 17_,3,Componente electromecanico/electronico comercial
+Actuadores y Electronica,MG995,2,Componente electromecanico/electronico comercial
+Actuadores y Electronica,Fused switch AC 250V male socket,1,Componente electromecanico/electronico comercial
+Actuadores y Electronica,Power suply,1,Componente electromecanico/electronico comercial
+Actuadores y Electronica,RepRap,1,Componente electromecanico/electronico comercial
+Estructura y Transmision,V Wheel,10,"Perfileria, husillo Z, ruedas V-slot o transmision GT2"
+Estructura y Transmision,2040 Aluminim profile,2,"Perfileria, husillo Z, ruedas V-slot o transmision GT2"
+Estructura y Transmision,GT2 16T Pulley,2,"Perfileria, husillo Z, ruedas V-slot o transmision GT2"
+Estructura y Transmision,Flexible_coupling_for_3d_print,1,"Perfileria, husillo Z, ruedas V-slot o transmision GT2"
+Estructura y Transmision,Nut Lead Screw T8-Pitch2,1,"Perfileria, husillo Z, ruedas V-slot o transmision GT2"
+Estructura y Transmision,Steel rod 12mm_MIR,1,"Perfileria, husillo Z, ruedas V-slot o transmision GT2"
+Estructura y Transmision,T8x 500mmLeadScrew,1,"Perfileria, husillo Z, ruedas V-slot o transmision GT2"
+Otros / Accesorios,907,1,Componente auxiliar CAD
+Piezas Impresas 3D,Base-new:1 3D,1,Pieza estructural/carcasa/pinza impresa en PLA-CF o PLA
+Piezas Impresas 3D,Bottom Lid:1 3D,1,Pieza estructural/carcasa/pinza impresa en PLA-CF o PLA
+Piezas Impresas 3D,Brazo2 3D,1,Pieza estructural/carcasa/pinza impresa en PLA-CF o PLA
+Piezas Impresas 3D,Brazo:1 3D,1,Pieza estructural/carcasa/pinza impresa en PLA-CF o PLA
+Piezas Impresas 3D,Cover Arm1:1 3D,1,Pieza estructural/carcasa/pinza impresa en PLA-CF o PLA
+Piezas Impresas 3D,CoverArm2:1 3D,1,Pieza estructural/carcasa/pinza impresa en PLA-CF o PLA
+Piezas Impresas 3D,Extremo Efector:1 3D,1,Pieza estructural/carcasa/pinza impresa en PLA-CF o PLA
+Piezas Impresas 3D,Shoulder:1 3D,1,Pieza estructural/carcasa/pinza impresa en PLA-CF o PLA
+Piezas Impresas 3D,Top lid:1 3D,1,Pieza estructural/carcasa/pinza impresa en PLA-CF o PLA
+Piezas Impresas 3D,grbk,1,Pieza estructural/carcasa/pinza impresa en PLA-CF o PLA
+Reductor Planetario 3D,Carrier,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Carrier_CPY,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,PLanetary Gearbox,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,PLanetary Gearbox_CPY,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Part16,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Part16_CPY,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Planet 2 17t,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Planet 2 17t_CPY,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Planet 3 17t,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Planet 3 17t_CPY,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Planet 4 17t,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Planet 4 17t_CPY,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Plantet 1 17t,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Plantet 1 17t_CPY,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Ring 45t,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Ring 45t_CPY,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Sun Gear,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Reductor Planetario 3D,Sun Gear_CPY,1,"Etapa planetaria impresa 3D (Ring 45T, 4x Planet 17T, Sun 11T => 56/11 = 5.091:1)"
+Rodamientos,bearing_6809,2,Rodamiento comercial metalico
+Rodamientos,bearing_6817,2,Impreso en 3D (PLA) en prototipo fisico por disponibilidad/costo
+Rodamientos,6002,1,Rodamiento comercial metalico
+Rodamientos,6302 bearing,1,Rodamiento comercial metalico
+Tornilleria (CAD STEP),DIN 7985 (H) M3.5x35-H,39,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M3.5x10-H,32,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M3.5x14-H,12,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M2.5x20-H,8,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M2.5x8-H,8,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M3.5x6-H,8,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M3.5x8-H,7,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M2.5x28-H,6,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M2.5x5-H,6,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M3.5x12-H,6,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M4x18-H,6,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M4x25-H,6,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M2.5x6-H,5,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M2.5x22-H,4,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M3x10-H,4,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M3x8-H,4,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M5x8-H,4,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M2.5x10-H,2,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M2x5-H,2,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos
+Tornilleria (CAD STEP),DIN 7985 (H) M4x28-H,2,Tornillo cabeza alomada Phillips DIN 7985 (H); verificar sustitucion metrica M3/M4 en montaje fisico con insertos

@@ -1,0 +1,13 @@
+Item,Descripcion,Cantidad,Costo_Unitario_CLP,Costo_Total_CLP,Proveedor_Referencia,Estado_En_V1_Construido
+1,Perfil aluminio estructural (T-slot) 20x40 Plateado 750 mm,2,8990,17980,Cimech3D (Chile),Usado en V1 construido
+2,Correa Dentada GT2 Cerrada 400 mm,2,2000,4000,Afel (Chile),Usado en V1 construido
+3,Polea sin dientes eje 5 mm ancho 6 mm,4,2500,10000,Afel (Chile),Usado en V1 construido
+4,Rodamiento Sellado NSK 6809-2RS,2,11990,23980,MercadoLibre Chile,Usado en V1 construido
+5,Rodamiento Koyo 6302-2RSC3 15x42x13,2,6499,12998,MercadoLibre Chile,Usado en V1 construido (1 en STEP / 2 cotizados)
+6,Kit insercion de tornillo (330 tuercas moleteadas laton),1,18990,18990,MechatronicStore (Chile),Usado en V1 construido
+7,Rodamiento 6817 85x110x13,2,16034,32068,AliExpress,Reemplazado por rodamiento 6817 impreso en 3D en V1 fisico
+8,Kit de golillas 0.1 mm,1,5155,5155,AliExpress,Usado para ajuste axial
+9,Raspberry Pi 4 Model B 4GB,1,74990,74990,MCI Electronics (Chile),Descartado en V1 fisico; reemplazado por Arduino Mega 2560 + RAMPS 1.5
+10,Correa GT2 340 mm 6 mm,2,1570,3140,AliExpress,Usado en transmision GT2
+11,Adafruit DC & Stepper Motor HAT for Raspberry Pi Mini Kit,2,21429,42858,Adafruit,Descartado en V1 fisico; reemplazado por RAMPS 1.5 + 3x A4988
+TOTAL,Subtotal Lista Original Planificada (sin NEMA17/servos/filamento/PSU/Mega),-, -,228179,Cotizacion historica V1 (abr 2026),Referencia historica (excluye componentes ya disponibles en taller)

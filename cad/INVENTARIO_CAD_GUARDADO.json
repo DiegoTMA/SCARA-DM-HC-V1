@@ -1,0 +1,867 @@
+{
+  "snapshot_date": "2026-11-01",
+  "files": [
+    {
+      "path": "2040 Aluminim profile.ipt",
+      "bytes": 315904,
+      "sha256": "b4b780a97a329de6f07f51e8af286338d4744d5a771a048371a054814b3715c0",
+      "source_mtime_ns": 1757946259000000000
+    },
+    {
+      "path": "6002/6002/6002.ipt",
+      "bytes": 379904,
+      "sha256": "acb77527898238621f156ff91c2e4dc22e12c7ddd4c3570be2129111eea44589",
+      "source_mtime_ns": 1757480600000000000
+    },
+    {
+      "path": "6002/6002/6002_CPY.ipt",
+      "bytes": 378368,
+      "sha256": "e2eeb2a12cad46ec2a7c137e1021a6e718ad2a8ebf98faccf8fa26a3fa1550d1",
+      "source_mtime_ns": 1792796561187000000
+    },
+    {
+      "path": "608ZZ flat axle bearing v3.ipt",
+      "bytes": 1664512,
+      "sha256": "0742cb4d9083b3db80a59a13c083c094af4f806718b15815c0fa70ce8b53defb",
+      "source_mtime_ns": 1755199221000000000
+    },
+    {
+      "path": "6302 bearing/6302 bearing/6302 bearing.ipt",
+      "bytes": 291328,
+      "sha256": "c185c09093238f54623648c5b1a3eafcf91d41c44259d42be2e16df12cfca6ad",
+      "source_mtime_ns": 1757480600000000000
+    },
+    {
+      "path": "6302 bearing/6302 bearing/6302 bearing_CPY.ipt",
+      "bytes": 383488,
+      "sha256": "235b5ceb5a48bc1a6821c26d7dac9a5c96047cdc51df97591b7d5b060048fbd8",
+      "source_mtime_ns": 1793388321922000000
+    },
+    {
+      "path": "907/907/907.ipt",
+      "bytes": 326144,
+      "sha256": "8302b6745983b6223caea2c3e4d24d7d007e5a2f13ea85a1ec6868411888be28",
+      "source_mtime_ns": 1761602617000000000
+    },
+    {
+      "path": "907.STEP",
+      "bytes": 676956,
+      "sha256": "71753d41ddcffe36432e577f16f7c0c31c50a511c8ead4c4a59b24a221f07084",
+      "source_mtime_ns": 1761600986000000000
+    },
+    {
+      "path": "AC Input Connector and Switch.STEP",
+      "bytes": 374785,
+      "sha256": "81025d23b56ed240d18a8437fb19fa601768668201dc5f91fdda68fe34997794",
+      "source_mtime_ns": 1761600652000000000
+    },
+    {
+      "path": "AC-14-F18.STEP",
+      "bytes": 374785,
+      "sha256": "81025d23b56ed240d18a8437fb19fa601768668201dc5f91fdda68fe34997794",
+      "source_mtime_ns": 1761600676000000000
+    },
+    {
+      "path": "Arduino_Mega.STEP",
+      "bytes": 4306591,
+      "sha256": "d9a90bda471fdb4e418a1daaa44b2ddab2d9f504a3bb1c8f15dd83e475327bcb",
+      "source_mtime_ns": 1759852800000000000
+    },
+    {
+      "path": "AssembledAdafruitStepperHat/AssembledAdafruitStepperHat/AssembledAdafruitStepperHat.ipt",
+      "bytes": 821248,
+      "sha256": "ac830c885f55ec6f6569edfb9292f21f8539288d76fb139cdce5f0005b4b5572",
+      "source_mtime_ns": 1758587548000000000
+    },
+    {
+      "path": "AssembledAdafruitStepperHat.STEP",
+      "bytes": 3649368,
+      "sha256": "e7e329846ac2615f58fd42974513f5381a98eb51e9caae6e0c98d826ee0c486e",
+      "source_mtime_ns": 1758586155000000000
+    },
+    {
+      "path": "Base-new.ipt",
+      "bytes": 1632768,
+      "sha256": "b279793dc98f37519221c7068131eaee0670c63129f3b6f62095db46be3aa8bd",
+      "source_mtime_ns": 1776920439000000000
+    },
+    {
+      "path": "Base.ipt",
+      "bytes": 426496,
+      "sha256": "4467b05d549a6d8cd5f309dc3999c45618f38103fe2068961dbc11a579fbd13e",
+      "source_mtime_ns": 1755199221000000000
+    },
+    {
+      "path": "bearing_6809/bearing_6809/bearing_6809.ipt",
+      "bytes": 643072,
+      "sha256": "ee9e553fcc099875001e2088422ab16c65aacb105e906e0ecf8792a6b9c96cb7",
+      "source_mtime_ns": 1757480016000000000
+    },
+    {
+      "path": "bearing_6809/bearing_6809/bearing_6809_CPY.ipt",
+      "bytes": 542208,
+      "sha256": "b5c9fd93224b16b73373db5ef6cc91dcf9e60e361345ddd5a69b3e661f6aa708",
+      "source_mtime_ns": 1792796561881000000
+    },
+    {
+      "path": "bearing_6817.ipt",
+      "bytes": 762880,
+      "sha256": "2640e5f35a45fea2cb6a43424293badc34d8727cce242637bb625d049207c1c7",
+      "source_mtime_ns": 1776920445000000000
+    },
+    {
+      "path": "bearing_6817_CPY.ipt",
+      "bytes": 856064,
+      "sha256": "de04dd2a756f7dc726ad5fbee1a435fe44955db7d04bbac68a24609740df1802",
+      "source_mtime_ns": 1793388403344000000
+    },
+    {
+      "path": "Bottom Lid.ipt",
+      "bytes": 1250816,
+      "sha256": "3724737140df24bf8150b397c9b7e442039ff0761090553415573936c41b127e",
+      "source_mtime_ns": 1776920438000000000
+    },
+    {
+      "path": "Bottom LidOK.ipt",
+      "bytes": 1396736,
+      "sha256": "da8d410e5e66ecab1cd1de1046708afcf9e40a3f92d467c3f93db36a46e1beea",
+      "source_mtime_ns": 1761841180000000000
+    },
+    {
+      "path": "Brazo/Brazo/Brazo.ipt",
+      "bytes": 1274880,
+      "sha256": "fd712bd034a7e0968257c11b1d21d3f882f3f323dab49ecaf87a0af581c3d85f",
+      "source_mtime_ns": 1776920436000000000
+    },
+    {
+      "path": "Brazo/Brazo/Brazo_CPY.ipt",
+      "bytes": 1261568,
+      "sha256": "c17c17eeddd6693b25874c40fca11ff8e6ff0e05123b74711aa9d64c4b387b2f",
+      "source_mtime_ns": 1793389190171000000
+    },
+    {
+      "path": "Brazo/MakerBot_Endstop.ipt",
+      "bytes": 312320,
+      "sha256": "f22d03fdfb610d55bed2f6871571ce0884415c54bb59dce3ec374a0efbc851a5",
+      "source_mtime_ns": 1760411831000000000
+    },
+    {
+      "path": "Brazo/MakerBot_Endstop_CPY.ipt",
+      "bytes": 312320,
+      "sha256": "8336a7eb59470c3e24cc9411f5bffb310c60ae5e0cb0e6b00f66ba2b3f54cddd",
+      "source_mtime_ns": 1792796560000000000
+    },
+    {
+      "path": "brazo completo sin carro analisis.iam",
+      "bytes": 2087936,
+      "sha256": "b12c758c1ab8968ebe3ffad6aaaed0925b1ed6dc46b6f92e09de5e6c9aa533a6",
+      "source_mtime_ns": 1792796821309000000
+    },
+    {
+      "path": "brazo completo sin carro analisis_CPY.iam",
+      "bytes": 2054144,
+      "sha256": "14bc512d0a7ef5a3931c4cc9586194ba942447942b23da67db8f0e8d28a0f227",
+      "source_mtime_ns": 1792796573835000000
+    },
+    {
+      "path": "Brazo.stp",
+      "bytes": 503477,
+      "sha256": "bc533cc81aef1c3a11d7fce050b920bbb638b5ae9bb6ce3a636bef26e1d81dd8",
+      "source_mtime_ns": 1760390728000000000
+    },
+    {
+      "path": "Brazo1.ipt",
+      "bytes": 1930752,
+      "sha256": "4455c0225a571ad20a1b6c32038d9b23f7572b4b6c134fe056e471f54dfce453",
+      "source_mtime_ns": 1760411841000000000
+    },
+    {
+      "path": "Brazo1_CPY.ipt",
+      "bytes": 1225728,
+      "sha256": "e0d4ac442bc8b227731998feaf4a90c63796af70f4c13714b3d892413b92758e",
+      "source_mtime_ns": 1776920444000000000
+    },
+    {
+      "path": "Brazo1_CPY_CPY.ipt",
+      "bytes": 946176,
+      "sha256": "235a877ce27cbfdbe8ade31d75b1899d5a197edb12f0c6bc14062b37b443e843",
+      "source_mtime_ns": 1793136459550000000
+    },
+    {
+      "path": "Carrier.ipt",
+      "bytes": 145408,
+      "sha256": "f08df14a866710e8d6383a19ca01dead5ffbec450cf0709c7affb8537f4a7ac0",
+      "source_mtime_ns": 1756024910000000000
+    },
+    {
+      "path": "Carrier_CPY.ipt",
+      "bytes": 141824,
+      "sha256": "d2b06d23cd12dc71021c2129c25acd806da6f3fb0140ce8a4f7160f4c72c0aa2",
+      "source_mtime_ns": 1756175087000000000
+    },
+    {
+      "path": "Carrier_CPY1.ipt",
+      "bytes": 142336,
+      "sha256": "6b27ae1048915cb9ebb6421646db485a25e9a086b6228c0222dfdaff4108d415",
+      "source_mtime_ns": 1792796576096000000
+    },
+    {
+      "path": "Carrier_CPY_CPY.ipt",
+      "bytes": 142336,
+      "sha256": "3a42cd8ee2c99af15e61202f35060a4fb2b6ee154f180426ab197fcc45c16bb4",
+      "source_mtime_ns": 1792796564968000000
+    },
+    {
+      "path": "Codo con Pinza analisis.iam",
+      "bytes": 700928,
+      "sha256": "eb697e96c00212ce1257385359e9b572099ccbededae4aa028af1f4c675c45c1",
+      "source_mtime_ns": 1792796820050000000
+    },
+    {
+      "path": "Codo con Pinza analisis_CPY.iam",
+      "bytes": 680960,
+      "sha256": "0212fc778f322b4a077199a1014fb026cd6011bdc03cee00ce62c11822227185",
+      "source_mtime_ns": 1792796559712000000
+    },
+    {
+      "path": "Conjunto_movil_Z_analisis.iam",
+      "bytes": 7616512,
+      "sha256": "bfcbd84adad6be8ecb8f71e4d477e8fdebc43e0191bf0a66e4119c495da1d22a",
+      "source_mtime_ns": 1793139506245000000
+    },
+    {
+      "path": "Connector.ipt",
+      "bytes": 375296,
+      "sha256": "353b0507762eb28c618adbb3212c0473d3ec0f2575fb257b68308ee438b97d81",
+      "source_mtime_ns": 1757958403000000000
+    },
+    {
+      "path": "Cover Arm1.ipt",
+      "bytes": 627200,
+      "sha256": "4285c5e3f8873cc17fdd5f6bdc63e12f55eafa7568fd743f0d254f12aa168657",
+      "source_mtime_ns": 1776920446000000000
+    },
+    {
+      "path": "Cover Arm1_CPY.ipt",
+      "bytes": 456704,
+      "sha256": "bcbf7c0875e24bb9ff85dc575574d904f2d34bf47889de137204caf7d85a35c3",
+      "source_mtime_ns": 1793389187020000000
+    },
+    {
+      "path": "Cover-New.ipt",
+      "bytes": 173056,
+      "sha256": "08dad96637d5c53eedbc1f24f8dc3d00d273754e62ae181c7b79abdbe89ed4df",
+      "source_mtime_ns": 1759856627000000000
+    },
+    {
+      "path": "CoverArm2.dwfx",
+      "bytes": 32743,
+      "sha256": "c611c77add6f1b97d9960bd670efbf8d8556917d36741f3c52f29296d6e0df4e",
+      "source_mtime_ns": 1758573028000000000
+    },
+    {
+      "path": "CoverArm2.ipt",
+      "bytes": 960512,
+      "sha256": "17c34d4c3f76fb36b8e291ec7f0135c2e824bceecc73bc134e58a0e42ae2c350",
+      "source_mtime_ns": 1776920441000000000
+    },
+    {
+      "path": "CoverArm2_CPY.ipt",
+      "bytes": 571392,
+      "sha256": "58275cb05cef329d9fb718a471732a37a8fd85045763e7c73590dbb1e2c4fdf8",
+      "source_mtime_ns": 1793136088942000000
+    },
+    {
+      "path": "Extremo Efector.ipt",
+      "bytes": 1319936,
+      "sha256": "66e65d4f57936ebaf6a76d33767d31c63a98495b449c394341210720454d47d6",
+      "source_mtime_ns": 1776920442000000000
+    },
+    {
+      "path": "Extremo Efector_CPY.ipt",
+      "bytes": 908800,
+      "sha256": "73a456b4956b22fdc72e6a6d5ac875dcb3c80918c7f2a1e5693e8d0fe73913ea",
+      "source_mtime_ns": 1793135008933000000
+    },
+    {
+      "path": "Flexible_coupling_for_3d_print.ipt",
+      "bytes": 515584,
+      "sha256": "75594df6b6558d42046d484dacd888282826fbf0386bfe38e8ef5fcfcdc137e1",
+      "source_mtime_ns": 1755199221000000000
+    },
+    {
+      "path": "Fused switch AC 250V male socket AC 08 by proma/Fused switch AC 250V male socket AC 08 by proma/Fused switch AC 250V male socket .ipt",
+      "bytes": 743936,
+      "sha256": "9e1fbafe8dbde76935056bee3da65f41ec4541a2bdab2a585230da368777b909",
+      "source_mtime_ns": 1761602619000000000
+    },
+    {
+      "path": "Fused switch AC 250V male socket AC 08 by proma.STEP",
+      "bytes": 3352499,
+      "sha256": "9fcd29ccbb6ebcb85bfc2f30c5280765db67a6b5c4364cc15eefa324c280f181",
+      "source_mtime_ns": 1761600735000000000
+    },
+    {
+      "path": "Gobilda Plastic Servo Hub/Gobilda Plastic Servo Hub/Gobilda Plastic Servo Hub.ipt",
+      "bytes": 247808,
+      "sha256": "8fac08bea5e08ff0c693922653f0f2d244b9c278a27d3a8b4b40ab49d34b033c",
+      "source_mtime_ns": 1757458659000000000
+    },
+    {
+      "path": "grbk/grbk/grbk.ipt",
+      "bytes": 2129408,
+      "sha256": "c36e3b38492d001bc44b471fb272ce2c474692f112dfe9c0c62e712e3e215ca4",
+      "source_mtime_ns": 1776920440000000000
+    },
+    {
+      "path": "grbk/grbk/grbk_CPY.ipt",
+      "bytes": 1182720,
+      "sha256": "cee3ec893bd17207c515e226e2f993c8fdca9640d52a0a5bd10216fd18b2d85c",
+      "source_mtime_ns": 1793135317282000000
+    },
+    {
+      "path": "grbk.STEP",
+      "bytes": 2679791,
+      "sha256": "684e88903fda562adb26bdc07e11c91bb7791618b94265711b3a76569f9c0915",
+      "source_mtime_ns": 1757955727000000000
+    },
+    {
+      "path": "GT2 16T Pulley.ipt",
+      "bytes": 485376,
+      "sha256": "e0802eef03d3efa6c51cf89ab6e089297d1182e3cc287603977a652d98ea49ec",
+      "source_mtime_ns": 1755199221000000000
+    },
+    {
+      "path": "GT2 16T Pulley_CPY.ipt",
+      "bytes": 421376,
+      "sha256": "6d0f1ad2094f777643e966073c4e82f835f3709ece38378284617a0e254b4f7b",
+      "source_mtime_ns": 1793389878711000000
+    },
+    {
+      "path": "GT2 Belt Generator.f3d",
+      "bytes": 427670,
+      "sha256": "bad51acb4ed707653955ecaed8c392153b9f84b986910e4691d80ebef53387e5",
+      "source_mtime_ns": 1762717843000000000
+    },
+    {
+      "path": "GT2 idler pulley (5 mm bore) v1/GT2 idler pulley (5 mm bore) v1/GT2 idler pulley (5 mm bore) v1.ipt",
+      "bytes": 173568,
+      "sha256": "2790306d6231fde4aea1041f19d33ab344b3853784f1ed340ca33927e0335f4f",
+      "source_mtime_ns": 1756337253000000000
+    },
+    {
+      "path": "GT2 idler pulley (5 mm bore) v1.step",
+      "bytes": 26353,
+      "sha256": "16f3ab6afafb3c8c058a5cecb0532f1649d37c266901954b11b1c0da193384fe",
+      "source_mtime_ns": 1756333666000000000
+    },
+    {
+      "path": "Horas De Trabajo.pdf",
+      "bytes": 619082,
+      "sha256": "64eafd4fb742ced6bf9738a853d8374919c5cb6acfae1458489a960fadba52c5",
+      "source_mtime_ns": 1762466424000000000
+    },
+    {
+      "path": "M3x10 Philips Screw.stp",
+      "bytes": 738116,
+      "sha256": "8b8784bd68a1cbbb3c6264dd0458f6759538caa094b2563772c992dd1dd20993",
+      "source_mtime_ns": 1776893255000000000
+    },
+    {
+      "path": "MakerBot_Endstop.stl",
+      "bytes": 1076984,
+      "sha256": "44e3ecadaf58ba88a0ac3b118723fbe8b2e34209d8de1d5fb5e04a2f302740cd",
+      "source_mtime_ns": 1760385119000000000
+    },
+    {
+      "path": "MG995/MG995/MG995.ipt",
+      "bytes": 762880,
+      "sha256": "9e2ab698d0e20075ecb12fdf26a9bae2bd71f94a1456009a684ff27f13085593",
+      "source_mtime_ns": 1757402153000000000
+    },
+    {
+      "path": "MG995/MG995/MG995_CPY.ipt",
+      "bytes": 840192,
+      "sha256": "29416a856709f61aa0514bfd355759965518844961684605872e49eef1f51be0",
+      "source_mtime_ns": 1793133974320000000
+    },
+    {
+      "path": "Nut Lead Screw T8-Pitch2.ipt",
+      "bytes": 473600,
+      "sha256": "c452c120d912b517fbef42d1dc081a05123c09d89396c21e1aa3453d5a06053d",
+      "source_mtime_ns": 1755208728000000000
+    },
+    {
+      "path": "Nut Lead Screw T8-Pitch2_CPY.ipt",
+      "bytes": 470528,
+      "sha256": "98fc3c8e21e96a2651fc453f042e515f7f3870c4f108726c65b07d8c437999d2",
+      "source_mtime_ns": 1793389744463000000
+    },
+    {
+      "path": "Parametric GT2 pulley v3 v1.ipt",
+      "bytes": 898560,
+      "sha256": "d803b012764a82e8b999dee98f352daccfece2aceaf5e5e3ce02e880c93b11c1",
+      "source_mtime_ns": 1755420158000000000
+    },
+    {
+      "path": "Part12.ipt",
+      "bytes": 89600,
+      "sha256": "f41a21217190caa01f9ac44b21f333d4294526c1773f3f1d18864d5e97700c5b",
+      "source_mtime_ns": 1755199221000000000
+    },
+    {
+      "path": "Part14.ipt",
+      "bytes": 824320,
+      "sha256": "13e9af17e9cc363da622533d0ce7e626b653dcdb2b228c9e0a13f2b8f66f946a",
+      "source_mtime_ns": 1756338185000000000
+    },
+    {
+      "path": "Part15.ipt",
+      "bytes": 379392,
+      "sha256": "b9816c5919ea78c29b264b38497c6206214bc7d3636bfc22590f5ecbfea38828",
+      "source_mtime_ns": 1755281951000000000
+    },
+    {
+      "path": "Part16.ipt",
+      "bytes": 1058816,
+      "sha256": "9b755bad4ac995288c39e380830525066989014f45f20ba9b0bfa697bb4ed674",
+      "source_mtime_ns": 1759200880000000000
+    },
+    {
+      "path": "Part16_CPY.ipt",
+      "bytes": 1066496,
+      "sha256": "f5317146e157cd83486aeee655e8412bd8625c75e9ac51bbdf967f4aa6214918",
+      "source_mtime_ns": 1759370364000000000
+    },
+    {
+      "path": "Part16_CPY1.ipt",
+      "bytes": 402944,
+      "sha256": "835cce7b3f123c54bac861f4d1c0be91f9a95d6091ab386fd17f53620cfa24de",
+      "source_mtime_ns": 1792796575642000000
+    },
+    {
+      "path": "Part16_CPY_CPY.ipt",
+      "bytes": 395776,
+      "sha256": "0efc4c36bafd725440a5d3279ad0e2fa31df62037276abd886a0aff2e544a113",
+      "source_mtime_ns": 1792796564473000000
+    },
+    {
+      "path": "Part19.ipt",
+      "bytes": 241152,
+      "sha256": "068846793c2cd4db3fdd9c62837bfddce4d9cadecdff3aed147341db344b1b8b",
+      "source_mtime_ns": 1757946762000000000
+    },
+    {
+      "path": "Pinza completa analisi.iam",
+      "bytes": 523264,
+      "sha256": "29567adc39eb2af15559ca156de0fe1822e40cc127a3dfe10b404fd3b18efd4e",
+      "source_mtime_ns": 1792796819328000000
+    },
+    {
+      "path": "Pinza completa analisi_CPY.iam",
+      "bytes": 520192,
+      "sha256": "6c5f5a7888b4c6b6699e4e3ae1cbb84a146c3a1532b79bab0c3215d70af82c52",
+      "source_mtime_ns": 1792796499449000000
+    },
+    {
+      "path": "Planet 2 17t.ipt",
+      "bytes": 410624,
+      "sha256": "0aa16e4a5da423338d8a5b0bce4923ce0fb6fb4eef3180bb2e109796550ae9f4",
+      "source_mtime_ns": 1756024910000000000
+    },
+    {
+      "path": "Planet 2 17t_CPY.ipt",
+      "bytes": 388096,
+      "sha256": "a6bc8c3d89eaf78a55fa3f2c8de5877b953ee336ca74d36066ac0caa1b044fea",
+      "source_mtime_ns": 1759200891000000000
+    },
+    {
+      "path": "Planet 2 17t_CPY1.ipt",
+      "bytes": 315392,
+      "sha256": "a4e1d8270891c8bda07915392b6d025d769677d7d21768172d6c176ac1207414",
+      "source_mtime_ns": 1792796578345000000
+    },
+    {
+      "path": "Planet 2 17t_CPY_CPY.ipt",
+      "bytes": 381952,
+      "sha256": "982e7349f65e5b2fbf398b11e5aa4148ef6188b74dd6f70e600f9ad00cc0f427",
+      "source_mtime_ns": 1792796567118000000
+    },
+    {
+      "path": "Planet 3 17t.ipt",
+      "bytes": 411136,
+      "sha256": "e08661fb06435885b1fb57779f8e0ecae67e6d3831613eeffb5c253b5da29e75",
+      "source_mtime_ns": 1756024910000000000
+    },
+    {
+      "path": "Planet 3 17t_CPY.ipt",
+      "bytes": 388608,
+      "sha256": "718a821f13d73740eb757e29354d7e56e3b38d74b5166c4bbddc483111e78bba",
+      "source_mtime_ns": 1759200891000000000
+    },
+    {
+      "path": "Planet 3 17t_CPY1.ipt",
+      "bytes": 315392,
+      "sha256": "54e3595c5a4732b6042f9ef7d4b286e4f7c7fcdd5ddb6e08531f69dc0311516d",
+      "source_mtime_ns": 1792796578096000000
+    },
+    {
+      "path": "Planet 3 17t_CPY_CPY.ipt",
+      "bytes": 381440,
+      "sha256": "8b30769ea35be3ab793a7c18f77157c74b3e73d494e158859e81d94b5cee6244",
+      "source_mtime_ns": 1792796566832000000
+    },
+    {
+      "path": "Planet 4 17t.ipt",
+      "bytes": 467456,
+      "sha256": "c256869eef287966033a06bf6258dfc86d7c47836888d479910761def2e77252",
+      "source_mtime_ns": 1756024910000000000
+    },
+    {
+      "path": "Planet 4 17t_CPY.ipt",
+      "bytes": 437248,
+      "sha256": "bfb8ec9dab9343af3563292858609265f7ba2ad9d5df969e6d98eed1b79297c3",
+      "source_mtime_ns": 1759200890000000000
+    },
+    {
+      "path": "Planet 4 17t_CPY1.ipt",
+      "bytes": 367104,
+      "sha256": "dd871c9215b81b66e253d7d41fa409e6da02ddf7b084b4ae323f311cb4ff3080",
+      "source_mtime_ns": 1792796575879000000
+    },
+    {
+      "path": "Planet 4 17t_CPY_CPY.ipt",
+      "bytes": 430080,
+      "sha256": "d8649294db314f935336aaae55e60863cf640d2d2f59f9e5a208728e9a5cf74e",
+      "source_mtime_ns": 1792796564747000000
+    },
+    {
+      "path": "PLanetary Gearbox v3.ipt",
+      "bytes": 1802752,
+      "sha256": "a854414244392d525c92a83f13397f4cea4034249aeaefab90a2084a9d66a756",
+      "source_mtime_ns": 1755571659000000000
+    },
+    {
+      "path": "PLanetary Gearbox.iam",
+      "bytes": 810496,
+      "sha256": "bb2ad381d6b99d3598fa0341ac7ec17dfa93343651ab9ef413850eedff7cb571",
+      "source_mtime_ns": 1776920447000000000
+    },
+    {
+      "path": "PLanetary Gearbox.stp",
+      "bytes": 9484569,
+      "sha256": "c108913e9c64f46a4eb4f139a14468aa7a60cba4979d23c0bbcc5ac3bd0baa57",
+      "source_mtime_ns": 1787717457000000000
+    },
+    {
+      "path": "PLanetary Gearbox_CPY.iam",
+      "bytes": 1398784,
+      "sha256": "d7f5e1b6cdfad4b91978cf337e3b9a93c7459167e691fb88f7ce08e50b12686a",
+      "source_mtime_ns": 1776920446000000000
+    },
+    {
+      "path": "PLanetary Gearbox_CPY1.iam",
+      "bytes": 534016,
+      "sha256": "3882849127c6d72ec703271d90783fe5fd3b95394008c26809bd05457a8f42ad",
+      "source_mtime_ns": 1792796579884000000
+    },
+    {
+      "path": "PLanetary Gearbox_CPY_CPY.iam",
+      "bytes": 1441280,
+      "sha256": "6ed0c6773404ae336e898c21a47ea49ad9449158b6a58da21ecebcfc2be8efd2",
+      "source_mtime_ns": 1792796569923000000
+    },
+    {
+      "path": "Plantet 1 17t.ipt",
+      "bytes": 418816,
+      "sha256": "87342839a6d146a603b44960bc157ad882ccf0c218d30f1413c45f2635b76eb0",
+      "source_mtime_ns": 1756024912000000000
+    },
+    {
+      "path": "Plantet 1 17t_CPY.ipt",
+      "bytes": 410624,
+      "sha256": "d06eb67c178305e623e43f6236f75ed4053a46bcf33aeaf59c58a6f2659ae8bc",
+      "source_mtime_ns": 1759200892000000000
+    },
+    {
+      "path": "Plantet 1 17t_CPY1.ipt",
+      "bytes": 337920,
+      "sha256": "1f558703c9d6997571cc95d12e8a72e2ceb4c2030c2db25afcc046ad13553424",
+      "source_mtime_ns": 1792796578693000000
+    },
+    {
+      "path": "Plantet 1 17t_CPY_CPY.ipt",
+      "bytes": 404480,
+      "sha256": "20d514db259db383a1dd1000e6f9a05e5682562287ae6ec6b5d58f1441ea0123",
+      "source_mtime_ns": 1792796567431000000
+    },
+    {
+      "path": "Plato 3 v1.step",
+      "bytes": 16160484,
+      "sha256": "8a41f3773d615a5b42697a18a407e170707bb0a0be23f94c380693c03152fe53",
+      "source_mtime_ns": 1762303988000000000
+    },
+    {
+      "path": "Raspberry Pi 4 Model B/Raspberry Pi 4 Model B/Raspberry Pi 4 Model B.ipt",
+      "bytes": 7660032,
+      "sha256": "3c4b6dda51638ce549b18a318a7ad49f5c11f5193d77536b17db2e1e87496677",
+      "source_mtime_ns": 1758587549000000000
+    },
+    {
+      "path": "Raspberry Pi 4 Model B.STEP",
+      "bytes": 32741411,
+      "sha256": "8cd504be2cb1f6930c4f55ac9c9e871bc8662ad44fb9cbf54cc6067e261772d1",
+      "source_mtime_ns": 1758586221000000000
+    },
+    {
+      "path": "RepRap/MakerBot_Endstop.ipt",
+      "bytes": 312832,
+      "sha256": "826133f26bc68b709119a881a33314489d6f3797a935d154e4d028c6103fa6c9",
+      "source_mtime_ns": 1760385496000000000
+    },
+    {
+      "path": "RepRap/MakerBot_Endstop_CPY.ipt",
+      "bytes": 312320,
+      "sha256": "71d7ca6c0ff62e14c2f6eef47139433e3882362364df54c67e2f1bc6e052d60d",
+      "source_mtime_ns": 1792796560860000000
+    },
+    {
+      "path": "RepRap/RepRap/RepRap.ipt",
+      "bytes": 10447872,
+      "sha256": "a390ab885b2a97a180914cf189751601e0bfcef6c49c4fae7ec6144694e0f063",
+      "source_mtime_ns": 1759856626000000000
+    },
+    {
+      "path": "RepRap.stp",
+      "bytes": 14859506,
+      "sha256": "9e86876dcea608ee51c2482a471678a1d0deac88fce8f537e8fa524d35bc5139",
+      "source_mtime_ns": 1759853977000000000
+    },
+    {
+      "path": "Ring 45t.ipt",
+      "bytes": 844800,
+      "sha256": "7467e9a3fdfb1e17dfd88da2c825636f12e07936c852fc3fadf4be84654dcb25",
+      "source_mtime_ns": 1757480602000000000
+    },
+    {
+      "path": "Ring 45t_CPY.ipt",
+      "bytes": 802304,
+      "sha256": "b8e2ad1c7e8728c8e30e66b234370e46c6caea47729c95bba54bd5aa8ebb391d",
+      "source_mtime_ns": 1759200892000000000
+    },
+    {
+      "path": "Ring 45t_CPY1.ipt",
+      "bytes": 846336,
+      "sha256": "5803712a2cb32972bb289ccc2c83507db7f3bfa9495d156b9846e4ed52bfe445",
+      "source_mtime_ns": 1792796579184000000
+    },
+    {
+      "path": "Ring 45t_CPY_CPY.ipt",
+      "bytes": 801792,
+      "sha256": "7e441abc7cdf2371f4317c0174be427ec39f7717cea32bdcb923dfe015f04dc5",
+      "source_mtime_ns": 1792796567861000000
+    },
+    {
+      "path": "scara analisis masa.iam",
+      "bytes": 11118080,
+      "sha256": "4cb19ad659d0f9696309bceec1f128835a7a059222e5a8dbd22c0e4f0ceffc6a",
+      "source_mtime_ns": 1792796824518000000
+    },
+    {
+      "path": "Scara DM-HC.iam",
+      "bytes": 13833216,
+      "sha256": "3528750dd480b1bce39945ff520e621c9738537f8234ade68c696f49ec33cda9",
+      "source_mtime_ns": 1776920450000000000
+    },
+    {
+      "path": "Scara Drawings.dwg",
+      "bytes": 1709885,
+      "sha256": "4c328104d0805a26fc71af39167ef64cf76f325483b81591abe1a4c3687d862d",
+      "source_mtime_ns": 1758597289000000000
+    },
+    {
+      "path": "Shoulder.ipt",
+      "bytes": 1715200,
+      "sha256": "32bcda1184d4b95d18d9fd9c7ecc399e3648b7a4f461745e3d52af6b1715c3ba",
+      "source_mtime_ns": 1776920443000000000
+    },
+    {
+      "path": "Shoulder.stp",
+      "bytes": 469772,
+      "sha256": "a5e1e2b6d68a5e75d4182e5202b5060a874fef952e73b402c03826e690d57450",
+      "source_mtime_ns": 1765824589000000000
+    },
+    {
+      "path": "Shoulder_CPY.ipt",
+      "bytes": 1204736,
+      "sha256": "43c25bab95babd7334d7798be7d37dc4931e7d78ed8312e989b788f74f35166b",
+      "source_mtime_ns": 1792796582089000000
+    },
+    {
+      "path": "SOAP Fight Club.stl",
+      "bytes": 1233284,
+      "sha256": "d96cc5412cdee2e755d475eb244af8b2de9f84b0ea37073fc1da828c4eca1706",
+      "source_mtime_ns": 1761788116000000000
+    },
+    {
+      "path": "Steel rod 12mm.ipt",
+      "bytes": 131072,
+      "sha256": "6d2e34268d764e5e1ddf1b7045d23c8bcc5965a7f659982e5131fb4bb385b56a",
+      "source_mtime_ns": 1758591959000000000
+    },
+    {
+      "path": "Steel rod 12mm_MIR.ipt",
+      "bytes": 90112,
+      "sha256": "26716a3df7f1ad8686e17f4445a4bb5e192f26ffbb865e46b66e1bb0d8a9a0b4",
+      "source_mtime_ns": 1755208728000000000
+    },
+    {
+      "path": "Stepper Motor Nema 17_.ipt",
+      "bytes": 812544,
+      "sha256": "3cdb6b7133a3b940d0c3e8c4a929e27b2a03a0f33c38b1b58823ec5197fc4a4c",
+      "source_mtime_ns": 1764648966000000000
+    },
+    {
+      "path": "Stepper Motor Nema 17__CPY.ipt",
+      "bytes": 846336,
+      "sha256": "3583eeefad3c7450a18342fd683e77fef5acd35de8e211b54e2a450bf62f839a",
+      "source_mtime_ns": 1793132226018000000
+    },
+    {
+      "path": "Sun Gear.ipt",
+      "bytes": 1082880,
+      "sha256": "195345e694be06f99cb516d2e1bad7b1ccb630cfe367292f92e2aff8736327cf",
+      "source_mtime_ns": 1756697946000000000
+    },
+    {
+      "path": "Sun Gear_CPY.ipt",
+      "bytes": 859648,
+      "sha256": "0d217591f788eb8486fb68111ac554ad93b9fa26ac1c6fd1d4e746795353aeb5",
+      "source_mtime_ns": 1759370368000000000
+    },
+    {
+      "path": "Sun Gear_CPY1.ipt",
+      "bytes": 552448,
+      "sha256": "c1113799f40e643f0d0c17680c3e5388e5a46f8e9f7351b5b65d55f8d61c6e91",
+      "source_mtime_ns": 1792796577860000000
+    },
+    {
+      "path": "Sun Gear_CPY_CPY.ipt",
+      "bytes": 477184,
+      "sha256": "04ee4e831fd01ae82e6db9fe0bcb4362d6e4aec6c82e497c56ccd6d8903ce043",
+      "source_mtime_ns": 1792796566580000000
+    },
+    {
+      "path": "T8 Nut 1.5.ipt",
+      "bytes": 651776,
+      "sha256": "513e076d5affeec9cb5e69e6d1c9fe7283f1910dded56c4a45501f281481c852",
+      "source_mtime_ns": 1755199221000000000
+    },
+    {
+      "path": "T8x 500mmLeadScrew.ipt",
+      "bytes": 579072,
+      "sha256": "6b8cef8641f441863eeab32544ccaabfdacad219809ec9be0a0880b27493f00c",
+      "source_mtime_ns": 1755199221000000000
+    },
+    {
+      "path": "ToolHead.ipt",
+      "bytes": 207872,
+      "sha256": "d3ed4f8743da2b2ec17fa0a2dddb98234ee258fa96372e6e3c93631c8240e303",
+      "source_mtime_ns": 1757958403000000000
+    },
+    {
+      "path": "Top lid.ipt",
+      "bytes": 709120,
+      "sha256": "cf2b90ed4b760b51314f264c7775ff95fa3541feab392b332ce84eabd4c86209",
+      "source_mtime_ns": 1776920437000000000
+    },
+    {
+      "path": "Top lid.stp",
+      "bytes": 388118,
+      "sha256": "e9536e3543836769965d38d629929bdaa7ae689bbe4edd228960a394eaabbd66",
+      "source_mtime_ns": 1764649686000000000
+    },
+    {
+      "path": "V Wheel.ipt",
+      "bytes": 188416,
+      "sha256": "28dc5b9d89583b1f1c242a782b1250122bbd6aeffb08559bb96a92c01d15fde2",
+      "source_mtime_ns": 1755199221000000000
+    },
+    {
+      "path": "V Wheel_CPY.ipt",
+      "bytes": 273920,
+      "sha256": "4534ca0935202d9c73f63028ce7cd77d1fb3b5fe6d89d0bd18f5489b8a515af8",
+      "source_mtime_ns": 1793390169492000000
+    }
+  ],
+  "excluded": [
+    "6302 bearing/6302 bearing/OldVersions/6302 bearing_CPY.0001.ipt",
+    "Brazo/Brazo/OldVersions/Brazo.0019.ipt",
+    "Brazo/Brazo/OldVersions/Brazo_CPY.0002.ipt",
+    "Drawings/OldVersions/Cover-New.0001.ipt",
+    "Drawings/OldVersions/Shoulder.0013.dwg",
+    "Drawings/~Shoulder.dwg.3468.tmp",
+    "esp32-cam-case-model_files.zip",
+    "grbk/grbk/OldVersions/grbk.0010.ipt",
+    "grbk/grbk/OldVersions/grbk_CPY.0001.ipt",
+    "MG995/MG995/OldVersions/MG995_CPY.0003.ipt",
+    "OldVersions/2040 Aluminim profile.0008.ipt",
+    "OldVersions/Assembly1.0006.iam",
+    "OldVersions/Assembly1.0010.iam",
+    "OldVersions/Base-new.0034.ipt",
+    "OldVersions/Base.0001.ipt",
+    "OldVersions/bearing_6817.0002.ipt",
+    "OldVersions/bearing_6817_CPY.0001.ipt",
+    "OldVersions/Bottom Lid.0038.ipt",
+    "OldVersions/Brazo1.0057.ipt",
+    "OldVersions/Brazo1_CPY.0037.ipt",
+    "OldVersions/Brazo1_CPY_CPY.0001.ipt",
+    "OldVersions/Conjunto_movil_Z_analisis.0002.iam",
+    "OldVersions/Connector.0004.ipt",
+    "OldVersions/Cover Arm1.0026.ipt",
+    "OldVersions/Cover Arm1_CPY.0002.ipt",
+    "OldVersions/Cover-New.0003.ipt",
+    "OldVersions/CoverArm2.0019.ipt",
+    "OldVersions/CoverArm2_CPY.0001.ipt",
+    "OldVersions/Extremo Efector.0021.ipt",
+    "OldVersions/Extremo Efector_CPY.0001.ipt",
+    "OldVersions/GT2 16T Pulley_CPY.0002.ipt",
+    "OldVersions/Hombro.0004.ipt",
+    "OldVersions/Nut Lead Screw T8-Pitch2.0003.ipt",
+    "OldVersions/Nut Lead Screw T8-Pitch2_CPY.0001.ipt",
+    "OldVersions/Part14.0009.ipt",
+    "OldVersions/Part15.0009.ipt",
+    "OldVersions/Part16.0005.ipt",
+    "OldVersions/Part16_CPY.0002.ipt",
+    "OldVersions/Part19.0010.ipt",
+    "OldVersions/Planet 2 17t_CPY.0001.ipt",
+    "OldVersions/Planet 3 17t_CPY.0001.ipt",
+    "OldVersions/Planet 4 17t_CPY.0001.ipt",
+    "OldVersions/PLanetary Gearbox.0028.iam",
+    "OldVersions/PLanetary Gearbox_CPY.0008.iam",
+    "OldVersions/Plantet 1 17t_CPY.0001.ipt",
+    "OldVersions/Ring 45t.0004.ipt",
+    "OldVersions/Ring 45t_CPY.0001.ipt",
+    "OldVersions/scara analisis masa.0001.iam",
+    "OldVersions/Scara DM-HC.0160.iam",
+    "OldVersions/Shoulder.0064.ipt",
+    "OldVersions/Steel rod 12mm.0002.ipt",
+    "OldVersions/Stepper Motor Nema 17_.0003.ipt",
+    "OldVersions/Stepper Motor Nema 17__CPY.0001.ipt",
+    "OldVersions/Sun Gear.0004.ipt",
+    "OldVersions/Sun Gear_CPY.0002.ipt",
+    "OldVersions/T8x 500mmLeadScrew.0006.ipt",
+    "OldVersions/ToolHead.0004.ipt",
+    "OldVersions/Top lid.0012.ipt",
+    "OldVersions/V Wheel.0003.ipt",
+    "OldVersions/V Wheel_CPY.0001.ipt",
+    "scoped_dir18404_1717183432/Bambu_Studio_win-v02.03.01.51.exe"
+  ],
+  "native_open_validation": "Not performed; copied saved disk files without controlling Inventor.",
+  "project_ipj_present": false,
+  "known_issues": [
+    "Unresolved screw/ContentCenter references were present.",
+    "Some copied parts previously showed LocalDocs save errors.",
+    "Match native saved material values against the included final reports before editing."
+  ]
+}

@@ -1,0 +1,9 @@
+﻿Abrir inventor_v1/Conjunto_movil_Z_analisis.iam en Inventor2027.
+Se copian archivos GUARDADOS en disco; no se controla la aplicacion ni se garantiza
+que todos los ultimos cambios de la sesion estuvieran guardados. Comparar con
+los informes finales: motor287g, servo38g y conjunto movil2.374kg.
+Rutas relativas preservadas. No se recibio archivo .ipj en el proyecto original.
+Puede haber referencias ContentCenter/tornillos sin resolver. Esto no se arreglo
+inventando un proyecto. Si es necesario, el autor puede generarPack and Go con
+referencias resueltas. No sobrescribir el CAD fuente del otro companero.
+Ver INVENTARIO_CAD_GUARDADO.json y ESTADO_COMPLETO_SCARA.txt.

@@ -1,0 +1,29 @@
+Categoria,Item,Modelo_o_Especificacion,Cantidad,Unidad,Estado_Verificacion,Notas_Tecnicas
+Controlador,Microcontrolador principal,Arduino Mega 2560,1,u,VALIDADO_FISICAMENTE,Puerto USB Serial 115200 baudios; firmware SR-Code-V6.5
+Controlador,Shield CNC / Impresora 3D,RAMPS 1.5,1,u,VALIDADO_FISICAMENTE,1 jumper instalado por driver (MS1/MS2/MS3 sin inspeccion fisica directa)
+Drivers,Driver motor paso a paso,A4988 (resistencias sense R100),3,u,VALIDADO_FISICAMENTE,Lazo abierto; ejes X (S) Y (E) Z (Z); Vref real pendiente de medicion
+Alimentacion,Fuente de poder conmutada,12 V DC / 300 W,1,u,VALIDADO_FISICAMENTE,Alimentacion principal de RAMPS 1.5 y motores
+Alimentacion,Entrada AC con fusible e interruptor,IEC C14 con switch (AC-08 / AC-14-F18),1,u,VALIDADO_FISICAMENTE,Presente en CAD STEP y chasis base
+Actuadores,Motor paso a paso NEMA 17,StepperOnline NEMA 17 (etiqueta observada 17HS15-1504S-X1: 1.8 deg 1.5 A 0.45 N.m),3,u,VALIDADO_FISICAMENTE,287 g medidos en balanza (1 unidad); 2 moviles (S y E) + 1 fijo en base (Z)
+Actuadores,Servomotor RC muneca y pinza,Tipo MG996R / MG995 (masa medida 38 g c/u),2,u,VALIDADO_FISICAMENTE,Muneca W en pin D4 (0-180 deg) y Garra C en pin D5 (20-120 deg = 0-100%)
+Sensores,Final de carrera mecanico,Tipo MakerBot Endstop con palanca (INPUT_PULLUP activo LOW),3,u,VALIDADO_FISICAMENTE,Pines D3 (S=+90 deg) D14 (E=-180 deg) D18 (Z=0 mm abajo)
+Estructura,Perfil aluminio estructural,Perfil 20x40 mm T-slot / V-slot (500-750 mm),2,u,VALIDADO_FISICAMENTE,Columna vertical fija del eje Z
+Estructura,Ruedas V-slot carro Z,Ruedas POM/nylon con rodamientos integrados,10,u,VALIDADO_FISICAMENTE,10 instancias en STEP (8-10 ruedas en carro Z movil)
+Estructura,Eje / barra guia acero,Barra de acero 12 mm (Steel rod 12mm_MIR),1,u,CAD_Y_FISICO,Presente en ensamblaje STEP del eje vertical
+Transmision_Z,Husillo trapezoidal Z,T8 x 500 mm (avance confirmado por usuario: 1 mm/vuelta; acople directo),1,u,VALIDADO_FISICAMENTE,Verificar fisicamente paso/avance vs constante Z_StepPerMM=200 en firmware
+Transmision_Z,Tuerca de bronce husillo Z,Tuerca bronce T8,1,u,VALIDADO_FISICAMENTE,Masa estimada Inventor 13.57 g (densidad 8.8 g/cm3)
+Transmision_Z,Acople motor-husillo Z,Acople flexible impreso 3D / acople directo 5mm-8mm,1,u,VALIDADO_FISICAMENTE,Relacion 1:1 directa motor Z a husillo
+Transmision_SE,Correa dentada GT2 cerrada 400 mm,GT2 ancho 6 mm cerrada 400 mm,2,u,VALIDADO_FISICAMENTE,Etapa de correa hombro/codo (relacion nominal 7:1)
+Transmision_SE,Correa dentada GT2 cerrada 340 mm,GT2 ancho 6 mm cerrada 340 mm,2,u,BOM_ORIGINAL,Incluida en lista original de correas GT2
+Transmision_SE,Polea dentada GT2 16T,Polea aluminio GT2 16 dientes eje 5 mm,2,u,VALIDADO_FISICAMENTE,Masa estimada 3.32 g c/u en Inventor
+Transmision_SE,Polea lisa tensora (idler),Polea sin dientes eje 5 mm ancho 6 mm,4,u,BOM_ORIGINAL,Guiado y tensado de correas GT2
+Rodamientos,Rodamiento 6809-2RS,NSK 6809-2RS (45x58x7 mm),2,u,VALIDADO_FISICAMENTE,Soporte rotacional en articulaciones hombro/codo
+Rodamientos,Rodamiento 6302-2RS,Koyo 6302-2RSC3 (15x42x13 mm acero),1,u,VALIDADO_FISICAMENTE,1 instancia en STEP (2 en BOM original); ~82.82 g estimado
+Rodamientos,Rodamiento 6002,6002 (15x32x9 mm),1,u,CAD_STEP,1 instancia en STEP
+Rodamientos,Rodamiento 6817 (IMPRESO 3D),85x110x13 mm fabricado en impresion 3D (PLA),2,u,VALIDADO_FISICAMENTE,Sustituye rodamiento comercial 6817 por disponibilidad; ~36.93 g c/u equivalente
+Piezas_3D,Estructura principal movil (hombro y brazos),PLA-CF (hombro Shoulder + Brazo 1 + Brazo 2 + tapas),6,u,VALIDADO_FISICAMENTE,Impresas en volumen 240x240x360 mm; peso movil total validado en balanza = 2374 g
+Piezas_3D,Base columna y efector/pinza,PLA basico (Base-new + Bottom Lid + Top Lid + Extremo Efector + grbk),5,u,VALIDADO_FISICAMENTE,Pinza de cremallera/engranajes paralelos (180 g con soporte y 2 servos)
+Piezas_3D,Reductores planetarios 3D (x2 etapas),2x (Ring 45T + Sun 11T + 4x Planet 17T + Carrier + Part16),16,piezas,VALIDADO_FISICAMENTE,Relacion planetaria exacta 1 + 45/11 = 5.0909:1; total con correa 7:1 = 35.636:1 (~35.637:1)
+Fijaciones,Insertos roscados de laton,Kit 330 tuercas moleteadas de laton termofijables (M2-M5),1,kit,VALIDADO_FISICAMENTE,Insertados con cautin en piezas impresas PLA/PLA-CF
+Fijaciones,Golillas de ajuste (shims),Kit golillas 0.1 mm,1,kit,BOM_ORIGINAL,Ajuste de holguras axiales en articulaciones
+Fijaciones,Tornilleria metrica general,DIN 7985 (H) M2 a M5 (171 instancias en STEP; detalle en BOM_SCARA_V1_Tornilleria_STEP.csv),171,u_CAD,SOLO_CAD,Ver tabla detallada de 20 medidas en BOM_SCARA_V1_Tornilleria_STEP.csv
