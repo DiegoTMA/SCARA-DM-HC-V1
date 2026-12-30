@@ -1,0 +1,8 @@
+{
+  "total_steps": 200003584,
+  "wall_s": 4261.3,
+  "avg_steps_per_s": 46935.2,
+  "best_success_rate_tol": 1.0,
+  "best_distance_mm": 1.2375746965408325,
+  "tol_mm": 3.0
+}

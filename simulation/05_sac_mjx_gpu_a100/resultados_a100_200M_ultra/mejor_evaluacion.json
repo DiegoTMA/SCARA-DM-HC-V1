@@ -1,0 +1,17 @@
+{
+  "steps": 138002432,
+  "wall_s": 2982.0,
+  "steps_per_s": 46277.8,
+  "eval_episodes": 512,
+  "tol_mm": 3.0,
+  "success_rate": 1.0,
+  "success_rate_5mm": 1.0,
+  "mean_final_distance_mm": 1.2375746965408325,
+  "p95_distance_mm": 2.445457935333252,
+  "mean_steps": 92.654296875,
+  "mean_return": 140.46661376953125,
+  "collisions": 0,
+  "reached_tol_no_success": 0,
+  "lr": 7.35466746846214e-05,
+  "alpha": 0.015385529026389122
+}

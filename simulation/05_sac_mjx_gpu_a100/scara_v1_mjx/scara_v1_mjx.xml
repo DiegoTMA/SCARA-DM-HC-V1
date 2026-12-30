@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="SCARA_v1_MJX_GPU">
+  <compiler angle="radian" inertiafromgeom="false" fusestatic="false" />
+  <option gravity="0 0 -9.81" timestep="0.002" integrator="Euler" solver="Newton" iterations="2" ls_iterations="4">
+    </option>
+  <statistic center="-0.11 0.049 0.28" extent="0.82" />
+  <worldbody>
+    <geom name="col_suelo" type="plane" pos="0 0 -0.020" size="1 1 0.01" rgba="0.3 0.3 0.3 0.35" contype="1" conaffinity="1" group="3" />
+    <geom name="col_pilar" type="capsule" size="0.052" rgba="0.85 0.15 0.15 0.45" contype="1" conaffinity="1" group="3" fromto="0.000 0.0492 0.000 0.000 0.0492 0.500" />
+    <body name="carro_z" pos="-0.00192500000000264 0.0491500000000001 0.296100000000009">
+      <joint name="joint_z" type="slide" axis="0 0 1" limited="true" range="0 0.17699999999999999" damping="5" armature=".1" />
+      <site name="eje_joint_z" type="capsule" fromto="0 0 -.055 0 0 .055" size=".0025" rgba="0.65 0.25 0.85 1" group="5" />
+      <site name="centro_joint_z" type="sphere" pos="0 0 0" size=".006" rgba="1 1 0 1" group="5" />
+      <body name="brazo_1" pos="-0.0862750000000032 2.98372437868011e-16 -0.0415978079561579" quat="0.99958014528462025 0 0 -0.028974698493298406">
+        <joint name="joint_1" type="hinge" axis="0 0 -1" limited="true" range="-1.5707963267948966 1.5707963267948966" damping=".05" armature=".005" />
+        <site name="eje_joint_1" type="capsule" fromto="0 0 -.055 0 0 .055" size=".0025" rgba="1 0.48 0.06 1" group="5" />
+        <site name="centro_joint_1" type="sphere" pos="0 0 0" size=".006" rgba="1 1 0 1" group="5" />
+        <body name="brazo_2" pos="-0.179697768065006 -0.010426511998623 0.00500000005000195" quat="0.99973150114301523 0 0 0.023171655580329579">
+          <joint name="joint_2" type="hinge" axis="0 0 1" limited="true" range="-3.1415926535897931 3.1415926535897931" damping=".03" armature=".002" />
+          <site name="eje_joint_2" type="capsule" fromto="0 0 -.055 0 0 .055" size=".0025" rgba="0.08 0.45 1 1" group="5" />
+          <site name="centro_joint_2" type="sphere" pos="0 0 0" size=".006" rgba="1 1 0 1" group="5" />
+          <body name="muneca" pos="-0.179987868744577 -0.0020897618974067 -0.0627499999999982">
+            <site name="eje_joint_muneca" type="capsule" fromto="0 0 -.055 0 0 .055" size=".0025" rgba="0.15 0.8 0.3 1" group="5" />
+            <site name="centro_joint_muneca" type="sphere" pos="0 0 0" size=".006" rgba="1 1 0 1" group="5" />
+            <site name="tcp_propuesto" type="sphere" pos="-0.0122717669045396 0.00238104221730551 -0.142696274664795" size=".004" rgba="1 .05 .65 1" group="4" />
+            <site name="proyeccion_eje_muneca_tcp" type="sphere" pos="0 0 -0.142696274664795" size=".002" rgba="1 1 1 1" group="4" />
+            <site name="radio_eje_tcp" type="capsule" fromto="0 0 -0.142696274664795 -0.0122717669045396 0.00238104221730551 -0.142696274664795" size=".0008" rgba="1 1 1 1" group="4" />
+            <geom name="col_muneca" type="capsule" fromto="0 0 -0.010 0 0 -0.140" size="0.016" rgba="0.1 0.8 0.3 0.45" contype="1" conaffinity="1" group="3" />
+          </body>
+          <inertial pos="-0.096828135946053107 -0.0010550777662460056 -0.054263201775734099" mass="0.50800000000000001" fullinertia="0.0010805725130264526 0.0046010906886508867 0.004319179659490976 -4.7403681973060062e-05 -0.0010123744154000107 -6.7307477037722185e-06" />
+          <site name="com_brazo_2" pos="-0.096828135946053107 -0.0010550777662460056 -0.054263201775734099" type="sphere" size=".004" rgba="1 0 0 1" group="5" />
+          <geom name="col_brazo_2" type="capsule" fromto="-0.025 0 -0.025 -0.175 0 -0.025" size="0.020" rgba="0.1 0.5 0.9 0.45" contype="1" conaffinity="1" group="3" />
+        </body>
+        <inertial pos="-0.11112345017920562 -0.0063261462365595406 0.011718394336077187" mass="0.88400000000000001" fullinertia="0.00090055949678599439 0.0042824528329454929 0.0045089125522871547 -0.00017873478297734 -9.9623966136562047e-05 -6.4494492742870004e-06" />
+        <site name="com_brazo_1" pos="-0.11112345017920562 -0.0063261462365595406 0.011718394336077187" type="sphere" size=".004" rgba="1 0 0 1" group="5" />
+      </body>
+      <inertial pos="-0.017710393106251488 7.4280306556338827e-05 -0.044452072103191298" mass="0.98199999999999998" fullinertia="0.00089743304561095273 0.0038627359116179777 0.0039243666126952204 2.6876091090742211e-06 -0.00019749816427544343 1.5652270798676871e-06" />
+      <site name="com_carro_z" pos="-0.017710393106251488 7.4280306556338827e-05 -0.044452072103191298" type="sphere" size=".004" rgba="1 0 0 1" group="5" />
+    </body>
+    <body name="objetivo_trayectoria" mocap="true" pos="0 0 .1">
+      <site name="objetivo_tcp_cian" type="sphere" size=".008" rgba="0 1 1 .5" group="4" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="hombro_objetivo_rad" joint="joint_1" kp="8.0" kv="1.6" ctrllimited="true" ctrlrange="-1.5707963267948966 1.5707963267948966" forcelimited="true" forcerange="-1.5 1.5" />
+    <position name="codo_objetivo_rad" joint="joint_2" kp="4.0" kv="0.6" ctrllimited="true" ctrlrange="-3.1415926535897931 3.1415926535897931" forcelimited="true" forcerange="-.8 .8" />
+    <general name="z_objetivo_m" joint="joint_z" gaintype="fixed" gainprm="800" biastype="affine" biasprm="23.288940000000004 -800 -90" ctrllimited="true" ctrlrange="0 .177" forcelimited="true" forcerange="-80 80" />
+  </actuator>
+  <contact>
+    <exclude body1="brazo_2" body2="muneca" />
+  </contact>
+</mujoco>

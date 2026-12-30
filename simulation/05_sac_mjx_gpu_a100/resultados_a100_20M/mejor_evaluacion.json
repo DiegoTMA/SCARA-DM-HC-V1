@@ -1,0 +1,13 @@
+{
+  "steps": 11001856,
+  "wall_s": 304.7,
+  "steps_per_s": 36111.0,
+  "eval_episodes": 256,
+  "success_rate": 0.9453125,
+  "mean_final_distance_mm": 7.4613823890686035,
+  "mean_steps": 121.46484375,
+  "mean_return": 159.15460205078125,
+  "collisions": 1,
+  "reached_5mm_no_success": 0,
+  "alpha": 0.04459908977150917
+}

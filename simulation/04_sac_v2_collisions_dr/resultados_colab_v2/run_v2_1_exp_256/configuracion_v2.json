@@ -1,0 +1,74 @@
+{
+  "algorithm": "SAC_V2",
+  "device": "cuda",
+  "n_envs": 8,
+  "net_arch": [
+    256,
+    256
+  ],
+  "batch_size": 256,
+  "gradient_steps": 1,
+  "total_steps": 1500000,
+  "environment": {
+    "version": "SAC_V2_1_exp_dual_no_suicide_no_hacking",
+    "reward_formula": "0.7*exp(-5*d) + 0.3*exp(-40*d) - 0.1*smooth + 100.0*success - 25.0*(violation|collision)",
+    "config": {
+      "control_substeps": 20,
+      "max_steps": 400,
+      "tolerance_m": 0.005,
+      "hold_seconds": 0.2,
+      "max_success_tcp_speed_m_s": 0.02,
+      "command_low": [
+        -90.0,
+        -170.0,
+        0.0
+      ],
+      "command_high": [
+        90.0,
+        170.0,
+        0.177
+      ],
+      "action_rate": [
+        100.0,
+        100.0,
+        0.02
+      ],
+      "action_accel": [
+        100.0,
+        100.0,
+        0.015
+      ],
+      "goal_low": [
+        -90.0,
+        -165.0,
+        0.01
+      ],
+      "goal_high": [
+        90.0,
+        165.0,
+        0.17
+      ],
+      "start_low": [
+        -90.0,
+        -165.0,
+        0.01
+      ],
+      "start_high": [
+        90.0,
+        165.0,
+        0.17
+      ],
+      "smoothness_weight": 0.1,
+      "success_bonus": 100.0,
+      "violation_penalty": 25.0,
+      "domain_randomization": false,
+      "payload_max_kg": 0.5,
+      "damping_rand_pct": 0.2,
+      "z_bias_rand_pct": 0.05
+    },
+    "source_hashes": {
+      "scara_env_v2.py": "d41ef54c1ae12929e5b120822de15239e6d84fe1270b53299631dd98f4ebe509",
+      "scara_sac_v2.xml": "dd5c487ca0f07caf4cb68f777be0fac92ad601833b405fa630bf2d5f41d50f12"
+    }
+  }
+}
