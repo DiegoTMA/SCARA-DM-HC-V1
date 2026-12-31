@@ -1,202 +1,251 @@
-# SCARA DM-HC V1 — Manipulador Robótico Open-Source (CAD, Firmware, Web 3D, MuJoCo, Deep RL SAC/MJX & ROS 2)
+# SCARA DM-HC V1 — Brazo Robótico Open-Source
 
-[![Hardware](https://img.shields.io/badge/Hardware-Arduino%20Mega%202560%20%2B%20RAMPS%201.5-00979D)]()
-[![Firmware](https://img.shields.io/badge/Firmware-SR--Code--V6.5-blue)]()
-[![Simulation](https://img.shields.io/badge/Simulaci%C3%B3n-MuJoCo%203.16%20%2B%20MJX%20(JAX)-orange)]()
-[![RL](https://img.shields.io/badge/Deep%20RL-SAC%20%7C%20DR%20%7C%20RMA%20Stack--4%20(200M)-brightgreen)]()
-[![ROS2](https://img.shields.io/badge/ROS%202-Humble%20%2B%20RViz2-22314E)]()
+![Hardware](https://img.shields.io/badge/Hardware-Arduino%20Mega%202560%20%2B%20RAMPS%201.5-00979D)
+![Firmware](https://img.shields.io/badge/Firmware-SR--Code--V6.5-blue)
+![Simulación](https://img.shields.io/badge/Simulaci%C3%B3n-MuJoCo%203.16%20%2B%20MJX-orange)
+![Deep RL](https://img.shields.io/badge/IA-SAC%20%7C%20DR%20%7C%20RMA%20Stack--4%20(200M)-brightgreen)
+![ROS 2](https://img.shields.io/badge/ROS%202-Humble%20%2B%20RViz2-22314E)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY--SA%204.0-lightgrey)](LICENSE)
 
-> **Aviso explícito de alcance y propiedad intelectual:** Este repositorio documenta y publica **exclusivamente el proyecto SCARA DM-HC V1** (arquitectura **PRRR** con eje Z en la base, electrónica abierta Arduino Mega + RAMPS 1.5, reductores planetarios impresos en 3D + correas GT2, firmware `SR-Code-V6.5`, interfaz Web Three.js y toda la evolución de control inteligente en MuJoCo, Deep RL SAC/MJX GPU y ROS 2 Humble). La generación posterior **SCARA DM-HC V2 / Mk2** queda **estrictamente excluida** de este repositorio al permanecer bajo los derechos institucionales de la Universidad de INACAP.
+**Brazo robótico SCARA de escritorio open-source (versión V1)** impreso en 3D con electrónica abierta (**Arduino Mega + RAMPS 1.5**), control interactivo desde el navegador web (`Three.js`), gemelo físico en **MuJoCo**, control por **Inteligencia Artificial (Deep RL)** y operación en vivo con **ROS 2 Humble**.
 
 ---
 
 <p align="center">
-  <img src="media/fotos_v1/01_v1_ensamble_completo.jpg" alt="SCARA DM-HC V1 ensamblado completo" width="38%" />
-  <img src="media/fotos_v1/02_v1_ros2_rviz_envivo_dic18.jpg" alt="SCARA DM-HC V1 operando en vivo junto a ROS 2 Humble y RViz2" width="58%" />
+  <img src="media/fotos_v1/02_v1_ros2_rviz_envivo_dic18.jpg" alt="SCARA DM-HC V1 operando en vivo junto a ROS 2 Humble y RViz2" width="52%" />
+  <img src="media/gifs/v1_sac_ros2_hardware_envivo.gif" alt="Demo en vivo en hardware físico SCARA DM-HC V1 con IA y ROS 2" width="44%" />
 </p>
-
 <p align="center">
-  <img src="media/gifs/v1_sac_ros2_hardware_envivo.gif" alt="Demo en vivo en hardware físico SCARA DM-HC V1 + SAC + ROS 2" width="48%" />
-  <img src="media/gifs/a100_05_11_fantasmas_0M_a_200M.gif" alt="Evolución de 11 checkpoints (0M a 200M pasos) SAC RMA Stack-4 en GPU A100" width="48%" />
-</p>
-
-<p align="center">
-  <img src="media/gifs/a100_02_trayectoria_circular_rma.gif" alt="Seguimiento de trayectoria circular en MuJoCo 3D con política A100 RMA Stack-4" width="48%" />
-  <img src="media/gifs/a100_03_comparativa_pd_vs_pdsac.gif" alt="Comparativa en vivo Solo PD vs PD + SAC (A100)" width="48%" />
+  <em>Izquierda: prototipo físico SCARA DM-HC V1 conectado por USB junto a su gemelo 3D en RViz2. Derecha: operación real en vivo guiada por nuestra primera política de IA (4M pasos) vía ROS 2.</em>
 </p>
 
 ---
 
-## 1. Resumen del Proyecto
+## 1. ¿Qué es SCARA DM-HC V1?
 
-**SCARA DM-HC V1** es un brazo robótico SCARA de escritorio de **4 grados de libertad (PRRR: Z prismático en la base + Hombro `S` + Codo `E` + Muñeca `W`) más pinza paralela (`C`)**, fabricado principalmente en **impresión 3D (PLA-CF y PLA)** sobre columna de perfiles de aluminio `20×40 mm` y husillo trapezoidal `T8`.
+**SCARA DM-HC V1** es un **brazo robótico de escritorio fabricado en impresión 3D** diseñado para tomar, trasladar y apilar objetos livianos sobre una mesa. A diferencia de otros brazos, todo el conjunto sube y baja por una columna vertical trasera (**eje Z en la base**) y luego gira en horizontal mediante un hombro, un codo, una muñeca giratoria y una pinza paralela (arquitectura **PRRR**).
 
-A lo largo de **16 meses de iteraciones** (agosto 2025 – diciembre 2026), el prototipo evolucionó desde un controlador modular en Arduino con gemelo web Three.js (`SR-Code-V6.5`) hasta un sistema completo de **control por Aprendizaje por Refuerzo Profundo (Soft Actor-Critic — SAC)** entrenado en **MuJoCo 3.16** y **MuJoCo MJX + JAX (200 millones de pasos en GPU NVIDIA A100-80GB)**, logrando **100,0 % de éxito a ≤ 3 mm (`1,24 mm` error medio)** en planta nominal, **99,80 % de éxito bajo Domain Randomization extremo con Rapid Motor Adaptation (`RMA Stack-4`)**, y **despliegue en vivo sobre el robot físico real** mediante **ROS 2 Humble + RViz2 + puente TCP↔Serial `COM5`**.
+**¿Qué demuestra este proyecto?** Que un robot económico hecho en casa (plástico PLA/PLA-CF, perfiles de aluminio `20×40` y electrónica clásica de impresora 3D) puede evolucionar desde un control directo en el navegador hasta técnicas avanzadas de **Inteligencia Artificial**:
+
+- **En el robot físico real (`✅ [VALIDADO FÍSICAMENTE]`):** opera en vivo desde Chrome/Edge sin instalar programas (`SR-Code-V6.5` + Web 3D) y también controlado por nuestra primera política de IA (`4 millones` de pasos en CPU) mediante **ROS 2 Humble + USB `COM5`** en lazo abierto.
+- **En simulador físico (`💻 [SIMULADO]`):** nuestras políticas más avanzadas entrenadas en GPU (**MuJoCo MJX, `200 millones` de pasos**) alcanzan **`1,24–1,81 mm`** de error medio, evitan chocar con la columna y se adaptan automáticamente a cargas desconocidas de hasta **`1,2 kg`** sin sensores extra (**`RMA Stack-4`**).
+
+### De un vistazo
+- **Alcance y altura:** `360–375 mm` de radio horizontal · `177 mm` de elevación vertical (`Z`).
+- **Peso real medido:** **`2,374 kg`** de masa móvil sobre el tornillo Z (`✅ [VALIDADO FÍSICAMENTE]`).
+- **Transmisión en hombro y codo:** reducción **`35,637 : 1`** (correa GT2 `7:1` + planetario impreso 3D `5,09:1`, eficiencia estimada **`70–78 %`**, `📐 [SOLO CAD / CALCULADO]`).
+- **Fuerza sobrada:** hasta **`12,5 N·m`** de retención y **`2,04 N·m`** a máxima velocidad (`>3×` la demanda real con `800 g`).
 
 ---
 
-## 2. Especificaciones Técnicas Verificadas (`SCARA DM-HC V1`)
+## 2. Cómo está Construido (Vistas Explotadas 3D)
 
-> Siguiendo estricto rigor epistémico, cada cifra distingue explícitamente si fue **`[VALIDADO FÍSICAMENTE]`**, **`[SIMULADO]`**, **`[SOLO CAD / CALCULADO]`** o si permanece **`[PENDIENTE]`**.
+Las tres vistas explotadas siguientes se generaron directamente desde el ensamblaje CAD 3D real ([`cad/step/Scara_DM-HC_V1.step`](cad/step/Scara_DM-HC_V1.step)) para mostrar cada subconjunto, rodamiento, correa y engranaje con total claridad:
 
-| Parámetro | Valor | Estado Epistémico |
+![Vista explotada general del ensamble completo SCARA DM-HC V1](media/vistas_explotadas/01_v1_explosion_general_completa.png)
+
+<p align="center">
+  <img src="media/vistas_explotadas/02_v1_explosion_reductor_planetario_y_poleas.png" alt="Vista explotada de la transmisión hombro/codo 35,637:1 (poleas GT2 y planetario 3D)" width="49%" />
+  <img src="media/vistas_explotadas/03_v1_explosion_eje_z_y_efector_pinza.png" alt="Vista explotada de columna eje Z y efector final con pinza paralela" width="49%" />
+</p>
+<p align="center">
+  <em>Izquierda: detalle paso a paso de la transmisión 35,637:1 (correa GT2 400/340 mm + planetario 3D). Derecha: columna vertical Z sobre perfiles 2040/husillo T8 y ensamble de muñeca + pinza paralela.</em>
+</p>
+
+> ¿Quieres armarlo paso a paso o entender cuánto torque ejerce cada etapa? Revisa el **[Manual Completo](docs/MANUAL_COMPLETO_SCARA_V1.md)** y el **[Análisis Mecánico de Torque, Eficiencia y Poleas](docs/ANALISIS_MECANICO_TORQUE_EFICIENCIA_POLEAS_V1.md)**.
+
+---
+
+## 3. Control Inteligente en Acción (MuJoCo + Deep RL)
+
+Para probar el control sin arriesgar el hardware físico, entrenamos redes neuronales que aprenden por prueba y error (**SAC**) en el simulador físico **MuJoCo**. Mientras un controlador clásico (`Solo PD`) pierde precisión cuando cambia el peso o la fricción, nuestra política **`RMA Stack-4`** usa una memoria corta de los últimos `4` instantes para "sentir" cómo responde el brazo y corregir el error al vuelo (`💻 [SIMULADO]`):
+
+<p align="center">
+  <img src="media/gifs/a100_03_comparativa_pd_vs_pdsac.gif" alt="Comparativa en vivo Solo PD clásico vs PD + IA SAC (A100)" width="48%" />
+  <img src="media/gifs/a100_02_trayectoria_circular_rma.gif" alt="Seguimiento de trayectoria circular en MuJoCo 3D con política RMA Stack-4" width="48%" />
+</p>
+<p align="center">
+  <em>Izquierda: controlador clásico (PD) frente a PD + IA (SAC) llegando al mismo objetivo. Derecha: seguimiento continuo de una trayectoria circular en 3D (`[SIMULADO]`).</em>
+</p>
+
+---
+
+## 4. Inicio Rápido (Pruébalo en 1 Minuto)
+
+### 4.1 Demo Interactiva 3D en tu PC (Sin tarjeta gráfica ni PyTorch)
+Requisitos: Python o [`uv`](https://docs.astral.sh/uv/). Corre en **NumPy puro** con las 3 políticas A100 ya incluidas:
+```powershell
+cd simulation/05_sac_mjx_gpu_a100/demos
+uv run --with mujoco --with gymnasium --with numpy python demo_interactiva_punto_seleccionable.py
+```
+*(En Windows también puedes hacer doble clic en `lanzar_demo_scara_v1.bat`. Haz clic en cualquier punto del plano, agrega hasta `1,2 kg` de peso virtual en vivo y compara la IA frente al controlador clásico.)*
+
+### 4.2 Controlar el Robot Real por USB desde el Navegador (`SR-Code-V6.5`)
+1. Abre `firmware/SR-Code-V6.5/arduino/IDE-V6.5/IDE-V6.5.ino` en **Arduino IDE**, instala la librería **`AccelStepper`** y cárgalo en un **Arduino Mega 2560**.
+2. Abre `firmware/SR-Code-V6.5/web_threejs/Scara Web V6.5.html` en **Chrome o Edge**, haz clic en **`CONNECT USB`** (`115.200 baud`) y presiona **`HOME` (`G`)** antes de moverlo *(o pulsa **`DEBUG`** para probarlo sin robot conectado)*.
+
+### 4.3 Operación en Vivo con ROS 2 Humble + Puente `COM5`
+```powershell
+# Puente Windows TCP <-> USB Serial (envía parada de emergencia 'D' al cerrar)
+python simulation/03_sac_cpu_limites_v65/scara_sac_limites_v65/puente_serial_windows.py --puerto COM5 --baud 115200
+```
+Sigue el paso a paso completo (WSL2, RViz2 y Homing obligatorio) en [`docs/ARQUITECTURA_ROS2_Y_HARDWARE.md`](docs/ARQUITECTURA_ROS2_Y_HARDWARE.md).
+
+---
+
+## 5. Mapa de Documentación (Guía según lo que Busques)
+
+| Quiero... | Documento | Qué encontrarás |
 |---|---|---|
-| **Topología cinemática** | **PRRR + pinza** (eje `Z` en la base levanta carro + brazos + efector) | `[VALIDADO FÍSICAMENTE]` |
-| **Longitudes entre ejes (`L1 / L2`)** | `L1 = 180,0 mm` (hombro→codo), `L2_arm = 180,0 mm` (codo→muñeca), offset TCP nominal `~12,5–15,0 mm` (`L2_ef = 195 mm`, alcance máx. `360–375 mm`) | `[VALIDADO FÍSICAMENTE]` / `[SOLO CAD]` |
-| **Carrera eje vertical `Z`** | **`177 mm`** físicos reportados (`0..180 mm` en firmware `RobotConfig.h`) | `[VALIDADO FÍSICAMENTE]` |
-| **Rangos articulares declarados (firmware)** | Hombro `S`: `[-90°, +90°]` · Codo `E`: `[-180°, +180°]` (`±170°` seguro RL) · Muñeca `W`: `[0°, 180°]` · Pinza `C`: `0–100 %` (`20°–120°` servo) | `[VALIDADO FÍSICAMENTE]` *(límites de software, no tope metrológico)* |
-| **Masa móvil total sobre eje Z** | **`2.374 g` (`2,374 kg`)** medidos en balanza (Pinza `180 g` + Brazo 2 `328 g` + Brazo 1 + planetario codo `884 g` + Carro Z + planetario hombro `982 g`; excluye base fija, motor Z y husillo) | `[VALIDADO FÍSICAMENTE]` |
-| **Carga útil observada (sin anclar)** | `~500 g` cerca del límite de vuelco de base sin anclar (`0,80 kg` objetivo nominal; `0–1,20 kg` probado en DR/RMA simulado) | `[VALIDADO FÍSICAMENTE]` *(observación estática; vuelco no modelado)* |
-| **Reducción Hombro (`S`) y Codo (`E`)** | **`35,637 : 1`** efectiva en firmware = correa GT2 **`7,0 : 1`** × planetario 3D **`56/11 = 5,0909 : 1`** (`Ring 45T`, `4× Planet 17T`, `Sun 11T`) | `[SOLO CAD / CALCULADO]` *(relación efectiva no medida metrológicamente)* |
-| **Transmisión eje `Z`** | Husillo `T8` acople directo `1:1` (avance declarado `1 mm/vuelta`; ver discrepancia `200` vs `400 pasos/mm` en [Límites](docs/LIMITES_Y_VALIDACION_EPISTEMICA_V1.md)) | `[PENDIENTE VERIFICACIÓN]` |
-| **Actuadores** | `3×` NEMA 17 StepperOnline (etiqueta observada `17HS15-1504S-X1`: `0,45 N·m`, `1,5 A/fase`, `1,8°/paso`, `287 g` medidos) + `2×` servos RC (`38 g` medidos c/u) | `[VALIDADO FÍSICAMENTE]` |
-| **Electrónica y Bus** | Arduino Mega 2560 + shield **RAMPS 1.5** + `3×` drivers **A4988** (`R100`, lazo abierto) + `3×` endstops mecánicos + fuente `12 V / 300 W` + USB `115.200 baud` | `[VALIDADO FÍSICAMENTE]` |
-| **Velocidades / Aceleraciones por defecto (`SR-Code-V6.5`)** | `S/E`: `4.000 pasos/s` (`101,0 °/s`) y `4.000 pasos/s²` (`101,0 °/s²`) · `Z`: `4.000 pasos/s` (`20,0 mm/s`) y `3.000 pasos/s²` (`15,0 mm/s²`) | `[VALIDADO FÍSICAMENTE]` *(configuración firmware; sin curva par-velocidad medida)* |
-| **Tornillería modelada en CAD STEP** | **`171` tornillos `DIN 7985 (H)`** en **`20` medidas** (`M2×5` a `M5×8`) + insertos termofijables de latón (`kit 330 u.`) + golillas `0,1 mm` | `[SOLO CAD / CALCULADO]` |
-| **Mejor desempeño RL (`MJX GPU A100`)** | **Nominal Ultra (200M):** `100,0 %` éxito `@ 3 mm`, **`1,24 mm`** media (`p95 = 2,45 mm`), `0` colisiones.<br>**RMA Stack-4 (200M, DR hasta `1,2 kg`):** **`99,80 %`** éxito `@ 3 mm`, **`1,81 mm`** media, `0` colisiones. | `[SIMULADO]` *(MuJoCo MJX + CPU 3D verificado; precisión física en banco pendiente)* |
-| **Operación en vivo (`V1 + SAC 4M + ROS 2`)** | Validada en vivo sobre robot físico vía `COM5` (3, 17 y 18 dic 2026) con `arrival_latch`, `invert_e=True`, escudo anticolisión pilar y `STEADY_TIME` (`25 Hz` estables, `0` congelamientos) | `[VALIDADO FÍSICAMENTE]` *(lazo abierto hardware guiado por gemelo MuJoCo)* |
+| **Armar, cablear y operar el robot** | [`docs/MANUAL_COMPLETO_SCARA_V1.md`](docs/MANUAL_COMPLETO_SCARA_V1.md) | Impresión 3D, armado paso a paso con vistas explotadas, conexiones RAMPS 1.5, comandos `SR-Code-V6.5`, Web 3D y fallas comunes. |
+| **Comprar piezas y tornillería** | [`docs/BOM_Y_TORNILLERIA_V1.md`](docs/BOM_Y_TORNILLERIA_V1.md) | Lista de materiales real, guía práctica de compra de tornillos (`M3/M4` + insertos de latón), desglose CAD de `171` tornillos y costos. |
+| **Entender torque, poleas, eficiencia y vuelco** | [`docs/ANALISIS_MECANICO_TORQUE_EFICIENCIA_POLEAS_V1.md`](docs/ANALISIS_MECANICO_TORQUE_EFICIENCIA_POLEAS_V1.md) | Respuestas claras sin fórmulas arriba + **Anexo de Ingeniería** con cálculos B-Rep exactos (`400/340 mm`, `70–78 %`, eje Z y vuelco). |
+| **Conectar ROS 2 Humble al brazo real** | [`docs/ARQUITECTURA_ROS2_Y_HARDWARE.md`](docs/ARQUITECTURA_ROS2_Y_HARDWARE.md) | Tópicos, `invert_e=True`, bloqueo de llegada, solución de congelamientos WSL2 y reglas de seguridad. |
+| **Ver la evolución de 16 meses y benchmarks** | [`docs/ITERACIONES_Y_MEJORAS_V1.md`](docs/ITERACIONES_Y_MEJORAS_V1.md) | Historia en 5 etapas, tabla de avances desde Arduino hasta 200M pasos en GPU A100, gráficas y parámetros técnicos. |
+| **Revisar límites reales y honestidad técnica** | [`docs/LIMITES_Y_VALIDACION_EPISTEMICA_V1.md`](docs/LIMITES_Y_VALIDACION_EPISTEMICA_V1.md) | Qué está medido en el robot físico, qué es simulado, brechas pendientes y 5 experimentos fallidos con su solución. |
 
 ---
 
-## 3. Evolución Completa por Iteraciones (Oct 2025 – Dic 2026)
+## 6. Sección de Ingeniería, Especificaciones y Respaldo Técnico
 
-| Iteración | Fecha | Carpeta en el Repo | Avance Principal | Resultado Cuantitativo Verificado |
-|---|---|---|---|---|
-| **HW-0 / HW-1** | Ago–Dic 2025 | [`cad/`](cad/), [`bom/`](bom/) | Diseño en Inventor V1.2 (240×240×360 mm), pivote de RPi4+HAT a **Arduino Mega + RAMPS 1.5**, rodamiento `6817` impreso 3D, fabricación PLA-CF/PLA y pruebas pick-and-place. | Robot físico funcional, masa móvil pesada **`2.374 g`**, alcance `360–375 mm`, carrera `Z = 177 mm`. |
-| **FW-6.5** | Dic 2025 – Ago 2026 | [`firmware/SR-Code-V6.5/`](firmware/SR-Code-V6.5/) | Firmware modular C++ (`AccelStepper`), EEPROM (`0xBEEF2024`), 3 modos (`SYNC`, `Z-PRIORITY`, `INDEPENDENT`), Soft Stop 60 s, Endurance test + **Web 3D Three.js** (Web Serial API + detector de colisiones). | Operación interactiva desde navegador sin software propietario; base del puente ROS 2 (`X2`). |
-| **RL-0 (Legacy)** | Oct 2026 | [`simulation/01_kinematic_rl_legacy/`](simulation/01_kinematic_rl_legacy/) | Primer prototipo cinemático SAC (`6` obs, `100k` pasos, sin física) + paquetes ROS 2 iniciales (`scara_description`, `scara_rl`). | Base histórica que motivó la migración a física real MuJoCo y auditoría de desajustes URDF/FK. |
-| **SIM-1 (MuJoCo CAD)** | 1 nov 2026 | [`simulation/02_mujoco_cad_dynamics/`](simulation/02_mujoco_cad_dynamics/) | Conversión STEP→STL (`OCP`), identificación analítica de ejes, 1.009 poses FK/IK (`8,83×10⁻¹⁶ m`), auditoría SI de masas/inercias Inventor y comparación **PD vs Feedforward de velocidad**. | Error TCP máximo cayó **`55,66 → 7,97 mm`** (`-85,7 %`) y RMS **`16,67 → 2,32 mm`** (**`-86,1 %`**). |
-| **RL-2 & ROS 2 (CPU 4M)** | 10 nov – 18 dic 2026 | [`simulation/03_sac_cpu_limites_v65/`](simulation/03_sac_cpu_limites_v65/) | Masas reales `2,374 kg` + límites `SR-Code-V6.5` + `buffer=1M` (resolviendo olvido catastrófico de `5,33M`). Entrenamiento **`4.034.447` pasos** (`mejor.zip` @ 3,60M), puente Windows `COM5`, mitigación de *reward hacking* (`arrival_latch`), `invert_e=True`, fix reloj WSL2 y decimación RViz `6,9×`. | **`70 %`** éxito (`3,83 mm` media, `4,16 mm` mediana en 100 metas inéditas, `0/1.610` violaciones), **`20/20`** *waypoints* `< 4,89 mm` y **operación en vivo en robot físico**. |
-| **RL-3 (SAC V2 Colab)** | 24 dic 2026 | [`simulation/04_sac_v2_collisions_dr/`](simulation/04_sac_v2_collisions_dr/) | Eliminación de raíz del *reward hacking* (recompensa exponencial dual positiva + bono terminal `+100`) y activación de **colisiones reales contra pilar central y suelo** (`scara_sac_v2.xml`). | `run_v2_1_exp_256`: **`76,7 %`** éxito (`30` eps), **`0`** colisiones, **`0`** *reward hacking* (`reached_5mm_no_success = 0`). *(Incluye hallazgo negativo documentado de `run_v2_512` = `0 %`).* |
-| **RL-4 (MJX GPU A100 200M)** | 24–25 dic 2026 | [`simulation/05_sac_mjx_gpu_a100/`](simulation/05_sac_mjx_gpu_a100/) | Port 100 % GPU en **MuJoCo MJX + JAX** (`~46.900 pasos/s` en A100-80GB): campañas `20M`, `200M Nominal Ultra`, `200M DR Adaptativo` (4.096 plantas físicas) y **`200M RMA Stack-4`** (historial `K=4`, 88 dims, carga `0–1,2 kg`, `L1/L2 ±8 %`, fricción `±40 %`), inferencia **100 % NumPy** y **Demo Interactiva 3D**. | **Ultra:** **`100,0 %`** `@ 3 mm`, **`1,24 mm`** media (`0` col.).<br>**DR:** **`97,85 %`** DR (`3,28 mm`).<br>**RMA Stack-4:** **`99,80 %`** DR `@ 3 mm`, **`1,81 mm`** media (`0` col.). |
+Para mantener total transparencia entre pruebas reales y simulaciones, todo el repositorio usa cuatro etiquetas:
+- `✅ [VALIDADO FÍSICAMENTE]` — Probado o medido directamente en el robot real.
+- `💻 [SIMULADO]` — Probado en simulador físico (MuJoCo), pendiente de medición metrológica en el brazo real.
+- `📐 [SOLO CAD / CALCULADO]` — Extraído del plano 3D o calculado por ingeniería, sin ensayo físico en banco aún.
+- `⏳ [PENDIENTE]` — Medición física directa pendiente de confirmar.
 
----
+<details>
+<summary><strong>📊 Ficha Técnica Verificada (SCARA DM-HC V1)</strong></summary>
 
-## 4. Arquitectura Desplegada y Gráficas de Validación
+| Parámetro | Valor | Estado |
+|---|---|---|
+| **Arquitectura y ejes** | PRRR + pinza (`Z` vertical en base + Hombro `S` + Codo `E` + Muñeca `W` + Pinza `C`) | `✅ [VALIDADO FÍSICAMENTE]` |
+| **Alcance y carrera Z** | `L1 = 180 mm`, `L2 = 180 mm` (`360–375 mm` máx.) · Carrera `Z = 177 mm` físicos | `✅ [VALIDADO FÍSICAMENTE]` |
+| **Masa móvil sobre eje Z** | **`2,374 kg`** pesados en balanza *(excluye base fija, motor Z y tornillo)* | `✅ [VALIDADO FÍSICAMENTE]` |
+| **Carga útil (sin anclar)** | `~500 g` cerca del vuelco sin atornillar (`0,8 kg` objetivo anclado; `0–1,2 kg` en sim) | `✅ [VALIDADO FÍSICAMENTE]` |
+| **Transmisión Hombro / Codo** | **`35,637 : 1`** = correa GT2 `7:1` (`16T→112T`, `400/340 mm`) × planetario 3D `5,09:1` · $\eta \approx 70\text{–}78\,\%$ | `📐 [SOLO CAD / CALCULADO]` |
+| **Transmisión Eje Z** | Tornillo `T8` directo `1:1` (evidencia convergente `2 mm/vuelta` autobloqueante; confirmar con regla) | `⏳ [PENDIENTE]` |
+| **Actuadores y electrónica** | `3×` NEMA 17 (`17HS15-1504S-X1`, `287 g`) + `2×` servos (`38 g`) · Arduino Mega + RAMPS 1.5 + `3×` A4988 + `12 V 300 W` | `✅ [VALIDADO FÍSICAMENTE]` |
+| **Control en vivo (Hardware)** | Web 3D `SR-Code-V6.5` y ROS 2 Humble + SAC CPU `4M` vía `COM5` (`25 Hz`, lazo abierto) | `✅ [VALIDADO FÍSICAMENTE]` |
+| **Políticas avanzadas (GPU)** | MJX A100 `200M`: **`100 %`** (`1,24 mm`) nominal · **`99,8 %`** (`1,81 mm`) `RMA Stack-4` con cargas `0–1,2 kg`, `0` colisiones | `💻 [SIMULADO]` |
+
+</details>
+
+<details>
+<summary><strong>📈 Gráficas de Torque, Eficiencia, Poleas, Vuelco y Arquitectura ROS 2</strong></summary>
+
+![Curva torque-velocidad y eficiencia combinada GT2 + Planetario 3D](media/diagramas/v1_torque_velocidad_eficiencia.png)
+
+![Geometría exacta de poleas GT2 y estabilidad al vuelco sin anclar](media/diagramas/v1_geometria_poleas_y_vuelco.png)
 
 ![Arquitectura desplegada en vivo: SAC + MuJoCo + ROS 2 Humble + Hardware Real V1](media/diagramas/arquitectura_v1_sac_ros2_com5.png)
 
 <p align="center">
   <img src="media/diagramas/v1_workspace_manipulabilidad.png" alt="Espacio de trabajo y manipulabilidad SCARA V1" width="47%" />
-  <img src="media/diagramas/v1_validacion_mujoco_y_masas.png" alt="Feedforward MuJoCo y pesaje físico real 2374 g" width="51%" />
+  <img src="media/diagramas/v1_validacion_mujoco_y_masas.png" alt="Validación Feedforward MuJoCo y pesaje físico real 2374 g" width="51%" />
 </p>
 
-<p align="center">
-  <img src="media/diagramas/benchmark_v1_sac_4M_ros2.png" alt="Benchmark SAC 4.03M pasos y optimización ROS 2 RViz2" width="60%" />
-  <img src="media/diagramas/a100_20M_curva_mjx_gpu.png" alt="Curva de convergencia inicial MJX GPU A100 20M" width="38%" />
-</p>
+Scripts reproducibles de auditoría matemática:
+```powershell
+uv run --with numpy --with matplotlib python analysis/calc_01_v1_completo.py
+uv run --with numpy --with matplotlib python analysis/calc_02_v1_torque_eficiencia_poleas.py
+```
 
----
+</details>
 
-## 5. Documentación Completa y Manuales
+<details>
+<summary><strong>🧭 Resumen de Evolución por Etapas (Ago 2025 – Dic 2026)</strong></summary>
 
-| Documento | Contenido |
+| Etapa | Fecha | Hito Principal | Resultado Clave |
+|---|---|---|---|
+| **HW-1 & FW-6.5** | Ago 2025 – Ago 2026 | Impresión 3D PLA-CF, Arduino Mega + RAMPS 1.5, firmware `SR-Code-V6.5` y Web 3D Three.js | Robot operativo (`2,374 kg` móviles) controlable por navegador |
+| **SIM-1 MuJoCo** | Nov 2026 | Exportación directa STEP → MuJoCo 3.16 + control clásico Feedforward | Error RMS de trayectoria bajó **`-86,1 %`** (`16,67 → 2,32 mm`, `[SIMULADO]`) |
+| **RL-2 & ROS 2** | Nov – Dic 2026 | IA SAC CPU `4,03M` pasos (`mejor.zip`) + puente Windows `COM5` + RViz2 a `25 Hz` | **`70 %`** éxito sim (`3,83 mm`) y **operación en vivo en el brazo real** |
+| **RL-3 & RL-4 GPU** | Dic 2026 | Colisiones reales + MuJoCo MJX GPU A100 (`200M` pasos, Ultra / DR / `RMA Stack-4`) + Demo NumPy | **`100 %`** (`1,24 mm`) nominal · **`99,8 %`** (`1,81 mm`) DR `0–1,2 kg`, `0` col. (`[SIMULADO]`) |
+
+*(Ver tabla completa, gráficas de entrenamiento y hallazgos negativos en [`docs/ITERACIONES_Y_MEJORAS_V1.md`](docs/ITERACIONES_Y_MEJORAS_V1.md).)*
+
+</details>
+
+<details>
+<summary><strong>📖 Glosario Rápido para Principiantes (Términos en Español Simple)</strong></summary>
+
+| Término / Sigla | Qué significa en palabras simples |
 |---|---|
-| **[`docs/MANUAL_COMPLETO_SCARA_V1.md`](docs/MANUAL_COMPLETO_SCARA_V1.md)** | **Manual integral paso a paso**: arquitectura PRRR, cinemática D-H, ensamblaje mecánico completo, cableado RAMPS 1.5 / A4988 / endstops / servos, referencia completa de comandos `SR-Code-V6.5`, uso de la interfaz Web Three.js, ejecución de MuJoCo / SAC / MJX / Demo 3D, despliegue ROS 2 + COM5, seguridad y solución de fallas. |
-| **[`docs/BOM_Y_TORNILLERIA_V1.md`](docs/BOM_Y_TORNILLERIA_V1.md)** | **BOM completo y auditoría de tornillería**: lista consolidada del V1 físico construido, comparativa con BOM original (`$228.179 CLP`), inventario exacto de los **`171` tornillos `DIN 7985 (H)` (`20` medidas)** y `64` componentes extraídos del STEP, insertos de latón, rodamientos (`6809`, `6302`, `6002`, `6817` 3D) y verificación de relación planetaria `35,637:1`. |
-| **[`docs/ITERACIONES_Y_MEJORAS_V1.md`](docs/ITERACIONES_Y_MEJORAS_V1.md)** | **Registro cronológico detallado de todas las iteraciones y mejoras**: hardware, electrónica, firmware, simulación física, entrenamiento SAC CPU/Colab/MJX GPU A100 y arquitectura ROS 2. |
-| **[`docs/LIMITES_Y_VALIDACION_EPISTEMICA_V1.md`](docs/LIMITES_Y_VALIDACION_EPISTEMICA_V1.md)** | **Auditoría honesta de límites, discrepancias y hallazgos negativos**: matriz epistémica, límites mecánicos/eléctricos/dinámicos, discrepancia `Z = 200 vs 400 pasos/mm`, vuelco sin anclar, *reward hacking*, olvido catastrófico y brechas abiertas antes de lazo cerrado físico. |
-| **[`docs/ARQUITECTURA_ROS2_Y_HARDWARE.md`](docs/ARQUITECTURA_ROS2_Y_HARDWARE.md)** | **Guía técnica de operación ROS 2 Humble + RViz2 + Windows COM5**: contratos de tópicos, `invert_e=True`, `arrival_latch`, diagnóstico de reloj WSL2 (`systemd-timesyncd` + `STEADY_TIME`), decimación STL y reglas críticas *"NO HACER"*. |
+| **SCARA / PRRR** | Brazo robótico rápido de movimientos planos. "PRRR" indica sus 4 ejes: 1 desplazamiento vertical (**P**) + 3 giros (**R**: hombro, codo y muñeca). |
+| **TCP** | La punta exacta de la pinza donde el robot toma los objetos. |
+| **FK / IK** | **Cinemática Directa (FK):** calcula dónde queda la pinza según los ángulos del motor. **Inversa (IK):** calcula qué ángulos mover para ir a un punto `(X, Y, Z)`. |
+| **STEP / STL** | Formatos de planos 3D. **STEP** guarda medidas exactas de ingeniería; **STL** convierte la pieza en triángulos para imprimir en 3D. |
+| **NEMA 17 / A4988 / RAMPS 1.5** | Motores paso a paso estándar (**NEMA 17**), pequeños módulos de potencia (**A4988**) y la placa de impresora 3D (**RAMPS 1.5**) sobre el Arduino Mega. |
+| **Lazo abierto / Homing / Endstop** | El robot cuenta los pasos enviados sin sensores continuos (*lazo abierto*); al encender toca 3 interruptores de tope (*endstops*) para fijar su cero (*Homing*). |
+| **DIN 7985 / `M3×10`** | Tornillo común de cabeza redonda en cruz (Phillips); `M3×10` indica `3 mm` de grosor por `10 mm` de largo. |
+| **Torque / Eficiencia / Backlash** | **Torque:** fuerza de giro (`N·m`). **Eficiencia:** % de fuerza que no se pierde en roce. **Backlash:** pequeño juego libre entre dientes de engranajes. |
+| **MuJoCo / MJX** | Simulador físico realista en computador (**MuJoCo**) y su versión para GPU (**MJX**) capaz de entrenar miles de robots a la vez. |
+| **SAC / DR / RMA Stack-4** | **SAC:** IA que aprende por prueba y error. **DR:** variar pesos y fricciones al azar durante el entrenamiento. **RMA Stack-4:** memoria de los últimos 4 instantes para adaptarse a cargas sin sensores extra. |
+| **ROS 2 / RViz2** | Plataforma estándar para comunicar programas de robótica (**ROS 2**) y su visor 3D en tiempo real (**RViz2**). |
 
----
+</details>
 
-## 6. Estructura del Repositorio
+<details>
+<summary><strong>📁 Estructura Completa del Repositorio</strong></summary>
 
 ```text
 SCARA-DM-HC-V1/
-├── README.md                                  # Portada técnica e índice maestro (este archivo)
-├── LICENSE                                    # MIT (software) + CC BY-SA 4.0 (hardware/docs V1)
-├── .gitignore                                 # Filtros limpios de entornos, cachés y temporales
+├── README.md                                  # Portada visual, inicio rápido e índice (este archivo)
+├── LICENSE                                    # MIT (software) + CC BY-SA 4.0 (hardware y documentación)
 │
-├── docs/                                      # Manual maestro, BOM/tornillería, iteraciones, límites y archivo primario
-│   ├── MANUAL_COMPLETO_SCARA_V1.md
-│   ├── BOM_Y_TORNILLERIA_V1.md
-│   ├── ITERACIONES_Y_MEJORAS_V1.md
-│   ├── LIMITES_Y_VALIDACION_EPISTEMICA_V1.md
-│   ├── ARQUITECTURA_ROS2_Y_HARDWARE.md
-│   └── archivo/                               # Reportes técnicos originales fechados (2025–2026)
+├── docs/                                      # Documentación organizada por perfil
+│   ├── MANUAL_COMPLETO_SCARA_V1.md            # Manual paso a paso + apéndice cinemático
+│   ├── BOM_Y_TORNILLERIA_V1.md                # Lista de materiales y guía práctica de tornillería
+│   ├── ANALISIS_MECANICO_TORQUE_EFICIENCIA_POLEAS_V1.md  # Vistas explotadas + cálculos mecánicos completos
+│   ├── ARQUITECTURA_ROS2_Y_HARDWARE.md        # Guía ROS 2 Humble + RViz2 + puente COM5
+│   ├── ITERACIONES_Y_MEJORAS_V1.md            # Evolución 2025–2026 y benchmarks de IA
+│   ├── LIMITES_Y_VALIDACION_EPISTEMICA_V1.md  # Matriz de honestidad técnica y lecciones aprendidas
+│   └── archivo/                               # Reportes técnicos históricos fechados
 │
-├── bom/                                       # Listas de materiales estructuradas (CSV + Excel histórico V1)
-│   ├── BOM_SCARA_V1_Construido.csv
-│   ├── BOM_SCARA_V1_Tornilleria_STEP.csv      # 235 instancias exactas (171 tornillos DIN 7985 + 64 piezas)
-│   ├── BOM_SCARA_V1_Original_Planificado.csv
-│   └── Lista_de_materiales_Scara_Original_V1.xlsx
-│
-├── cad/                                       # Modelo CAD maestro V1 (STEP, DWG, F3D e Inventor 2027)
-│   ├── README.md
-│   ├── step/Scara_DM-HC_V1.step               # Ensamblaje neutro STEP completo (68,21 MB)
-│   ├── drawings/                              # Planos 2D .dwg, .dwfx y generador GT2 .f3d
-│   └── inventor_v1/                           # Ensamblajes y piezas nativas Inventor 2027 saneadas
-│
-├── firmware/
-│   └── SR-Code-V6.5/
-│       ├── arduino/IDE-V6.5/                  # Firmware modular Arduino Mega 2560 + RAMPS 1.5
-│       └── web_threejs/                       # Interfaz Web 3D Three.js + Web Serial API
-│
+├── bom/                                       # Listas de materiales CSV y Excel original
+├── cad/                                       # Modelo maestro STEP (68,2 MB), planos DWG/F3D e Inventor 2027
+├── firmware/SR-Code-V6.5/                     # Firmware Arduino Mega + Interfaz Web 3D Three.js
 ├── simulation/
-│   ├── 01_kinematic_rl_legacy/                # Iteración 0: SAC cinemático 100k + ROS 2 inicial (oct 2026)
-│   ├── 02_mujoco_cad_dynamics/                # Iteración 1: MuJoCo 3.16 desde STEP + PD vs Feedforward
-│   ├── 03_sac_cpu_limites_v65/                # Iteración 2-3: SAC 4,03M CPU (mejor.zip), puente COM5 y nodos ROS 2
-│   ├── 04_sac_v2_collisions_dr/               # Iteración 4: SAC V2 cero reward-hacking + colisiones + Colab
-│   └── 05_sac_mjx_gpu_a100/                   # Iteración 5: MJX GPU A100 200M (Ultra/DR/RMA), NumPy y Demo 3D
-│
-├── analysis/                                  # Cinemática D-H, auditoría inercial SI, extracción STEP y JSONs físicos
-│   ├── calc_01_v1_completo.py
-│   ├── auditar_propiedades_inventor_ajustadas.py
-│   ├── desarrollo_CAD/
-│   └── datos_fisicos/
-│
-└── media/                                     # 100 % evidencia visual exclusiva de SCARA V1
-    ├── fotos_v1/                              # 8 fotografías del armado, electrónica, pruebas y desarmado V1
-    ├── hardware_detalle/                      # A4988, NEMA 17 17HS15-1504S-X1, endstop, RAMPS 1.5
-    ├── gifs/                                  # 8 GIFs (hardware en vivo + feedforward + 5 animaciones A100)
-    └── diagramas/                             # 8 diagramas y gráficas técnicas V1
+│   ├── 01_kinematic_rl_legacy/                # Iteración 0: prototipo cinemático inicial
+│   ├── 02_mujoco_cad_dynamics/                # Iteración 1: MuJoCo 3.16 CAD + PD vs Feedforward
+│   ├── 03_sac_cpu_limites_v65/                # Iteración 2-3: SAC CPU 4M (mejor.zip), puente COM5 y ROS 2
+│   ├── 04_sac_v2_collisions_dr/               # Iteración 4: SAC con colisiones reales (entorno v2)
+│   └── 05_sac_mjx_gpu_a100/                   # Iteración 5: MJX GPU A100 200M (Ultra/DR/RMA) y Demo 3D NumPy
+├── analysis/                                  # Scripts reproducibles (calc_01 cinemática, calc_02 torque/poleas)
+└── media/
+    ├── vistas_explotadas/                     # 3 pósteres didácticos 3D renderizados desde el STEP real
+    ├── fotos_v1/                              # 12 fotografías de armado, detalle mecánico, electrónica y operación V1
+    ├── hardware_detalle/                      # A4988, NEMA 17, endstop y RAMPS 1.5
+    ├── gifs/                                  # 8 GIFs (brazo real en vivo + simulaciones A100)
+    └── diagramas/                             # 10 diagramas y gráficas de ingeniería
 ```
+
+</details>
 
 ---
 
-## 7. Inicio Rápido (Quickstart)
+## 7. Galería Física del Prototipo V1
 
-### 7.1 Demo Interactiva 3D con Políticas A100 (`PD` vs `PD + SAC RMA Stack-4`)
-No requiere PyTorch ni JAX (usa inferencia pura en **NumPy**):
-```powershell
-cd simulation/05_sac_mjx_gpu_a100/demos
-uv run --with mujoco --with gymnasium --with numpy python demo_interactiva_punto_seleccionable.py
-```
-*(En Windows también puede hacer doble clic en `lanzar_demo_scara_v1.bat`. Permite hacer clic en cualquier coordenada `(X, Y)`, variar `Z`, inyectar carga útil de `0,0` a `1,2 kg` en vivo, alternar entre los 3 modelos A100 y el controlador Solo PD, y trazar círculos continuos.)*
-
-### 7.2 Firmware Arduino + Interfaz Web 3D (`SR-Code-V6.5`)
-1. Abrir `firmware/SR-Code-V6.5/arduino/IDE-V6.5/IDE-V6.5.ino` en **Arduino IDE**, instalar la librería **`AccelStepper`**, seleccionar **Arduino Mega 2560** y compilar/cargar.
-2. Abrir `firmware/SR-Code-V6.5/web_threejs/Scara Web V6.5.html` en Chrome/Edge (con soporte Web Serial API), hacer clic en **`CONNECT USB`** (`115.200 baud`) y ejecutar **`HOME` (`G`)** antes de mover el robot.
-
-### 7.3 Evaluación de SAC CPU (`4,03M`) y Despliegue en Vivo vía `COM5` + ROS 2 Humble
-```powershell
-# Evaluar checkpoint oficial mejor.zip (3,60M pasos) en MuJoCo 3.16
-cd simulation/03_sac_cpu_limites_v65/scara_sac_limites_v65
-python evaluar_sac.py ../modelo_entrenado_4M_base/mejor.zip --episodios 10
-
-# Iniciar puente TCP <-> USB Serial hacia el robot físico real (envía E-Stop 'D' al cerrar)
-python puente_serial_windows.py --puerto COM5 --baud 115200
-```
-Consulte la guía paso a paso completa (incluyendo configuración WSL2 + ROS 2 Humble + Homing obligatorio `G`) en [`docs/ARQUITECTURA_ROS2_Y_HARDWARE.md`](docs/ARQUITECTURA_ROS2_Y_HARDWARE.md).
-
-### 7.4 Verificación Cinemática, Workspace y Auditoría Inercial SI
-```powershell
-uv run --with numpy --with matplotlib python analysis/calc_01_v1_completo.py
-```
+<p align="center">
+  <img src="media/fotos_v1/09_2025-09-02_prototipo_columna_2040_inicial.jpg" alt="Prototipo inicial columna 2040 y husillo T8 (sep 2025)" width="23%" />
+  <img src="media/fotos_v1/10_2025-09-19_pinza_paralela_grbk_detalle.jpg" alt="Detalle real de la pinza paralela impresa en 3D (sep 2025)" width="23%" />
+  <img src="media/fotos_v1/11_2025-09-19_carro_z_tuerca_bronce_ruedas_v.jpg" alt="Detalle carro Z, tuerca de bronce T8 y ruedas V-slot (sep 2025)" width="23%" />
+  <img src="media/fotos_v1/01_v1_ensamble_completo.jpg" alt="SCARA DM-HC V1 ensamblado completo (nov 2025)" width="23%" />
+</p>
+<p align="center">
+  <img src="media/fotos_v1/04_2025-11-11_carro_eje_z_husillo_cableado.jpg" alt="Columna Z, husillo y arnés de cables (nov 2025)" width="23%" />
+  <img src="media/fotos_v1/06_2025-12-02_electronica_posterior.jpg" alt="Electrónica posterior Arduino Mega + RAMPS 1.5 (dic 2025)" width="23%" />
+  <img src="media/fotos_v1/07_2025-12-02_pruebas_pick_and_place.jpg" alt="Pruebas pick and place con cubos impresos (dic 2025)" width="23%" />
+  <img src="media/fotos_v1/08_2026-08-12_desarmado_inspeccion_interna.jpg" alt="Desarmado e inspección interna para pesaje físico (ago 2026)" width="23%" />
+</p>
+<p align="center">
+  <em>Evolución física documentada (sep 2025 – ago 2026): columna 2040 inicial, pinza paralela grbk, carro Z con tuerca de bronce, armado completo, cableado, RAMPS 1.5, pruebas con cubos e inspección interna. Ver las 12 fotos completas en <a href="media/fotos_v1/"><code>media/fotos_v1/</code></a>.</em>
+</p>
 
 ---
 
-## 8. Galería de Evolución Física del Prototipo V1
-
-| Armado inicial (oct 2025) | Carro eje Z, ruedas V-slot y husillo (nov 2025) | Electrónica RAMPS 1.5 / pruebas (dic 2025) | Desarmado e inspección interna (ago 2026) |
-|:---:|:---:|:---:|:---:|
-| ![Armado inicial](media/fotos_v1/03_2025-10-08_armado_inicial.jpg) | ![Carro Z](media/fotos_v1/04_2025-11-11_carro_eje_z_husillo_cableado.jpg) | ![Electrónica posterior](media/fotos_v1/06_2025-12-02_electronica_posterior.jpg) | ![Desarmado inspección](media/fotos_v1/08_2026-08-12_desarmado_inspeccion_interna.jpg) |
-
----
-
-## 9. Autores y Créditos
+## 8. Autores y Créditos
 
 - **Diego Tomás Maldonado Araneda** ([@DiegoTMA](https://github.com/DiegoTMA)) — Diseño mecánico CAD (Autodesk Inventor), manufactura 3D, arquitectura electromecánica, ensamblaje físico, calibración másica/inercial y optimización de entrenamiento MJX GPU.
 - **Hans Owen Cárdenas Rojas** — Firmware modular `SR-Code-V6.5`, interfaz Web Three.js, simulación MuJoCo 3.16, entrenamiento SAC CPU (`4,03M`), puente serial Windows `COM5` e integración ROS 2 Humble / RViz2.
