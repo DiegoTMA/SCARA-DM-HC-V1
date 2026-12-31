@@ -5,7 +5,7 @@
 > **Cómo leer este documento:** Las **Secciones 1 a 3** explican en español claro (sin ecuaciones) cuánto mide cada polea y correa, cuánta fuerza real tiene el brazo, cuánta energía se pierde en los engranajes 3D y por qué la base sin atornillar vuelca cerca de `500 g`. Al final, la **Sección 4 (Sección de Ingeniería y Cálculos Matemáticos)** agrupa todas las fórmulas, tablas de ingeniería y scripts reproducibles que respaldan cada cifra.
 
 > [!NOTE]
-> **Transparencia técnica:** Las medidas salen directamente del plano 3D oficial (`cad/step/Scara_DM-HC_V1.step`, **`[SOLO CAD / CALCULADO]`**) y las masas de los brazos provienen del pesaje real en balanza (`2,374 kg`, **`[VALIDADO FÍSICAMENTE]`**). Los valores de torque, eficiencia y vuelco son cálculos analíticos (`[SOLO CAD / CALCULADO]`) y **aún no han sido medidos con torquímetro en banco físico (`[PENDIENTE]`)**.
+> **Origen de los datos:** Las cotas geométricas salen directamente del plano 3D oficial (`cad/step/Scara_DM-HC_V1.step`) y las masas de los brazos provienen del pesaje real en balanza (`2,374 kg`). Los valores de torque, eficiencia y estabilidad al vuelco son estimaciones analíticas y aún no han sido medidos con torquímetro en banco físico.
 
 ---
 
@@ -23,7 +23,7 @@
 | Pregunta Clave | Hallazgo Principal | Qué significa en la práctica |
 |---|---|---|
 | **1. ¿Qué tamaño tienen las poleas y qué tan largas son las correas?** | Piñón motor metálico **GT2 de `16` dientes** (`Ø10,2 mm`) → polea impresa de **`112` dientes** (`Ø71,3 mm`). | **Hombro:** centros a `119,6 mm` → correa cerrada **GT2 `400 mm`**. **Codo:** centros a `95,5 mm` → correa cerrada **GT2 `340 mm`**. Ambas tienen >6 dientes enganchados (no patinan). |
-| **2. ¿Cuánta eficiencia tienen los planetarios 3D junto a las poleas?** | **`77,7 %`** lubricado con grasa PTFE/silicona · **`70,1 %`** funcionando en seco `[SOLO CAD / CALCULADO]`. | Se pierde entre **22 % y 30 %** de la fuerza en roce (principalmente porque los 4 satélites giran sobre ejes lisos sin rodamientos). Lubricar bien recupera casi un 8 % de fuerza. |
+| **2. ¿Cuánta eficiencia tienen los planetarios 3D junto a las poleas?** | **`77,7 %`** lubricado con grasa PTFE/silicona · **`70,1 %`** funcionando en seco (modelo analítico). | Se pierde entre **22 % y 30 %** de la fuerza en roce (principalmente porque los 4 satélites giran sobre ejes lisos sin rodamientos). Lubricar bien recupera casi un 8 % de fuerza. |
 | **3. ¿Alcanza el torque de los motores NEMA 17?** | **Sí, sobra con holgura.** Par de retención: **`11,2–12,5 N·m`**. En movimiento rápido (`F1.00`): **`2,04 N·m`** frente a `0,61 N·m` requeridos (`3,3×` margen). | **El cuello de botella NO son los motores**, sino (1) el vuelco de la base sin anclar, (2) el juego/desgaste de los dientes de plástico PLA y (3) el calor de los drivers A4988. |
 | **4. ¿Por qué vuelca cerca de `500 g` y qué pasa con el eje Z?** | Base de **`327 × 177 mm`** cuyo borde delantero está a solo `56 mm` del eje Z. En el eje Z, todo indica un husillo de **`2 mm/vuelta`**. | Fijar la base a la mesa (o añadir `1,5 kg` de contrapeso atrás) duplica la estabilidad. El husillo `T8` es **autobloqueante**: el brazo de `2,374 kg` no se cae si cortas la luz. |
 
@@ -54,7 +54,7 @@ Tanto el hombro (`S`) como el codo (`E`) usan exactamente el mismo diseño de tr
 ### 2.2 Eficiencia y Torque Disponible frente a la Demanda Real
 
 En la práctica, al usar un motor **NEMA 17 (`0,45 N·m`)** alimentado con una fuente de **`12 V`** y drivers **A4988**:
-- **Eficiencia real estimada `[SOLO CAD / CALCULADO]`:** Aprovecha cerca del **`77,7 %`** de la potencia si los engranajes están bien lubricados, y cae al **`70,1 %`** si trabajan en seco (un reductor equivalente en acero con rodamientos de agujas rondaría el `90 %`).
+- **Eficiencia mecánica estimada (modelo analítico):** Aprovecha cerca del **`77,7 %`** de la potencia si los engranajes están bien lubricados, y cae al **`70,1 %`** si trabajan en seco (un reductor equivalente en acero con rodamientos de agujas rondaría el `90 %`).
 - **Por qué baja la fuerza al ir rápido:** Con solo `12 V`, cuando el motor gira a máxima velocidad (`600 RPM` en modo `F1.00`), la electricidad no alcanza a cargar al máximo las bobinas en cada paso. Por eso el torque útil en el brazo baja de **`7,89 N·m`** (lento, `F0.25`) a **`2,04 N·m`** (rápido, `F1.00`).
 - **Veredicto:** Incluso en el peor escenario (máxima velocidad `F1.00`, brazo estirado y cargando **`800 g`**), el hombro solo necesita **`0,61 N·m`** y el motor sigue entregando **`2,04 N·m`** (más del triple de margen). **El límite del robot NO es falta de fuerza en los motores**, sino la estabilidad de la base sin atornillar, la holgura (*backlash*) del plástico 3D y la temperatura de los drivers A4988.
 
@@ -71,12 +71,12 @@ El motor del eje `Z` levanta toda la parte móvil del brazo (**`2,374 kg` pesado
 ![Detalle explotado de columna eje Z y efector final con pinza paralela](../media/vistas_explotadas/03_v1_explosion_eje_z_y_efector_pinza.png)
 
 > [!IMPORTANT]
-> **Hallazgo clave sobre el paso del tornillo Z (`[SOLO CAD / CALCULADO]` — confirmar con regla):**
+> **Hallazgo clave sobre el paso del tornillo Z (análisis CAD + física; confirmar con regla en banco):**
 > Existía una duda histórica entre `200` y `400 pasos/mm` en el firmware (`RobotConfig.h`). Al cruzar el modelo 3D con la física del motor a `12 V`, aparecen **tres pistas convergentes** de que el husillo instalado avanza **`2 mm/vuelta`** (y no `1 mm/vuelta`):
 > 1. En el archivo CAD la tuerca de bronce se llama literalmente **`Nut Lead Screw T8-Pitch2`**, y ya en el primer firmware histórico de nov 2025 se programó `STEPS_PER_MM_Z = 100.0 * MICROSTEPPING` (`200 pasos/rev ÷ 2 mm/rev = 100 pasos/mm` en paso completo).
 > 2. Con `2 mm/vuelta` en medio paso (`400 microsteps/vuelta`), resultan exactamente los **`200 pasos/mm`** actuales de `RobotConfig.h`.
 > 3. A `20 mm/s`, un tornillo de `1 mm/vuelta` obligaría al motor a girar a `1.200 RPM` (donde perdería pasos a `12 V`, factor de seguridad `0,70`), mientras que con `2 mm/vuelta` gira a `600 RPM` con **`2,4×` de margen**, `36,4 %` de eficiencia y **sigue siendo 100 % autobloqueante** (no se cae al apagar el robot).
-> *Acción pendiente (`[PENDIENTE]`): medir con regla cuánto sube físicamente el carro entre `Z100` y `Z120`.*
+> *Verificación pendiente: medir con regla cuánto sube físicamente el carro entre `Z100` y `Z120`.*
 
 ### 3.2 Por qué la base sin atornillar vuelca cerca de `500 g` (y cómo resolverlo)
 
@@ -124,7 +124,7 @@ $$L_{\text{abierta}} = 2C + \frac{\pi}{2}(D_{p2} + D_{p1}) + \frac{(D_{p2} - D_{
   $$\delta_{sp} = \pi\mu\left(\frac{1}{Z_S} + \frac{1}{Z_P}\right), \qquad \delta_{pr} = \pi\mu\left(\frac{1}{Z_P} - \frac{1}{Z_R}\right), \qquad \delta_{\text{pin}} = 2\mu\frac{r_{\text{pin}}}{r_p} \approx 0{,}314\,\mu$$
   $$\eta_{\text{mesh}} = (1-\delta_{sp})(1-\delta_{pr})(1-\delta_{\text{pin}}), \qquad \eta_{\text{plan}} = \frac{1 + \frac{Z_R}{Z_S}\eta_{\text{mesh}}}{1 + \frac{Z_R}{Z_S}}\cdot\bigl(1 - (0{,}03 + 0{,}10\mu)\bigr)$$
 
-| Escenario Operativo (`[SOLO CAD / CALCULADO]`) | $\mu$ | $\eta_{\text{GT2}}$ | $\eta_{\text{plan}}$ | **$\eta_{\text{total}}$** |
+| Escenario Operativo (modelo analítico) | $\mu$ | $\eta_{\text{GT2}}$ | $\eta_{\text{plan}}$ | **$\eta_{\text{total}}$** |
 |---|---:|---:|---:|---:|
 | Referencia acero mecanizado + rod. agujas | `0,06` | `94,0 %` | `96,2 %` | `90,4 %` |
 | PLA-CF / PLA recién lubricado óptimo | `0,10` | `94,0 %` | `89,2 %` | `83,9 %` |

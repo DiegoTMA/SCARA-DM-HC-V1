@@ -103,7 +103,7 @@ Todas las piezas estructurales caben en una impresora 3D doméstica de al menos 
 1. **Muñeca (`Extremo Efector`):** Monta el primer servo RC (`38 g`) para girar la pinza de `0°` a `180°`.
 2. **Pinza paralela (`grbk`):** Arma el mecanismo de engranajes con el segundo servo RC (`38 g`). Verifica a mano que abra y cierre libremente entre `20°` (`C0`, abierta) y `120°` (`C100`, cerrada) sin forzar el motor.
 
-### 3.5 Verificación de Pesos al Terminar (`[VALIDADO FÍSICAMENTE]`)
+### 3.5 Verificación de Pesos al Terminar (medidos en balanza)
 
 Si quieres comprobar que tu armado coincide con el prototipo físico original, pesa los subconjuntos en una balanza de cocina:
 - **Pinza + soporte + 2 servos:** `180 g`
@@ -197,18 +197,18 @@ No requiere PyTorch, JAX ni tarjeta gráfica (necesitas Python o [`uv`](https://
 cd simulation/05_sac_mjx_gpu_a100/demos
 uv run --with mujoco --with gymnasium --with numpy python demo_interactiva_punto_seleccionable.py
 ```
-Haz clic en cualquier punto del plano, sube/baja `Z`, agrega peso virtual de **`0` a `1,2 kg`** en vivo y compara al instante:
-1. **`A100 RMA Stack-4` `[SIMULADO]`:** `99,8 %` de éxito (`1,81 mm` error medio) adaptándose a cargas y fricciones desconocidas.
-2. **`A100 Nominal Ultra` `[SIMULADO]`:** `100,0 %` de éxito (`1,24 mm` error medio) en planta nominal.
-3. **`A100 DR Adaptativo` `[SIMULADO]`:** `97,85 %` de éxito (`3,28 mm` error medio) bajo perturbaciones.
-4. **`Solo PD` `[SIMULADO]`:** controlador clásico por cinemática inversa sin IA.
+Haz clic en cualquier punto del plano, sube/baja `Z`, agrega peso virtual de **`0` a `1,2 kg`** en vivo y compara al instante los resultados dentro del simulador MuJoCo:
+1. **`A100 RMA Stack-4`:** `99,8 %` de éxito (`1,81 mm` error medio) adaptándose a cargas y fricciones desconocidas.
+2. **`A100 Nominal Ultra`:** `100,0 %` de éxito (`1,24 mm` error medio) en planta nominal.
+3. **`A100 DR Adaptativo`:** `97,85 %` de éxito (`3,28 mm` error medio) bajo perturbaciones.
+4. **`Solo PD`:** controlador clásico por cinemática inversa sin IA.
 
 ### 7.2 Banco Clásico PD vs. Feedforward (`simulation/02_mujoco_cad_dynamics/`)
 ```powershell
 cd simulation/02_mujoco_cad_dynamics
 uv run --with mujoco --with numpy python comparar_controladores.py --sin-visor
 ```
-Reproduce la trayectoria suave de `20 s` donde la compensación de velocidad baja el error RMS en **`-86,1 %`** (`[SIMULADO]`).
+Reproduce en simulación la trayectoria suave de `20 s` donde la compensación de velocidad baja el error RMS en **`-86,1 %`**.
 
 ### 7.3 Evaluación SAC CPU (`4,03M`) y Notebooks GPU (Google Colab)
 - **Evaluar modelo CPU `mejor.zip`:**

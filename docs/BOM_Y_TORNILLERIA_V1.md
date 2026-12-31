@@ -13,7 +13,7 @@ Este documento reúne la **Lista de Materiales (`BOM`, *Bill of Materials*) real
 
 ## 1. Materiales del SCARA DM-HC V1 Construido
 
-### 1.1 Electrónica, Control y Motores (`[VALIDADO FÍSICAMENTE]`)
+### 1.1 Electrónica, Control y Motores (hardware físico construido)
 
 | Componente | Modelo / Especificación | Cant. | Notas prácticas |
 |---|---|---:|---|
@@ -30,26 +30,26 @@ Este documento reúne la **Lista de Materiales (`BOM`, *Bill of Materials*) real
 
 *(Nota: la sigla `-2RS` en rodamientos significa sellado con goma por ambos lados para retener grasa y bloquear polvo.)*
 
-| Componente | Especificación | Cant. | Estado |
+| Componente | Especificación | Cant. | Origen |
 |---|---|---:|---|
-| **Perfiles de columna** | Aluminio `20×40 mm` V-Slot (`500 mm`) | 2 | `[VALIDADO FÍSICAMENTE]` |
-| **Ruedas de guía Z** | Ruedas comerciales V-Slot (`Ø24 mm`) con rodamiento | 10 | `[VALIDADO FÍSICAMENTE]` |
-| **Tornillo vertical Z** | Husillo trapezoidal `T8 × 500 mm` + tuerca de bronce `T8-Pitch2` | 1 juego | `[VALIDADO FÍSICAMENTE]` |
-| **Barra guía auxiliar** | Varilla cilíndrica de acero `Ø12 mm` | 1 | `[SOLO CAD]` / físico en columna |
-| **Acople motor Z** | Acople directo `1:1` (`5 mm → 8 mm`; impreso en V1, recomendado metálico) | 1 | `[VALIDADO FÍSICAMENTE]` |
-| **Correas dentadas GT2** | Ancho `6 mm` cerradas: **`400 mm`** (hombro) y **`340 mm`** (codo) *(+ repuestos)* | 2 *(4 BOM)* | `[VALIDADO FÍSICAMENTE]` |
-| **Poleas dentadas GT2** | Piñón de aluminio `16` dientes, eje `5 mm` | 2 | `[VALIDADO FÍSICAMENTE]` |
-| **Poleas tensoras (*idlers*)** | Polea lisa sin dientes, eje `5 mm`, ancho `6 mm` | 4 | `[VALIDADO FÍSICAMENTE]` |
-| **Rodamiento `6809-2RS`** | NSK `45 × 58 × 7 mm` (salida de ambos reductores) | 2 | `[VALIDADO FÍSICAMENTE]` |
-| **Rodamiento `6302-2RS`** | Koyo `15 × 42 × 13 mm` (eje polea hombro) | 1 *(2 BOM)* | `[VALIDADO FÍSICAMENTE]` |
-| **Rodamiento `6002`** | `15 × 32 × 9 mm` (eje polea codo en CAD) | 1 | `[SOLO CAD]` |
-| **Rodamiento `6817` (3D)** | `85 × 110 × 13 mm` **impreso en 3D (PLA)** | 2 | `[VALIDADO FÍSICAMENTE]` |
-| **Insertos roscados** | Kit de `330` tuercas termofijables de latón | 1 kit | `[VALIDADO FÍSICAMENTE]` |
-| **Arandelas de ajuste** | Kit de golillas metálicas ultrafinas `0,1 mm` (*shims*) | 1 kit | `[VALIDADO FÍSICAMENTE]` |
+| **Perfiles de columna** | Aluminio `20×40 mm` V-Slot (`500 mm`) | 2 | Hardware físico |
+| **Ruedas de guía Z** | Ruedas comerciales V-Slot (`Ø24 mm`) con rodamiento | 10 | Hardware físico |
+| **Tornillo vertical Z** | Husillo trapezoidal `T8 × 500 mm` + tuerca de bronce `T8-Pitch2` | 1 juego | Hardware físico |
+| **Barra guía auxiliar** | Varilla cilíndrica de acero `Ø12 mm` | 1 | Modelo CAD / columna |
+| **Acople motor Z** | Acople directo `1:1` (`5 mm → 8 mm`; impreso en V1, recomendado metálico) | 1 | Hardware físico |
+| **Correas dentadas GT2** | Ancho `6 mm` cerradas: **`400 mm`** (hombro) y **`340 mm`** (codo) *(+ repuestos)* | 2 *(4 BOM)* | Hardware físico |
+| **Poleas dentadas GT2** | Piñón de aluminio `16` dientes, eje `5 mm` | 2 | Hardware físico |
+| **Poleas tensoras (*idlers*)** | Polea lisa sin dientes, eje `5 mm`, ancho `6 mm` | 4 | Hardware físico |
+| **Rodamiento `6809-2RS`** | NSK `45 × 58 × 7 mm` (salida de ambos reductores) | 2 | Hardware físico |
+| **Rodamiento `6302-2RS`** | Koyo `15 × 42 × 13 mm` (eje polea hombro) | 1 *(2 BOM)* | Hardware físico |
+| **Rodamiento `6002`** | `15 × 32 × 9 mm` (eje polea codo en CAD) | 1 | Modelo CAD |
+| **Rodamiento `6817` (3D)** | `85 × 110 × 13 mm` **impreso en 3D (PLA)** | 2 | Hardware físico |
+| **Insertos roscados** | Kit de `330` tuercas termofijables de latón | 1 kit | Hardware físico |
+| **Arandelas de ajuste** | Kit de golillas metálicas ultrafinas `0,1 mm` (*shims*) | 1 kit | Hardware físico |
 
 ### 1.3 Piezas Impresas en 3D y Pesos Reales de Referencia
 
-| Subconjunto | Piezas 3D Principales | Material | Masa Física Medida (`[VALIDADO FÍSICAMENTE]`) |
+| Subconjunto | Piezas 3D Principales | Material | Masa medida en balanza |
 |---|---|---|---|
 | **Base y columna fija** | `Base-new`, `Bottom Lid`, `Top lid` | PLA estándar | Fija en mesa *(no va sobre el tornillo Z)* |
 | **Carro Z + reductor hombro** | `Shoulder` + 8 piezas planetario hombro | PLA-CF / PLA | **`982 g`** *(con ruedas y motor hombro)* |
@@ -59,7 +59,7 @@ Este documento reúne la **Lista de Materiales (`BOM`, *Bill of Materials*) real
 | **Total móvil sobre eje Z** | **Todo lo que sube y baja el tornillo T8** | — | **`2.374 g` (`2,374 kg`)** |
 
 ### 1.4 Resumen de Transmisión (`35,637 : 1`)
-- Hombro y codo usan la misma combinación de **correa GT2 (`16T → 112T`, relación `7:1`)** más un **reductor planetario 3D (`45T / 4×17T / 11T`, relación `5,09:1`)**, dando una relación total exacta de **`35,637 : 1`** (`[SOLO CAD / CALCULADO]`).
+- Hombro y codo usan la misma combinación de **correa GT2 (`16T → 112T`, relación `7:1`)** más un **reductor planetario 3D (`45T / 4×17T / 11T`, relación `5,09:1`)**, dando una relación total teórica de **`35,637 : 1`**.
 - Para ver las distancias entre centros (`119,6` y `95,5 mm`), eficiencia (`70–78 %`), torque real y las vistas explotadas de cada pieza, consulta [`ANALISIS_MECANICO_TORQUE_EFICIENCIA_POLEAS_V1.md`](ANALISIS_MECANICO_TORQUE_EFICIENCIA_POLEAS_V1.md).
 
 ---
@@ -76,7 +76,7 @@ Este documento reúne la **Lista de Materiales (`BOM`, *Bill of Materials*) real
 <details>
 <summary><strong>Ver desglose exacto de los 171 tornillos DIN 7985 extraídos del archivo CAD STEP (20 medidas)</strong></summary>
 
-| Medida en `Scara_DM-HC_V1.step` (`[SOLO CAD]`) | Diámetro | Largo (mm) | Cant. CAD | Subtotal |
+| Medida en `Scara_DM-HC_V1.step` (conteo CAD) | Diámetro | Largo (mm) | Cant. CAD | Subtotal |
 |---|---|---:|---:|---:|
 | `DIN 7985 (H) M2x5-H` | **M2** | 5 | 2 | **2** |
 | `DIN 7985 (H) M2.5x5-H` | **M2.5** | 5 | 6 | |

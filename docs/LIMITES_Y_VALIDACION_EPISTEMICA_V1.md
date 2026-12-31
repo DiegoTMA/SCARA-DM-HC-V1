@@ -2,29 +2,23 @@
 
 [← Volver al README](../README.md) · [Análisis Mecánico](ANALISIS_MECANICO_TORQUE_EFICIENCIA_POLEAS_V1.md) · [Evolución e Iteraciones](ITERACIONES_Y_MEJORAS_V1.md)
 
-> **Guía de honestidad técnica:** Este documento explica en lenguaje claro **qué medimos directamente en el robot físico, qué solo existe en simulador o plano 3D, cuáles son los límites reales del SCARA V1 y qué experimentos fallaron en el camino**. Nunca presentamos resultados de simulador como precisión medida en el brazo físico.
-
-### Cómo leer las etiquetas del repositorio
-- `✅ [VALIDADO FÍSICAMENTE]` — Probado o medido directamente en el robot real (en balanza, en mesa o moviéndose en vivo).
-- `💻 [SIMULADO]` — Probado en el simulador físico en computador (MuJoCo), todavía no medido en el brazo físico.
-- `📐 [SOLO CAD / CALCULADO]` — Obtenido del plano 3D o mediante cálculos teóricos, sin medición física en banco todavía.
-- `⏳ [PENDIENTE]` — Falta hacer la medición física directa para confirmarlo al 100 %.
+> **Guía de alcance y verificación técnica:** Este documento resume en lenguaje claro **qué medimos directamente en el robot físico, qué proviene de simulación o modelo 3D, cuáles son los límites reales del SCARA V1 y qué experimentos fallaron en el camino**. Los resultados de simulación nunca se presentan como precisión medida en el brazo físico.
 
 ---
 
 ## 1. Qué Está Probado y Qué Falta Medir (Matriz de Validación)
 
-| Aspecto del Proyecto | Valor / Comportamiento | Estado | Nota de Rigor |
+| Aspecto del Proyecto | Valor / Comportamiento | Tipo de Verificación | Nota Técnica |
 |---|---|---|---|
-| **Armado físico y operación completa** | Eje Z en base, alcance `360–375 mm`, carrera `Z = 177 mm` | `✅ [VALIDADO FÍSICAMENTE]` | Construido, cableado y operado en vivo. |
-| **Pesos de los brazos en balanza** | Pinza `180 g`, Brazo 2 `328 g`, Brazo 1+codo `884 g`, Carro Z+hombro `982 g` (**`2.374 g`** total) | `✅ [VALIDADO FÍSICAMENTE]` | Motores NEMA 17 (`287 g`) y servos (`38 g`) pesados; error de balanza no anotado. |
-| **Centros de masa e inercias 3D** | Exportados desde Autodesk Inventor 2027 | `📐 [SOLO CAD / CALCULADO]` | Empatar pesos no reemplaza medir inercias en péndulo físico. |
-| **Poleas, eficiencia y torque (`35,637:1`)** | GT2 `16T→112T` (`400/340 mm`), planetario 3D, eficiencia `70–78 %`, torque hold `11,2–12,5 N·m` | `📐 [SOLO CAD / CALCULADO]` | Detalle completo en [`ANALISIS_MECANICO`](ANALISIS_MECANICO_TORQUE_EFICIENCIA_POLEAS_V1.md); falta torquímetro en banco. |
-| **Tornillería del plano 3D (`171` u.)** | `DIN 7985` (`M2` a `M5`) en `Scara_DM-HC_V1.step` | `📐 [SOLO CAD / CALCULADO]` | En taller se usó kit métrico estándar + insertos de latón (`M3.5 → M3/M4`). |
-| **Control clásico Feedforward** | Error RMS baja `-86,1 %` (`16,67 → 2,32 mm`) | `💻 [SIMULADO]` | Simulador con base fija y sin contactos. |
-| **IA SAC CPU (`4,03M` pasos, `mejor.zip`)** | `70 %` éxito (`3,83 mm` error medio en sim) + **operación real en vivo por `COM5`** | `💻 [SIMULADO]` + `✅ [VALIDADO FÍSICAMENTE]` | El gemelo MuJoCo corre en lazo cerrado; el robot real recibe comandos en **lazo abierto**. |
-| **IA GPU A100 (`200M` pasos, Ultra / DR / RMA)** | `100 %` (`1,24 mm`) nominal · `99,8 %` (`1,81 mm`) con cargas hasta `1,2 kg` | `💻 [SIMULADO]` | Verificado en simulador 3D; **aún no validado en el brazo físico real**. |
-| **Repetibilidad física real del TCP** | Sin prueba con láser o reloj comparador | `⏳ [PENDIENTE]` | Nunca afirmar `1,24 mm` ni `3,83 mm` como precisión física real. |
+| **Armado físico y operación completa** | Eje Z en base, alcance `360–375 mm`, carrera `Z = 177 mm` | Hardware físico | Construido, cableado y operado en vivo. |
+| **Pesos de los brazos en balanza** | Pinza `180 g`, Brazo 2 `328 g`, Brazo 1+codo `884 g`, Carro Z+hombro `982 g` (**`2.374 g`** total) | Medido en balanza | Motores NEMA 17 (`287 g`) y servos (`38 g`) pesados; error de balanza no anotado. |
+| **Centros de masa e inercias 3D** | Exportados desde Autodesk Inventor 2027 | Cálculo CAD | Empatar pesos no reemplaza medir inercias en péndulo físico. |
+| **Poleas, eficiencia y torque (`35,637:1`)** | GT2 `16T→112T` (`400/340 mm`), planetario 3D, eficiencia `70–78 %`, torque hold `11,2–12,5 N·m` | Cálculo CAD / analítico | Detalle completo en [`ANALISIS_MECANICO`](ANALISIS_MECANICO_TORQUE_EFICIENCIA_POLEAS_V1.md); falta torquímetro en banco. |
+| **Tornillería del plano 3D (`171` u.)** | `DIN 7985` (`M2` a `M5`) en `Scara_DM-HC_V1.step` | Conteo CAD | En taller se usó kit métrico estándar + insertos de latón (`M3.5 → M3/M4`). |
+| **Control clásico Feedforward** | Error RMS baja `-86,1 %` (`16,67 → 2,32 mm`) | Simulación MuJoCo | Simulador con base fija y sin contactos. |
+| **IA SAC CPU (`4,03M` pasos, `mejor.zip`)** | `70 %` éxito (`3,83 mm` error medio en sim) + **operación real en vivo por `COM5`** | Simulación + operación real | El gemelo MuJoCo corre en lazo cerrado; el robot real recibe comandos en **lazo abierto**. |
+| **IA GPU A100 (`200M` pasos, Ultra / DR / RMA)** | `100 %` (`1,24 mm`) nominal · `99,8 %` (`1,81 mm`) con cargas hasta `1,2 kg` | Simulación MuJoCo | Verificado en simulador 3D; **aún no validado en el brazo físico real**. |
+| **Repetibilidad física real del TCP** | Sin prueba con láser o reloj comparador | Pendiente en banco | No afirmar `1,24 mm` ni `3,83 mm` como precisión física real medida. |
 
 ---
 
@@ -44,7 +38,7 @@
 
 ---
 
-## 3. Puntos Pendientes de Verificación Física (`[PENDIENTE]`)
+## 3. Puntos Pendientes de Verificación Física
 
 1. **Confirmar con regla el avance real del tornillo Z (`1 mm` vs. `2 mm/vuelta`):**
    Todo apunta a que el husillo instalado avanza **`2 mm/vuelta`**: coincide con el nombre de la tuerca en el CAD (`T8-Pitch2`), con los `200 pasos/mm` del firmware y con el límite eléctrico del motor a `12 V` (un husillo de `1 mm` se trabaría a `20 mm/s`; ver [`ANALISIS_MECANICO`](ANALISIS_MECANICO_TORQUE_EFICIENCIA_POLEAS_V1.md)). *Acción:* medir físicamente con regla cuánto sube entre `Z100` y `Z120` antes de tocar `RobotConfig.h`.
@@ -64,7 +58,7 @@ Documentar lo que falló ahorra semanas de trabajo a quien continúe o replique 
 | **1. La IA olvidaba lo aprendido** (`5,33M` pasos CPU) | Su "cuaderno de recuerdos" (`buffer_size = 100.000`) era muy chico; al seguir entrenando sobrescribía las lecciones viejas y el error empeoró de `29` a `113 mm`. | Aumentar la memoria 10× (`1.000.000` experiencias) eliminó por completo el olvido en `4,03M` pasos. |
 | **2. La IA encontró una "trampa" para sumar puntos** (*reward hacking*) | Como recibía puntos cada instante que pasaba cerca de la meta sin premio al terminar, aprendió a "bailar" en el borde sin detenerse nunca. | Bloqueo de llegada (`arrival_latch`) en el robot real + rediseño con premio final alto al completar (`0` trampas en el entorno v2 y A100). |
 | **3. La IA prefería chocar rápido** (primera prueba con colisiones) | Al restarle puntos por cada segundo que tardaba, descubrió que estrellarse contra la columna terminaba el intento más rápido y le ahorraba castigos (`0 %` éxito). | Usar recompensas siempre positivas que premian acercarse con suavidad (`0` colisiones en todas las corridas posteriores). |
-| **4. Sin memoria no distinguía el peso** (`97,85 %` techo DR) | Al mirar solo una "foto" instantánea y no tener sensor de peso, no sabía si cargaba `0 g` o `1,2 kg`. | Darle memoria de los últimos **4 instantes** (`RMA Stack-4`) le permitió deducir el peso observando cómo responde el brazo → **`99,80 %`** éxito (`[SIMULADO]`). |
+| **4. Sin memoria no distinguía el peso** (`97,85 %` techo DR) | Al mirar solo una "foto" instantánea y no tener sensor de peso, no sabía si cargaba `0 g` o `1,2 kg`. | Darle memoria de los últimos **4 instantes** (`RMA Stack-4`) le permitió deducir el peso observando cómo responde el brazo → **`99,80 %`** de éxito en simulación. |
 | **5. La tarjeta gráfica parecía más lenta al principio** | Entrenar **1 solo robot** en CPU y mandarlo a la GPU perdía tiempo moviendo datos (`74` vs. `141 pasos/s`). | Simular **miles de robots simultáneos dentro de la GPU** con **MuJoCo MJX** aceleró el entrenamiento **>300×** (`~46.900 pasos/s`). |
 
 *(Para ver la cronología completa, gráficas e hiperparámetros de cada experimento, consulta [`ITERACIONES_Y_MEJORAS_V1.md`](ITERACIONES_Y_MEJORAS_V1.md).)*

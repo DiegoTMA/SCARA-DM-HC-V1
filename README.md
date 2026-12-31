@@ -27,14 +27,14 @@
 
 **¿Qué demuestra este proyecto?** Que un robot económico hecho en casa (plástico PLA/PLA-CF, perfiles de aluminio `20×40` y electrónica clásica de impresora 3D) puede evolucionar desde un control directo en el navegador hasta técnicas avanzadas de **Inteligencia Artificial**:
 
-- **En el robot físico real (`✅ [VALIDADO FÍSICAMENTE]`):** opera en vivo desde Chrome/Edge sin instalar programas (`SR-Code-V6.5` + Web 3D) y también controlado por nuestra primera política de IA (`4 millones` de pasos en CPU) mediante **ROS 2 Humble + USB `COM5`** en lazo abierto.
-- **En simulador físico (`💻 [SIMULADO]`):** nuestras políticas más avanzadas entrenadas en GPU (**MuJoCo MJX, `200 millones` de pasos**) alcanzan **`1,24–1,81 mm`** de error medio, evitan chocar con la columna y se adaptan automáticamente a cargas desconocidas de hasta **`1,2 kg`** sin sensores extra (**`RMA Stack-4`**).
+- **En el robot físico real:** opera en vivo desde Chrome/Edge sin instalar programas (`SR-Code-V6.5` + Web 3D) y también controlado por nuestra primera política de IA (`4 millones` de pasos en CPU) mediante **ROS 2 Humble + USB `COM5`** en lazo abierto.
+- **En el simulador físico (MuJoCo):** nuestras políticas más avanzadas entrenadas en GPU (**MuJoCo MJX, `200 millones` de pasos**) alcanzan **`1,24–1,81 mm`** de error medio, evitan chocar con la columna y se adaptan automáticamente a cargas desconocidas de hasta **`1,2 kg`** sin sensores extra (**`RMA Stack-4`**).
 
 ### De un vistazo
 - **Alcance y altura:** `360–375 mm` de radio horizontal · `177 mm` de elevación vertical (`Z`).
-- **Peso real medido:** **`2,374 kg`** de masa móvil sobre el tornillo Z (`✅ [VALIDADO FÍSICAMENTE]`).
-- **Transmisión en hombro y codo:** reducción **`35,637 : 1`** (correa GT2 `7:1` + planetario impreso 3D `5,09:1`, eficiencia estimada **`70–78 %`**, `📐 [SOLO CAD / CALCULADO]`).
-- **Fuerza sobrada:** hasta **`12,5 N·m`** de retención y **`2,04 N·m`** a máxima velocidad (`>3×` la demanda real con `800 g`).
+- **Peso real medido en balanza:** **`2,374 kg`** de masa móvil sobre el tornillo Z.
+- **Transmisión en hombro y codo:** reducción **`35,637 : 1`** (correa GT2 `7:1` + planetario impreso 3D `5,09:1`, eficiencia analítica estimada **`70–78 %`**).
+- **Fuerza sobrada:** hasta **`12,5 N·m`** de retención y **`2,04 N·m`** a máxima velocidad (`>3×` la demanda calculada con `800 g`).
 
 ---
 
@@ -58,14 +58,14 @@ Las tres vistas explotadas siguientes se generaron directamente desde el ensambl
 
 ## 3. Control Inteligente en Acción (MuJoCo + Deep RL)
 
-Para probar el control sin arriesgar el hardware físico, entrenamos redes neuronales que aprenden por prueba y error (**SAC**) en el simulador físico **MuJoCo**. Mientras un controlador clásico (`Solo PD`) pierde precisión cuando cambia el peso o la fricción, nuestra política **`RMA Stack-4`** usa una memoria corta de los últimos `4` instantes para "sentir" cómo responde el brazo y corregir el error al vuelo (`💻 [SIMULADO]`):
+Para probar el control sin arriesgar el hardware físico, entrenamos redes neuronales que aprenden por prueba y error (**SAC**) en el simulador físico **MuJoCo**. Mientras un controlador clásico (`Solo PD`) pierde precisión cuando cambia el peso o la fricción, nuestra política **`RMA Stack-4`** usa una memoria corta de los últimos `4` instantes para detectar cómo responde el brazo y corregir el error al vuelo (resultados de simulación):
 
 <p align="center">
   <img src="media/gifs/a100_03_comparativa_pd_vs_pdsac.gif" alt="Comparativa en vivo Solo PD clásico vs PD + IA SAC (A100)" width="48%" />
   <img src="media/gifs/a100_02_trayectoria_circular_rma.gif" alt="Seguimiento de trayectoria circular en MuJoCo 3D con política RMA Stack-4" width="48%" />
 </p>
 <p align="center">
-  <em>Izquierda: controlador clásico (PD) frente a PD + IA (SAC) llegando al mismo objetivo. Derecha: seguimiento continuo de una trayectoria circular en 3D (`[SIMULADO]`).</em>
+  <em>Izquierda: controlador clásico (PD) frente a PD + IA (SAC) llegando al mismo objetivo. Derecha: seguimiento continuo de una trayectoria circular en 3D dentro de MuJoCo.</em>
 </p>
 
 ---
@@ -108,31 +108,27 @@ Sigue el paso a paso completo (WSL2, RViz2 y Homing obligatorio) en [`docs/ARQUI
 
 ## 6. Sección de Ingeniería, Especificaciones y Respaldo Técnico
 
-Para mantener total transparencia entre pruebas reales y simulaciones, todo el repositorio usa cuatro etiquetas:
-- `✅ [VALIDADO FÍSICAMENTE]` — Probado o medido directamente en el robot real.
-- `💻 [SIMULADO]` — Probado en simulador físico (MuJoCo), pendiente de medición metrológica en el brazo real.
-- `📐 [SOLO CAD / CALCULADO]` — Extraído del plano 3D o calculado por ingeniería, sin ensayo físico en banco aún.
-- `⏳ [PENDIENTE]` — Medición física directa pendiente de confirmar.
+Cada tabla distingue claramente entre **mediciones físicas en el prototipo real**, **resultados en simulador MuJoCo**, **cálculos a partir del modelo CAD 3D** y **verificaciones aún pendientes en banco**.
 
 <details>
-<summary><strong>📊 Ficha Técnica Verificada (SCARA DM-HC V1)</strong></summary>
+<summary><strong>Ficha técnica verificada (SCARA DM-HC V1)</strong></summary>
 
-| Parámetro | Valor | Estado |
+| Parámetro | Valor | Origen / Verificación |
 |---|---|---|
-| **Arquitectura y ejes** | PRRR + pinza (`Z` vertical en base + Hombro `S` + Codo `E` + Muñeca `W` + Pinza `C`) | `✅ [VALIDADO FÍSICAMENTE]` |
-| **Alcance y carrera Z** | `L1 = 180 mm`, `L2 = 180 mm` (`360–375 mm` máx.) · Carrera `Z = 177 mm` físicos | `✅ [VALIDADO FÍSICAMENTE]` |
-| **Masa móvil sobre eje Z** | **`2,374 kg`** pesados en balanza *(excluye base fija, motor Z y tornillo)* | `✅ [VALIDADO FÍSICAMENTE]` |
-| **Carga útil (sin anclar)** | `~500 g` cerca del vuelco sin atornillar (`0,8 kg` objetivo anclado; `0–1,2 kg` en sim) | `✅ [VALIDADO FÍSICAMENTE]` |
-| **Transmisión Hombro / Codo** | **`35,637 : 1`** = correa GT2 `7:1` (`16T→112T`, `400/340 mm`) × planetario 3D `5,09:1` · $\eta \approx 70\text{–}78\,\%$ | `📐 [SOLO CAD / CALCULADO]` |
-| **Transmisión Eje Z** | Tornillo `T8` directo `1:1` (evidencia convergente `2 mm/vuelta` autobloqueante; confirmar con regla) | `⏳ [PENDIENTE]` |
-| **Actuadores y electrónica** | `3×` NEMA 17 (`17HS15-1504S-X1`, `287 g`) + `2×` servos (`38 g`) · Arduino Mega + RAMPS 1.5 + `3×` A4988 + `12 V 300 W` | `✅ [VALIDADO FÍSICAMENTE]` |
-| **Control en vivo (Hardware)** | Web 3D `SR-Code-V6.5` y ROS 2 Humble + SAC CPU `4M` vía `COM5` (`25 Hz`, lazo abierto) | `✅ [VALIDADO FÍSICAMENTE]` |
-| **Políticas avanzadas (GPU)** | MJX A100 `200M`: **`100 %`** (`1,24 mm`) nominal · **`99,8 %`** (`1,81 mm`) `RMA Stack-4` con cargas `0–1,2 kg`, `0` colisiones | `💻 [SIMULADO]` |
+| **Arquitectura y ejes** | PRRR + pinza (`Z` vertical en base + Hombro `S` + Codo `E` + Muñeca `W` + Pinza `C`) | Hardware físico |
+| **Alcance y carrera Z** | `L1 = 180 mm`, `L2 = 180 mm` (`360–375 mm` máx.) · Carrera `Z = 177 mm` físicos | Medido en hardware |
+| **Masa móvil sobre eje Z** | **`2,374 kg`** pesados en balanza *(excluye base fija, motor Z y tornillo)* | Medido en balanza |
+| **Carga útil (sin anclar)** | `~500 g` cerca del vuelco sin atornillar (`0,8 kg` objetivo anclado; `0–1,2 kg` en sim) | Prueba estática real |
+| **Transmisión Hombro / Codo** | **`35,637 : 1`** = correa GT2 `7:1` (`16T→112T`, `400/340 mm`) × planetario 3D `5,09:1` · eficiencia `70–78 %` | Cálculo CAD / analítico |
+| **Transmisión Eje Z** | Tornillo `T8` directo `1:1` (evidencia convergente `2 mm/vuelta` autobloqueante) | Por confirmar con regla |
+| **Actuadores y electrónica** | `3×` NEMA 17 (`17HS15-1504S-X1`, `287 g`) + `2×` servos (`38 g`) · Arduino Mega + RAMPS 1.5 + `3×` A4988 + `12 V 300 W` | Hardware físico |
+| **Control en vivo (Hardware)** | Web 3D `SR-Code-V6.5` y ROS 2 Humble + SAC CPU `4M` vía `COM5` (`25 Hz`, lazo abierto) | Operación real en vivo |
+| **Políticas avanzadas (GPU)** | MJX A100 `200M`: **`100 %`** (`1,24 mm`) nominal · **`99,8 %`** (`1,81 mm`) `RMA Stack-4` con cargas `0–1,2 kg`, `0` colisiones | Simulación MuJoCo |
 
 </details>
 
 <details>
-<summary><strong>📈 Gráficas de Torque, Eficiencia, Poleas, Vuelco y Arquitectura ROS 2</strong></summary>
+<summary><strong>Gráficas de torque, eficiencia, poleas, vuelco y arquitectura ROS 2</strong></summary>
 
 ![Curva torque-velocidad y eficiencia combinada GT2 + Planetario 3D](media/diagramas/v1_torque_velocidad_eficiencia.png)
 
@@ -154,21 +150,21 @@ uv run --with numpy --with matplotlib python analysis/calc_02_v1_torque_eficienc
 </details>
 
 <details>
-<summary><strong>🧭 Resumen de Evolución por Etapas (Ago 2025 – Dic 2026)</strong></summary>
+<summary><strong>Resumen de evolución por etapas (ago 2025 – dic 2026)</strong></summary>
 
 | Etapa | Fecha | Hito Principal | Resultado Clave |
 |---|---|---|---|
 | **HW-1 & FW-6.5** | Ago 2025 – Ago 2026 | Impresión 3D PLA-CF, Arduino Mega + RAMPS 1.5, firmware `SR-Code-V6.5` y Web 3D Three.js | Robot operativo (`2,374 kg` móviles) controlable por navegador |
-| **SIM-1 MuJoCo** | Nov 2026 | Exportación directa STEP → MuJoCo 3.16 + control clásico Feedforward | Error RMS de trayectoria bajó **`-86,1 %`** (`16,67 → 2,32 mm`, `[SIMULADO]`) |
-| **RL-2 & ROS 2** | Nov – Dic 2026 | IA SAC CPU `4,03M` pasos (`mejor.zip`) + puente Windows `COM5` + RViz2 a `25 Hz` | **`70 %`** éxito sim (`3,83 mm`) y **operación en vivo en el brazo real** |
-| **RL-3 & RL-4 GPU** | Dic 2026 | Colisiones reales + MuJoCo MJX GPU A100 (`200M` pasos, Ultra / DR / `RMA Stack-4`) + Demo NumPy | **`100 %`** (`1,24 mm`) nominal · **`99,8 %`** (`1,81 mm`) DR `0–1,2 kg`, `0` col. (`[SIMULADO]`) |
+| **SIM-1 MuJoCo** | Nov 2026 | Exportación directa STEP → MuJoCo 3.16 + control clásico Feedforward | Error RMS de trayectoria bajó **`-86,1 %`** (`16,67 → 2,32 mm`, en simulación) |
+| **RL-2 & ROS 2** | Nov – Dic 2026 | IA SAC CPU `4,03M` pasos (`mejor.zip`) + puente Windows `COM5` + RViz2 a `25 Hz` | **`70 %`** éxito en sim (`3,83 mm`) y **operación en vivo en el brazo real** |
+| **RL-3 & RL-4 GPU** | Dic 2026 | Colisiones reales + MuJoCo MJX GPU A100 (`200M` pasos, Ultra / DR / `RMA Stack-4`) + Demo NumPy | **`100 %`** (`1,24 mm`) nominal · **`99,8 %`** (`1,81 mm`) DR `0–1,2 kg`, `0` col. (en simulación) |
 
 *(Ver tabla completa, gráficas de entrenamiento y hallazgos negativos en [`docs/ITERACIONES_Y_MEJORAS_V1.md`](docs/ITERACIONES_Y_MEJORAS_V1.md).)*
 
 </details>
 
 <details>
-<summary><strong>📖 Glosario Rápido para Principiantes (Términos en Español Simple)</strong></summary>
+<summary><strong>Glosario rápido para principiantes (términos en español simple)</strong></summary>
 
 | Término / Sigla | Qué significa en palabras simples |
 |---|---|
@@ -187,7 +183,7 @@ uv run --with numpy --with matplotlib python analysis/calc_02_v1_torque_eficienc
 </details>
 
 <details>
-<summary><strong>📁 Estructura Completa del Repositorio</strong></summary>
+<summary><strong>Estructura completa del repositorio</strong></summary>
 
 ```text
 SCARA-DM-HC-V1/
@@ -215,7 +211,7 @@ SCARA-DM-HC-V1/
 ├── analysis/                                  # Scripts reproducibles (calc_01 cinemática, calc_02 torque/poleas)
 └── media/
     ├── vistas_explotadas/                     # 3 pósteres didácticos 3D renderizados desde el STEP real
-    ├── fotos_v1/                              # 12 fotografías de armado, detalle mecánico, electrónica y operación V1
+    ├── fotos_v1/                              # 10 fotografías de armado, electrónica y operación en banco del V1
     ├── hardware_detalle/                      # A4988, NEMA 17, endstop y RAMPS 1.5
     ├── gifs/                                  # 8 GIFs (brazo real en vivo + simulaciones A100)
     └── diagramas/                             # 10 diagramas y gráficas de ingeniería
@@ -229,18 +225,18 @@ SCARA-DM-HC-V1/
 
 <p align="center">
   <img src="media/fotos_v1/09_2025-09-02_prototipo_columna_2040_inicial.jpg" alt="Prototipo inicial columna 2040 y husillo T8 (sep 2025)" width="23%" />
-  <img src="media/fotos_v1/10_2025-09-19_pinza_paralela_grbk_detalle.jpg" alt="Detalle real de la pinza paralela impresa en 3D (sep 2025)" width="23%" />
-  <img src="media/fotos_v1/11_2025-09-19_carro_z_tuerca_bronce_ruedas_v.jpg" alt="Detalle carro Z, tuerca de bronce T8 y ruedas V-slot (sep 2025)" width="23%" />
+  <img src="media/fotos_v1/03_2025-10-08_armado_inicial.jpg" alt="Armado estructural inicial en mesa de taller (oct 2025)" width="23%" />
+  <img src="media/fotos_v1/04_2025-11-11_carro_eje_z_husillo_cableado.jpg" alt="Columna Z, ruedas V-slot, husillo y arnés de cables (nov 2025)" width="23%" />
   <img src="media/fotos_v1/01_v1_ensamble_completo.jpg" alt="SCARA DM-HC V1 ensamblado completo (nov 2025)" width="23%" />
 </p>
 <p align="center">
-  <img src="media/fotos_v1/04_2025-11-11_carro_eje_z_husillo_cableado.jpg" alt="Columna Z, husillo y arnés de cables (nov 2025)" width="23%" />
+  <img src="media/fotos_v1/05_2025-11-11_ensamble_carro.jpg" alt="Ensamble completo sobre carro móvil de taller (nov 2025)" width="23%" />
   <img src="media/fotos_v1/06_2025-12-02_electronica_posterior.jpg" alt="Electrónica posterior Arduino Mega + RAMPS 1.5 (dic 2025)" width="23%" />
   <img src="media/fotos_v1/07_2025-12-02_pruebas_pick_and_place.jpg" alt="Pruebas pick and place con cubos impresos (dic 2025)" width="23%" />
   <img src="media/fotos_v1/08_2026-08-12_desarmado_inspeccion_interna.jpg" alt="Desarmado e inspección interna para pesaje físico (ago 2026)" width="23%" />
 </p>
 <p align="center">
-  <em>Evolución física documentada (sep 2025 – ago 2026): columna 2040 inicial, pinza paralela grbk, carro Z con tuerca de bronce, armado completo, cableado, RAMPS 1.5, pruebas con cubos e inspección interna. Ver las 12 fotos completas en <a href="media/fotos_v1/"><code>media/fotos_v1/</code></a>.</em>
+  <em>Evolución física documentada en taller (sep 2025 – ago 2026): columna 2040 inicial, armado estructural, carro Z con husillo T8, ensamble completo, RAMPS 1.5, pruebas con cubos e inspección interna. Ver todas las fotos en <a href="media/fotos_v1/"><code>media/fotos_v1/</code></a>.</em>
 </p>
 
 ---

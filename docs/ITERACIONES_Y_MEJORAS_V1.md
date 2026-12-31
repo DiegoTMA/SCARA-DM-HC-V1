@@ -18,19 +18,19 @@ Este documento cuenta en orden cronológico cómo nació y evolucionó el **SCAR
 
 ## 1. Resumen Cuantitativo de Evolución del Control
 
-| Iteración (Fecha) | Qué cambió | Pasos | Éxito / Col. | Error Medio | Estado |
+| Iteración (Fecha) | Qué cambió | Pasos | Éxito / Col. | Error Medio | Entorno |
 |---|---|---:|---|---:|---|
-| **Firmware `SR-Code-V6.5`** *(dic 25–ago 26)* | Lazo abierto `AccelStepper` + Web 3D | — | Operativo | Sin medir | `✅ [VALIDADO FÍSICAMENTE]` |
-| **RL-0 Legacy** *(oct 26)* | Primer intento cinemático (sin física) | `100k` | Base inicial | `11–51 mm` | `💻 [SIMULADO]` |
-| **SIM-1 MuJoCo + FF** *(1 nov 26)* | Física CAD + compensación velocidad | Tray. 20 s | `4/4` metas | **`2,32 mm`** RMS | `💻 [SIMULADO]` |
-| **RL-2b CPU `5,33M`** *(17 nov 26)* | Memoria chica (`buf=100k`) → olvido | `5,33M` | `0 %` *(fallo)* | `113,0 mm` | `💻 [SIMULADO]` |
-| **RL-2c CPU `4,03M`** *(19 nov–18 dic 26)* | `buf=1M` + límites V6.5 + puente `COM5` | `4,03M` | **`70 %`** *(vivo HW)* | **`3,83 mm`** | `💻 [SIMULADO]` + `✅ [FÍSICO]` |
-| **RL-3a Entorno v2 `512`** *(24 dic 26)* | Colisiones + castigo por paso → choque | `250k+` | `0 %` / `7` col. | `160,3 mm` | `💻 [SIMULADO]` |
-| **RL-3b Entorno v2.1** *(24 dic 26)* | Recompensa siempre positiva + bono fin | `1,50M` | **`76,7 %`** / `0` col. | `16,81 mm` | `💻 [SIMULADO]` |
-| **RL-4a MJX GPU `20M`** *(24 dic 26)* | Simulación 100 % en GPU (`41k pasos/s`) | `20M` | `94,5 %` / `1` col. | `7,46 mm` | `💻 [SIMULADO]` |
-| **RL-4b MJX `200M` Ultra** *(24 dic 26)* | Tolerancia estricta `3 mm` nominal | `200M` | **`100,0 %`** / `0` col. | **`1,24 mm`** | `💻 [SIMULADO]` |
-| **RL-4c MJX `200M` DR** *(24 dic 26)* | `4.096` robots distintos (`0–1,2 kg`) | `200M` | **`97,85 %`** / `0` col. | `3,28 mm` | `💻 [SIMULADO]` |
-| **RL-4d MJX `200M` RMA** *(25 dic 26)* | Memoria de 4 instantes (`RMA Stack-4`) | `200M` | **`99,80 %`** / `0` col. | **`1,81 mm`** | `💻 [SIMULADO]` |
+| **Firmware `SR-Code-V6.5`** *(dic 25–ago 26)* | Lazo abierto `AccelStepper` + Web 3D | — | Operativo | Sin medir | Hardware físico |
+| **RL-0 Legacy** *(oct 26)* | Primer intento cinemático (sin física) | `100k` | Base inicial | `11–51 mm` | Simulación |
+| **SIM-1 MuJoCo + FF** *(1 nov 26)* | Física CAD + compensación velocidad | Tray. 20 s | `4/4` metas | **`2,32 mm`** RMS | Simulación MuJoCo |
+| **RL-2b CPU `5,33M`** *(17 nov 26)* | Memoria chica (`buf=100k`) → olvido | `5,33M` | `0 %` *(fallo)* | `113,0 mm` | Simulación MuJoCo |
+| **RL-2c CPU `4,03M`** *(19 nov–18 dic 26)* | `buf=1M` + límites V6.5 + puente `COM5` | `4,03M` | **`70 %`** *(vivo HW)* | **`3,83 mm`** | Sim + Hardware real |
+| **RL-3a Entorno v2 `512`** *(24 dic 26)* | Colisiones + castigo por paso → choque | `250k+` | `0 %` / `7` col. | `160,3 mm` | Simulación MuJoCo |
+| **RL-3b Entorno v2.1** *(24 dic 26)* | Recompensa siempre positiva + bono fin | `1,50M` | **`76,7 %`** / `0` col. | `16,81 mm` | Simulación MuJoCo |
+| **RL-4a MJX GPU `20M`** *(24 dic 26)* | Simulación 100 % en GPU (`41k pasos/s`) | `20M` | `94,5 %` / `1` col. | `7,46 mm` | Simulación MJX |
+| **RL-4b MJX `200M` Ultra** *(24 dic 26)* | Tolerancia estricta `3 mm` nominal | `200M` | **`100,0 %`** / `0` col. | **`1,24 mm`** | Simulación MJX |
+| **RL-4c MJX `200M` DR** *(24 dic 26)* | `4.096` robots distintos (`0–1,2 kg`) | `200M` | **`97,85 %`** / `0` col. | `3,28 mm` | Simulación MJX |
+| **RL-4d MJX `200M` RMA** *(25 dic 26)* | Memoria de 4 instantes (`RMA Stack-4`) | `200M` | **`99,80 %`** / `0` col. | **`1,81 mm`** | Simulación MJX |
 
 ---
 
@@ -48,7 +48,7 @@ Este documento cuenta en orden cronológico cómo nació y evolucionó el **SCAR
 
 ### 2.3 Pesaje Físico y Calibración de Masas (Oct–Nov 2026)
 - **Qué problema había:** Los pesos teóricos de catálogo diferían de la realidad (por ejemplo, los servos reales pesan `38 g` y no `55 g`).
-- **Qué hicimos:** Desarmamos y pesamos en balanza los subconjuntos del brazo (`180 g` pinza, `328 g` brazo 2, `884 g` brazo 1 + codo, `982 g` carro Z + hombro = **`2.374 g` móviles**) y ajustamos el modelo CAD para empatar exactamente esas masas (`[SOLO CAD / CALCULADO]`).
+- **Qué hicimos:** Desarmamos y pesamos en balanza los subconjuntos del brazo (`180 g` pinza, `328 g` brazo 2, `884 g` brazo 1 + codo, `982 g` carro Z + hombro = **`2.374 g` móviles**) y ajustamos el modelo CAD para empatar exactamente esas masas (inercias derivadas en Inventor).
 - **Qué mejoró:** Simulaciones físicas mucho más fieles al robot real.
 
 ---
@@ -71,7 +71,7 @@ Este documento cuenta en orden cronológico cómo nació y evolucionó el **SCAR
 ### 4.1 De Cinemática Simple a Física Real con Feedforward (Oct – 1 Nov 2026)
 - **Problema:** La primera prueba de IA (`RL-0`, oct 2026) no tenía masas ni física real y tenía discrepancias de medidas (auditadas en [`archivo/V1_revision_y_plan_scara_2026-10-23.md`](archivo/V1_revision_y_plan_scara_2026-10-23.md)).
 - **Qué hicimos:** Convertimos `Scara_DM-HC_V1.step` directo a **MuJoCo 3.16** y probamos añadir compensación de velocidad (*Feedforward*) al controlador PD clásico.
-- **Resultado (`[SIMULADO]`):** El error máximo en trayectoria de `20 s` bajó de **`55,66` a `7,97 mm` (`-85,7 %`)** y el error promedio RMS de **`16,67` a `2,32 mm` (`-86,1 %`)**.
+- **Resultado en simulación:** El error máximo en trayectoria de `20 s` bajó de **`55,66` a `7,97 mm` (`-85,7 %`)** y el error promedio RMS de **`16,67` a `2,32 mm` (`-86,1 %`)**.
 
 ### 4.2 Primera IA en MuJoCo (`4,03M` CPU) y Despliegue en Vivo con ROS 2 (Nov – 18 Dic 2026)
 - **Problema:** La primera corrida larga (`5,33M`) sufrió olvido por memoria chica (`100k`), luego apareció *reward hacking* cerca de la meta, y al conectar ROS 2 bajo Windows/WSL2 el visor 3D se congelaba cada 5 segundos.
@@ -85,7 +85,7 @@ Este documento cuenta en orden cronológico cómo nació y evolucionó el **SCAR
 
 ### 4.3 Cero Colisiones y Salto Masivo a GPU A100 (`200M` pasos, 24–25 Dic 2026)
 
-> *Todas las métricas de esta subsección corresponden a **`[SIMULADO]`** (verificadas en MuJoCo MJX y MuJoCo CPU 3D; validación metrológica en hardware real pendiente).*
+> *Todas las métricas de esta subsección corresponden a resultados en simulación (verificados en MuJoCo MJX y MuJoCo CPU 3D; validación metrológica en hardware real pendiente).*
 
 - **Entorno con colisiones reales (24 dic):** Tras aprender que castigar por tiempo inducía choques rápidos (`0 %`), cambiamos a recompensas siempre positivas con premio terminal alto → **`76,7 %` éxito, `0` colisiones y `0` trampas**.
 - **MuJoCo MJX en GPU A100 (`>40.000 pasos/s`, >300× más rápido que CPU):**
@@ -97,7 +97,7 @@ Este documento cuenta en orden cronológico cómo nació y evolucionó el **SCAR
 <p align="center">
   <img src="../media/gifs/a100_05_11_fantasmas_0M_a_200M.gif" alt="Evolución visual de 11 checkpoints desde 0M hasta 200M pasos en GPU A100" width="68%" />
 </p>
-*Evolución del aprendizaje de la política `RMA Stack-4` desde el paso `0` (brazo aleatorio) hasta `200 millones` de pasos en GPU A100 (`[SIMULADO]`).*
+*Evolución del aprendizaje de la política `RMA Stack-4` desde el paso `0` (brazo aleatorio) hasta `200 millones` de pasos en GPU A100 dentro del simulador MuJoCo.*
 
 ---
 
