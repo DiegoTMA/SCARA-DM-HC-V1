@@ -243,6 +243,6 @@ SCARA-DM-HC-V1/
 
 ## 8. Autores y Créditos
 
-- **Diego Tomás Maldonado Araneda** ([@DiegoTMA](https://github.com/DiegoTMA)) — Diseño mecánico CAD (Autodesk Inventor), manufactura 3D, arquitectura electromecánica, ensamblaje físico, calibración másica/inercial y optimización de entrenamiento MJX GPU.
-- **Hans Owen Cárdenas Rojas** — Firmware modular `SR-Code-V6.5`, interfaz Web Three.js, simulación MuJoCo 3.16, entrenamiento SAC CPU (`4,03M`), puente serial Windows `COM5` e integración ROS 2 Humble / RViz2.
+- **Diego Tomás Maldonado Araneda** ([@DiegoTMA](https://github.com/DiegoTMA)) — Diseño general del robot en Autodesk Inventor (mecánica, cinemática, modelado CAD y manufactura 3D), arquitectura electromecánica, firmware modular (`SR-Code-V6.5`) y protecciones de seguridad (*safeguards*), programación de la interfaz Web 3D (`Scara Web`, desde `V5` hasta `V6.5`), calibración másica/inercial en Inventor y entrenamiento SAC en GPU **NVIDIA A100** (MuJoCo MJX + JAX: `200M` pasos, DR y `RMA Stack-4`).
+- **Hans Owen Cárdenas Rojas** — Ensamblado físico del prototipo, desarrollo del entorno y simulaciones en **MuJoCo 3.16**, aporte en entrenamiento **SAC** en CPU (`4,03M` pasos), puente serial Windows `COM5` e integración con **ROS 2 Humble / RViz2**.
 - *Referencias externas acreditadas:* Mecanismo base de pinza paralela adaptado de Ö. Yildiz (GrabCAD); librería `AccelStepper` (Mike McCauley); motores físicos MuJoCo / MuJoCo MJX (Google DeepMind) y Stable-Baselines3.
