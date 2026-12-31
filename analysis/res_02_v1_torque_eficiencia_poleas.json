@@ -1,0 +1,155 @@
+{
+  "epistemic_tag": "SOLO CAD / CALCULADO (apoyado en masas reales medidas 2.374 kg)",
+  "source_cad": "cad/step/Scara_DM-HC_V1.step",
+  "pulleys_and_belts": {
+    "gt2_pitch_mm": 2.0,
+    "motor_pulley_16T": {
+      "teeth": 16,
+      "pitch_diameter_mm": 10.186,
+      "flange_od_mm": 13.8,
+      "axial_length_mm": 15.0,
+      "bore_mm": 5.0
+    },
+    "driven_pulley_Part16_112T": {
+      "teeth_inferred_from_cad": 112,
+      "groove_od_cad_mm": 70.794,
+      "pitch_diameter_mm": 71.301,
+      "flange_od_cad_mm": 74.334,
+      "total_part_height_cad_mm": 39.0,
+      "shaft_bearing_bore_mm": 15.0
+    },
+    "belt_ratio": 7.0,
+    "shoulder_stage": {
+      "center_distance_mm": 119.6,
+      "theoretical_open_belt_mm": 375.01,
+      "commercial_belt_mm": 400.0,
+      "commercial_belt_teeth": 200,
+      "idler_tensioner_extra_path_mm": 24.99,
+      "wrap_angle_16T_deg": 150.4,
+      "wrap_angle_112T_deg": 209.6,
+      "teeth_in_mesh_16T": 6.68
+    },
+    "elbow_stage": {
+      "center_distance_mm": 95.46,
+      "theoretical_open_belt_mm": 328.71,
+      "commercial_belt_mm": 340.0,
+      "commercial_belt_teeth": 170,
+      "idler_tensioner_extra_path_mm": 11.29,
+      "wrap_angle_16T_deg": 142.7,
+      "wrap_angle_112T_deg": 217.3,
+      "teeth_in_mesh_16T": 6.34
+    }
+  },
+  "planetary_gearbox_3D": {
+    "ring_teeth": 45,
+    "planet_teeth": 17,
+    "num_planets": 4,
+    "sun_teeth": 11,
+    "module_mm": 1.5,
+    "planet_orbit_radius_mm": 21.0,
+    "ring_od_mm": 90.0,
+    "ring_height_mm": 31.0,
+    "shoulder_planet_face_width_mm": 13.0,
+    "elbow_planet_face_width_mm": 11.0,
+    "planetary_ratio": 5.0909,
+    "combined_ratio_exact": 35.6364,
+    "firmware_GEAR_RATIO": 35.637
+  },
+  "efficiency_analysis": {
+    "gt2_belt_efficiency_range": [
+      0.88,
+      0.94
+    ],
+    "gt2_belt_nominal": 0.9,
+    "planetary_3D_greased_mu0p14": 0.8628,
+    "planetary_3D_dry_mu0p26": 0.7786,
+    "planetary_steel_ref_mu0p06": 0.9622,
+    "combined_total_greased": 0.7765,
+    "combined_total_dry": 0.7007,
+    "combined_total_dry_worst_belt88": 0.6852,
+    "combined_total_optimistic": 0.8389
+  },
+  "torque_analysis_SE_axis": {
+    "motor_model_observed": "17HS15-1504S-X1",
+    "motor_holding_torque_Nm": 0.45,
+    "output_holding_ideal_Nm": 16.04,
+    "output_holding_greased_Nm": 12.45,
+    "output_holding_dry_Nm": 11.24,
+    "dynamic_output_1p5A_greased_Nm": {
+      "F0p25_150rpm_25deg_s": 7.89,
+      "F0p50_300rpm_50deg_s": 6.26,
+      "F1p00_600rpm_101deg_s": 2.04
+    },
+    "dynamic_output_1p1A_greased_Nm": {
+      "F0p25_150rpm_25deg_s": 5.78,
+      "F0p50_300rpm_50deg_s": 4.65,
+      "F1p00_600rpm_101deg_s": 2.04
+    },
+    "euler_lagrange_demands_at_101deg_s_101deg_s2": [
+      {
+        "payload_kg": 0.0,
+        "J1_max_kg_m2": 0.05867,
+        "J2_max_kg_m2": 0.00908,
+        "tau_J1_inertial_Nm": 0.1034,
+        "tau_J2_inertial_Nm": 0.016,
+        "tau_J1_total_est_Nm": 0.368,
+        "tau_J2_total_est_Nm": 0.21
+      },
+      {
+        "payload_kg": 0.5,
+        "J1_max_kg_m2": 0.12898,
+        "J2_max_kg_m2": 0.02809,
+        "tau_J1_inertial_Nm": 0.2274,
+        "tau_J2_inertial_Nm": 0.0495,
+        "tau_J1_total_est_Nm": 0.519,
+        "tau_J2_total_est_Nm": 0.271
+      },
+      {
+        "payload_kg": 0.8,
+        "J1_max_kg_m2": 0.17117,
+        "J2_max_kg_m2": 0.0395,
+        "tau_J1_inertial_Nm": 0.3018,
+        "tau_J2_inertial_Nm": 0.0696,
+        "tau_J1_total_est_Nm": 0.61,
+        "tau_J2_total_est_Nm": 0.308
+      }
+    ]
+  },
+  "z_axis_leadscrew": {
+    "moving_mass_kg": 2.374,
+    "case_1mm_lead": {
+      "lead_mm_per_rev": 1.0,
+      "helix_angle_deg": 2.6,
+      "efficiency_pct": 22.5,
+      "self_locking": true,
+      "load_force_N_at_0p8kg": 35.18,
+      "required_motor_torque_Nm": 0.0249,
+      "motor_rpm_at_20mm_s": 1200.0,
+      "avail_torque_1p5A_Nm": 0.017,
+      "avail_torque_1p1A_Nm": 0.017,
+      "safety_factor_1p1A": 0.7
+    },
+    "case_2mm_lead": {
+      "lead_mm_per_rev": 2.0,
+      "helix_angle_deg": 5.2,
+      "efficiency_pct": 36.4,
+      "self_locking": true,
+      "load_force_N_at_0p8kg": 35.18,
+      "required_motor_torque_Nm": 0.0308,
+      "motor_rpm_at_20mm_s": 600.0,
+      "avail_torque_1p5A_Nm": 0.074,
+      "avail_torque_1p1A_Nm": 0.074,
+      "safety_factor_1p1A": 2.4
+    }
+  },
+  "base_overturning_unanchored": {
+    "cad_footprint_mm": [
+      327.1,
+      176.8
+    ],
+    "column_height_mm": 510.0,
+    "arm_only_overturning_moment_Nm": 2.39,
+    "extra_moment_per_500g_at_375mm_Nm": 1.96,
+    "implied_fixed_base_mass_for_500g_tipping_kg": 2.72
+  }
+}
